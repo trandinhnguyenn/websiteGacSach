@@ -17,7 +17,10 @@ namespace BanSach.DTO
         public decimal TamTinh { get; set; }        // tiền hàng trước giảm
         public string? MaKhuyenMai { get; set; }
         public decimal GiamGia { get; set; }
-        public decimal TongTien { get; set; }       // khách phải trả = TamTinh - GiamGia
+        public string? MaKhuVuc { get; set; }
+        public string? TenKhuVuc { get; set; }      // lấy từ PhiGiaoHang.xml
+        public decimal PhiGiao { get; set; }
+        public decimal TongTien { get; set; }       // khách phải trả = TamTinh - GiamGia + PhiGiao
         public bool CoTheHuy { get; set; }      // khách chỉ hủy được khi đơn còn Chờ xác nhận
     }
 

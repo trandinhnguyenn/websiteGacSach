@@ -124,6 +124,7 @@
     <NguoiNhan>Phạm Thu Hà</NguoiNhan>
     <SoDienThoai>0987456789</SoDienThoai>
     <DiaChiGiao>23 Lê Văn Hiến, P. Ngũ Hành Sơn, TP. Đà Nẵng</DiaChiGiao>
+    <PhiGiao MaKhuVuc="KV001">15000</PhiGiao>
     <ChiTiet MaSach="S007">
       <SoLuong>2</SoLuong>
       <DonGia>68000</DonGia>
@@ -139,6 +140,7 @@
     <NguoiNhan>Nguyễn Văn An</NguoiNhan>
     <SoDienThoai>0905123456</SoDienThoai>
     <DiaChiGiao>12 Nguyễn Văn Linh, P. Hải Châu, TP. Đà Nẵng</DiaChiGiao>
+    <PhiGiao MaKhuVuc="KV001">15000</PhiGiao>
     <ChiTiet MaSach="S003">
       <SoLuong>1</SoLuong>
       <DonGia>75000</DonGia>
@@ -154,6 +156,7 @@
     <NguoiNhan>Trần Thị Bích Ngọc</NguoiNhan>
     <SoDienThoai>0935234567</SoDienThoai>
     <DiaChiGiao>45 Lê Duẩn, P. Thanh Khê, TP. Đà Nẵng</DiaChiGiao>
+    <PhiGiao MaKhuVuc="KV001">15000</PhiGiao>
     <ChiTiet MaSach="S016">
       <SoLuong>1</SoLuong>
       <DonGia>72000</DonGia>
@@ -169,6 +172,7 @@
     <NguoiNhan>Nguyễn Văn An</NguoiNhan>
     <SoDienThoai>0905123456</SoDienThoai>
     <DiaChiGiao>12 Nguyễn Văn Linh, P. Hải Châu, TP. Đà Nẵng</DiaChiGiao>
+    <PhiGiao MaKhuVuc="KV001">15000</PhiGiao>
     <ChiTiet MaSach="S013">
       <SoLuong>1</SoLuong>
       <DonGia>60000</DonGia>

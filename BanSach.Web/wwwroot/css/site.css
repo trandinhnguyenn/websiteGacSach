@@ -2470,6 +2470,17 @@ a:hover {
     font-weight: 600;
 }
 
+/* Dòng phụ dưới nhãn (tên khu vực giao) */
+.tom-tat__phu {
+    display: block;
+    font-size: .8125rem;
+    color: var(--chu-phu);
+}
+
+.goi-y-mien-phi {
+    margin-top: -.5rem;
+}
+
 /* Ô mã khuyến mãi ở trang đặt hàng */
 .khung-ma-km {
     border-top: 1px solid var(--ke);
@@ -2957,4 +2968,14 @@ a:hover {
 
 .bang-khuyen-mai td:nth-child(2) {
     min-width: 16rem;
+}
+
+/* ---------- Quản lý phí giao hàng ---------- */
+.khung-mien-phi {
+    max-width: 28rem;
+    margin-bottom: 1.5rem;
+}
+
+.dong-tat td {
+    color: var(--chu-phu);
 }

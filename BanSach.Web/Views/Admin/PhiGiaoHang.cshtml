@@ -1,0 +1,88 @@
+@{
+    ViewData["Title"] = "Phí giao hàng";
+}
+
+<div class="tieu-de-trang">
+    <h1>Phí giao hàng</h1>
+    <button type="button" class="btn btn-primary" id="nutThem">+ Thêm khu vực</button>
+</div>
+<p class="text-muted">Khách chọn khu vực lúc đặt hàng, phí được chốt vào đơn. Đổi phí ở đây không ảnh hưởng các đơn đã đặt.</p>
+
+<form class="khung-mien-phi" id="formMienPhi" novalidate>
+    <div>
+        <label for="mienPhiTu" class="form-label">Miễn phí giao cho đơn từ (VNĐ)</label>
+        <div class="input-group">
+            <input type="number" class="form-control" id="mienPhiTu" min="1" step="1000" placeholder="Để trống = không miễn phí" aria-describedby="goiYMienPhi">
+            <button type="submit" class="btn btn-outline-secondary" id="nutLuuMienPhi">Lưu</button>
+        </div>
+        <div class="form-text" id="goiYMienPhi">Tính trên tiền hàng sau khi trừ mã giảm giá, áp dụng cho mọi khu vực.</div>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-hover bang-quan-tri">
+        <thead>
+            <tr>
+                <th>Mã</th>
+                <th>Khu vực</th>
+                <th class="text-end">Phí giao</th>
+                <th>Thời gian</th>
+                <th class="text-end">Số đơn</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody id="bangKhuVuc">
+            <tr><td colspan="6" class="text-muted">Đang tải...</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="modal fade" id="modalKhuVuc" tabindex="-1">
+    <div class="modal-dialog">
+        <form class="modal-content" id="formKhuVuc" novalidate>
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="tieuDeModal">Thêm khu vực</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-danger d-none" data-khung-loi></div>
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label for="tenKhuVuc" class="form-label">Tên khu vực <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="tenKhuVuc" maxlength="100" required>
+                    </div>
+                    <div class="col-12">
+                        <label for="moTaKhuVuc" class="form-label">Gồm những nơi nào</label>
+                        <textarea class="form-control" id="moTaKhuVuc" rows="2" maxlength="300"></textarea>
+                    </div>
+                    <div class="col-sm-4">
+                        <label for="phiGiao" class="form-label">Phí giao (VNĐ) <span class="text-danger">*</span></label>
+                        <input type="number" class="form-control" id="phiGiao" min="0" step="1000" required>
+                    </div>
+                    <div class="col-sm-4 col-6">
+                        <label for="soNgayToiThieu" class="form-label">Nhanh nhất (ngày)</label>
+                        <input type="number" class="form-control" id="soNgayToiThieu" min="0" max="30" step="1" required>
+                    </div>
+                    <div class="col-sm-4 col-6">
+                        <label for="soNgayToiDa" class="form-label">Chậm nhất (ngày)</label>
+                        <input type="number" class="form-control" id="soNgayToiDa" min="0" max="30" step="1" required>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="hoatDongKv" checked>
+                            <label class="form-check-label" for="hoatDongKv">Đang nhận đơn</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="submit" class="btn btn-primary" id="nutLuu">Lưu</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/admin/phi-giao-hang.js" asp-append-version="true"></script>
+}

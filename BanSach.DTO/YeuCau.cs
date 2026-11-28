@@ -15,6 +15,7 @@ namespace BanSach.DTO
         public string? DiaChiGiao { get; set; }
         public string? GhiChu { get; set; }
         public string? MaKhuyenMai { get; set; }    // không bắt buộc
+        public string? MaKhuVuc { get; set; }       // khu vực giao (PhiGiaoHang.xml), bắt buộc
     }
 
     // Admin chuyển trạng thái đơn: ChoXacNhan -> DaXacNhan -> DangGiao -> HoanThanh, hoặc sang DaHuy

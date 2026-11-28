@@ -2,7 +2,8 @@
 <!--
   Báo cáo doanh thu: biến đổi DonHang.xml thành trang HTML.
   Đầu vào chính: DonHang.xml. Tham số $sach: toàn bộ Sach.xml để lấy tên sách.
-  Chỉ đơn "HoanThanh" mới tính vào doanh thu. Doanh thu = tiền hàng (SoLuong × DonGia) - tiền giảm bằng mã khuyến mãi (GiamGia).
+  Chỉ đơn "HoanThanh" mới tính vào doanh thu. Doanh thu = tiền hàng (SoLuong × DonGia) - tiền giảm bằng mã khuyến mãi (GiamGia) + phí giao (PhiGiao),
+  tức đúng số tiền khách trả.
   Kỹ thuật XSLT 1.0:
     - Ba nhóm Muenchian: đơn hoàn thành theo tháng (substring(NgayDat, 1, 7)), dòng chi tiết theo mã sách,
       và dòng giảm giá theo mã khuyến mãi (GiamGia/@MaKhuyenMai)
@@ -35,7 +36,8 @@
       </xsl:call-template>
     </xsl:variable>
     <xsl:variable name="tienGiam" select="sum($donXong/GiamGia)" />
-    <xsl:variable name="doanhThu" select="$tienHang - $tienGiam" />
+    <xsl:variable name="tienGiao" select="sum($donXong/PhiGiao)" />
+    <xsl:variable name="doanhThu" select="$tienHang - $tienGiam + $tienGiao" />
 
     <html lang="vi">
       <head>
@@ -87,6 +89,7 @@
                       <th class="so">Số đơn</th>
                       <th class="so">Số cuốn</th>
                       <th class="so">Giảm giá</th>
+                      <th class="so">Phí giao</th>
                       <th class="so">Doanh thu</th>
                     </tr>
                   </thead>
@@ -100,13 +103,14 @@
                         <td class="so"><xsl:value-of select="count($donTrongThang)" /></td>
                         <td class="so"><xsl:value-of select="sum($donTrongThang/ChiTiet/SoLuong)" /></td>
                         <td class="so"><xsl:call-template name="so-giam"><xsl:with-param name="tien" select="sum($donTrongThang/GiamGia)" /></xsl:call-template></td>
+                        <td class="so"><xsl:value-of select="format-number(sum($donTrongThang/PhiGiao), '#.##0', 'vn')" /> ₫</td>
                         <td class="so">
                           <xsl:variable name="tienThang">
                             <xsl:call-template name="tong-tien">
                               <xsl:with-param name="dong" select="$donTrongThang/ChiTiet" />
                             </xsl:call-template>
                           </xsl:variable>
-                          <xsl:value-of select="format-number($tienThang - sum($donTrongThang/GiamGia), '#.##0', 'vn')" /> ₫
+                          <xsl:value-of select="format-number($tienThang - sum($donTrongThang/GiamGia) + sum($donTrongThang/PhiGiao), '#.##0', 'vn')" /> ₫
                         </td>
                       </tr>
                     </xsl:for-each>
@@ -117,6 +121,7 @@
                       <td class="so"><xsl:value-of select="count($donXong)" /></td>
                       <td class="so"><xsl:value-of select="sum($donXong/ChiTiet/SoLuong)" /></td>
                       <td class="so"><xsl:call-template name="so-giam"><xsl:with-param name="tien" select="$tienGiam" /></xsl:call-template></td>
+                      <td class="so"><xsl:value-of select="format-number($tienGiao, '#.##0', 'vn')" /> ₫</td>
                       <td class="so"><xsl:value-of select="format-number($doanhThu, '#.##0', 'vn')" /> ₫</td>
                     </tr>
                   </tfoot>
@@ -251,7 +256,7 @@
 
           <footer class="chan-bao-cao">
             <span>Sinh bằng XSLT (BaoCaoDoanhThu.xslt) từ dữ liệu XML của <xsl:value-of select="$tenWeb" /></span>
-            <span>Giá và tiền giảm tính theo lúc khách đặt, lưu trong từng đơn</span>
+            <span>Giá, tiền giảm và phí giao tính theo lúc khách đặt, lưu trong từng đơn</span>
           </footer>
         </main>
       </body>
@@ -270,7 +275,7 @@
     <tr>
       <td><span class="nhan"><xsl:value-of select="$ten" /></span></td>
       <td class="so"><xsl:value-of select="count($don)" /></td>
-      <td class="so"><xsl:value-of select="format-number($tien - sum($don/GiamGia), '#.##0', 'vn')" /> ₫</td>
+      <td class="so"><xsl:value-of select="format-number($tien - sum($don/GiamGia) + sum($don/PhiGiao), '#.##0', 'vn')" /> ₫</td>
     </tr>
   </xsl:template>
 

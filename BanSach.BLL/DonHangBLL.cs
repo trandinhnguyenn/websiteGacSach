@@ -23,9 +23,12 @@ namespace BanSach.BLL
         private readonly KhachHangDAL _khachHangDal;
         private readonly NhatKyBLL _nhatKy;
         private readonly KhuyenMaiBLL _khuyenMai;
+        private readonly PhiGiaoHangBLL _phiGiao;
 
-        public DonHangBLL(DonHangDAL donHangDal, SachDAL sachDal, KhachHangDAL khachHangDal, NhatKyBLL nhatKy, KhuyenMaiBLL khuyenMai)
+        public DonHangBLL(DonHangDAL donHangDal, SachDAL sachDal, KhachHangDAL khachHangDal, NhatKyBLL nhatKy,
+            KhuyenMaiBLL khuyenMai, PhiGiaoHangBLL phiGiao)
         {
+            _phiGiao = phiGiao;
             _donHangDal = donHangDal;
             _sachDal = sachDal;
             _khachHangDal = khachHangDal;
@@ -51,7 +54,7 @@ namespace BanSach.BLL
         // Khách đặt hàng từ giỏ. Kiểm tra tồn kho lúc đặt nhưng CHƯA trừ kho:
         // kho chỉ trừ khi admin xác nhận đơn. Giá lưu vào ChiTiet là giá tại thời điểm đặt.
         // Có mã khuyến mãi thì kiểm tra lại mã ngay trong khóa ghi (giỏ có thể đã đổi, mã có thể vừa hết lượt)
-        // và chốt số tiền giảm vào <GiamGia> của đơn.
+        // và chốt số tiền giảm vào <GiamGia> của đơn. Phí giao tính theo khu vực khách chọn, trên tiền hàng sau giảm.
         public DonHangXem DatHang(NguoiThucHien nguoi, List<GioHangDong> gioHang, DatHangYeuCau thongTin)
         {
             if (nguoi.VaiTro != VaiTro.KhachHang || string.IsNullOrEmpty(nguoi.MaKhachHang))
@@ -74,6 +77,7 @@ namespace BanSach.BLL
             kiemTra.Them(!MauSoDienThoai.IsMatch(soDienThoai), "Số điện thoại người nhận phải gồm 10 chữ số, bắt đầu bằng 0");
             kiemTra.BatBuoc(diaChiGiao, "Địa chỉ giao hàng", 200);
             kiemTra.ToiDa(ghiChu, "Ghi chú", 500);
+            kiemTra.Them(string.IsNullOrWhiteSpace(thongTin.MaKhuVuc), "Chọn khu vực giao hàng");
             kiemTra.NemNeuCoLoi();
 
             lock (XmlStore.Khoa)
@@ -129,10 +133,14 @@ namespace BanSach.BLL
                     }
                 }
 
+                var (khuVuc, phiGiao) = _phiGiao.TinhPhi(thongTin.MaKhuVuc, donHang.TamTinh - donHang.GiamGia);
+                donHang.MaKhuVuc = khuVuc.MaKhuVuc;
+                donHang.PhiGiao = phiGiao;
+
                 _donHangDal.Them(donHang);
                 var giamGia = donHang.GiamGia > 0 ? $" (mã {donHang.MaKhuyenMai} giảm {Tien(donHang.GiamGia)})" : string.Empty;
                 _nhatKy.Ghi(nguoi, HanhDongNhatKy.Them, DoiTuongNhatKy.DonHang, donHang.MaDonHang,
-                    $"Khách đặt đơn {donHang.MaDonHang}: {donHang.ChiTiet.Sum(ct => ct.SoLuong)} cuốn, {Tien(donHang.TongTien)}{giamGia}");
+                    $"Khách đặt đơn {donHang.MaDonHang}: {donHang.ChiTiet.Sum(ct => ct.SoLuong)} cuốn, {Tien(donHang.TongTien)}{giamGia}, giao {khuVuc.MaKhuVuc} {(phiGiao > 0 ? Tien(phiGiao) : "miễn phí")}");
                 return ChuyenSangXem(donHang, sachTheoMa);
             }
         }
@@ -383,7 +391,7 @@ namespace BanSach.BLL
             return so.ToString("#,0", TiengViet) + " ₫";
         }
 
-        private static DonHangQuanTri ChuyenSangQuanTri(DonHang dh, Dictionary<string, Sach> sachTheoMa, Dictionary<string, string> tenKhach)
+        private DonHangQuanTri ChuyenSangQuanTri(DonHang dh, Dictionary<string, Sach> sachTheoMa, Dictionary<string, string> tenKhach)
         {
             var xem = ChuyenSangXem(dh, sachTheoMa);
             return new DonHangQuanTri
@@ -402,6 +410,9 @@ namespace BanSach.BLL
                 TamTinh = xem.TamTinh,
                 MaKhuyenMai = xem.MaKhuyenMai,
                 GiamGia = xem.GiamGia,
+                MaKhuVuc = xem.MaKhuVuc,
+                TenKhuVuc = xem.TenKhuVuc,
+                PhiGiao = xem.PhiGiao,
                 TongTien = xem.TongTien,
                 CoTheHuy = xem.CoTheHuy,
                 TenKhachHang = tenKhach.GetValueOrDefault(dh.MaKhachHang) ?? $"Khách {dh.MaKhachHang} (đã xóa)",
@@ -411,7 +422,7 @@ namespace BanSach.BLL
             };
         }
 
-        private static DonHangXem ChuyenSangXem(DonHang dh, Dictionary<string, Sach> sachTheoMa)
+        private DonHangXem ChuyenSangXem(DonHang dh, Dictionary<string, Sach> sachTheoMa)
         {
             return new DonHangXem
             {
@@ -441,6 +452,9 @@ namespace BanSach.BLL
                 TamTinh = dh.TamTinh,
                 MaKhuyenMai = dh.MaKhuyenMai,
                 GiamGia = dh.GiamGia,
+                MaKhuVuc = dh.MaKhuVuc,
+                TenKhuVuc = _phiGiao.TenKhuVuc(dh.MaKhuVuc),
+                PhiGiao = dh.PhiGiao,
                 TongTien = dh.TongTien,
                 CoTheHuy = dh.TrangThai == TrangThaiDonHang.ChoXacNhan
             };

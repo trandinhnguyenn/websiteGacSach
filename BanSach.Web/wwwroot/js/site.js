@@ -181,13 +181,25 @@ const BanSach = (() => {
             : tien(s.giaBan);
     }
 
-    // Dòng "Tạm tính" + "Giảm giá (mã ...)" đặt trên dòng Tổng cộng, chỉ khi đơn có dùng mã khuyến mãi
-    function dongGiamGia(don) {
-        if (!don.giamGia) {
+    // Thời gian giao dự kiến của một khu vực: 0 ngày = trong ngày
+    function thoiGianGiao(kv) {
+        if (kv.soNgayToiDa === 0) {
+            return 'giao trong ngày';
+        }
+        return kv.soNgayToiThieu === kv.soNgayToiDa
+            ? `${kv.soNgayToiDa} ngày`
+            : `${kv.soNgayToiThieu}–${kv.soNgayToiDa} ngày`;
+    }
+
+    // Các dòng "Tạm tính", "Giảm giá (mã ...)", "Phí giao hàng" đặt trên dòng Tổng cộng.
+    // Đơn cũ không dùng mã và chưa có phí giao thì không hiện gì (tổng = tạm tính).
+    function dongTienDon(don) {
+        if (!don.giamGia && !don.maKhuVuc) {
             return '';
         }
         return `<div class="tom-tat__dong"><span>Tạm tính</span><span>${tien(don.tamTinh)}</span></div>
-            <div class="tom-tat__dong tom-tat__dong--giam"><span>Giảm giá <span class="ma">${e(don.maKhuyenMai)}</span></span><span>−${tien(don.giamGia)}</span></div>`;
+            ${don.giamGia ? `<div class="tom-tat__dong tom-tat__dong--giam"><span>Giảm giá <span class="ma">${e(don.maKhuyenMai)}</span></span><span>−${tien(don.giamGia)}</span></div>` : ''}
+            ${don.maKhuVuc ? `<div class="tom-tat__dong"><span>Phí giao hàng<span class="tom-tat__phu">${e(don.tenKhuVuc)}</span></span><span>${don.phiGiao ? tien(don.phiGiao) : 'Miễn phí'}</span></div>` : ''}`;
     }
 
     function duongDanSach(maSach) {
@@ -474,7 +486,7 @@ const BanSach = (() => {
         }
     });
 
-    return { api, e, tien, ngayGio, sao, diemDanhGia, giaBan, phanTramGiam, dongGiamGia, thongBao, hienLoi, anLoi, phanTrang, doiGoXong, anhBia, theSach, theChoTai, duongDanSach,
+    return { api, e, tien, ngayGio, sao, diemDanhGia, giaBan, phanTramGiam, dongTienDon, thoiGianGiao, thongBao, hienLoi, anLoi, phanTrang, doiGoXong, anhBia, theSach, theChoTai, duongDanSach,
         coSachHetHang, soCuonDatDuoc, LOI_HET_HANG,
         taiGio, themVaoGio, dongGio, LoiApi, quyTacMatKhau, theoDoiMatKhau, laQuanTri };
 })();

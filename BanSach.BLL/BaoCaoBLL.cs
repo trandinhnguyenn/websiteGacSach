@@ -59,6 +59,7 @@ namespace BanSach.BLL
             thamSo.AddParam("maDonHang", string.Empty, maDonHang);
             thamSo.AddParam("sach", string.Empty, _store.Doc("Sach.xml").CreateNavigator());
             thamSo.AddParam("khachHang", string.Empty, _store.Doc("KhachHang.xml").CreateNavigator());
+            thamSo.AddParam("phiGiaoHang", string.Empty, _store.Doc("PhiGiaoHang.xml").CreateNavigator());
             thamSo.AddParam("email", string.Empty, cuaHang.Email);
             thamSo.AddParam("soDienThoai", string.Empty, cuaHang.SoDienThoai);
             thamSo.AddParam("ngayIn", string.Empty, DateTime.Now.ToString("HH:mm dd/MM/yyyy"));

@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Hóa đơn bán hàng của MỘT đơn: biến đổi DonHang.xml, chọn đơn theo tham số $maDonHang.
-  Tham số $sach (Sach.xml) và $khachHang (KhachHang.xml) để ghép tên sách, tên khách theo khóa ngoại.
+  Tham số $sach (Sach.xml), $khachHang (KhachHang.xml), $phiGiaoHang (PhiGiaoHang.xml) để ghép tên sách,
+  tên khách, tên khu vực giao theo khóa ngoại.
   Quyền xem đã kiểm tra ở C# (khách chỉ in được đơn của mình) trước khi gọi biến đổi.
 -->
 <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
@@ -11,6 +12,7 @@
   <xsl:param name="maDonHang" />
   <xsl:param name="sach" />
   <xsl:param name="khachHang" />
+  <xsl:param name="phiGiaoHang" />
   <xsl:param name="tenWeb" select="'Nhà sách'" />
   <xsl:param name="khauHieu" select="''" />
   <!-- Đường dẫn CSS kèm ?v=<mã băm> (C# tính), sửa file CSS là trình duyệt tải bản mới -->
@@ -147,8 +149,24 @@
           <span>−<xsl:value-of select="format-number($giamGia, '#.##0', 'vn')" /> ₫</span>
         </div>
       </xsl:if>
-      <div><span>Phí giao hàng</span><span>0 ₫</span></div>
-      <div class="tong"><span>Tổng thanh toán</span><span><xsl:value-of select="format-number($tongTien - $giamGia, '#.##0', 'vn')" /> ₫</span></div>
+      <!-- Đơn cũ không có <PhiGiao>: sum() = 0, vẫn in "0 ₫" như trước -->
+      <xsl:variable name="phiGiao" select="sum(PhiGiao)" />
+      <div>
+        <span>
+          Phí giao hàng
+          <xsl:if test="PhiGiao">
+            <xsl:variable name="maKhuVuc" select="PhiGiao/@MaKhuVuc" />
+            <br /><span class="ma"><xsl:value-of select="$phiGiaoHang/BangPhiGiaoHang/KhuVuc[@MaKhuVuc = $maKhuVuc]/TenKhuVuc" /></span>
+          </xsl:if>
+        </span>
+        <span>
+          <xsl:choose>
+            <xsl:when test="PhiGiao and $phiGiao = 0">Miễn phí</xsl:when>
+            <xsl:otherwise><xsl:value-of select="format-number($phiGiao, '#.##0', 'vn')" /> ₫</xsl:otherwise>
+          </xsl:choose>
+        </span>
+      </div>
+      <div class="tong"><span>Tổng thanh toán</span><span><xsl:value-of select="format-number($tongTien - $giamGia + $phiGiao, '#.##0', 'vn')" /> ₫</span></div>
     </div>
     <p class="ghi-chu">Hình thức thanh toán: tiền mặt khi nhận hàng (COD). Giá là giá tại thời điểm đặt hàng.</p>
 

@@ -45,6 +45,7 @@
       <xs:enumeration value="TaiKhoan" />
       <xs:enumeration value="DanhGia" />
       <xs:enumeration value="KhuyenMai" />
+      <xs:enumeration value="PhiGiaoHang" />
     </xs:restriction>
   </xs:simpleType>
 

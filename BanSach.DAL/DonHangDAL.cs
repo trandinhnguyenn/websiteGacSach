@@ -92,6 +92,17 @@ namespace BanSach.DAL
                     });
         }
 
+        // LINQ GroupBy: số đơn (kể cả đơn hủy) giao tới từng khu vực, để chặn xóa khu vực đã có đơn
+        public Dictionary<string, int> DemTheoTungKhuVuc()
+        {
+            var doc = _store.Doc(TenFile);
+            return doc.Root!.Elements("DonHang")
+                .Select(e => (string?)e.Element("PhiGiao")?.Attribute("MaKhuVuc"))
+                .Where(ma => ma != null)
+                .GroupBy(ma => ma!)
+                .ToDictionary(nhom => nhom.Key, nhom => nhom.Count());
+        }
+
         // XPath: đếm số đơn của một khách hàng (dùng để chặn xóa khách đã mua)
         public int DemTheoKhachHang(string maKhachHang)
         {
@@ -161,6 +172,8 @@ namespace BanSach.DAL
                 GhiChu = (string?)e.Element("GhiChu"),
                 MaKhuyenMai = (string?)e.Element("GiamGia")?.Attribute("MaKhuyenMai"),
                 GiamGia = (decimal?)e.Element("GiamGia") ?? 0,
+                MaKhuVuc = (string?)e.Element("PhiGiao")?.Attribute("MaKhuVuc"),
+                PhiGiao = (decimal?)e.Element("PhiGiao") ?? 0,
                 ChiTiet = e.Elements("ChiTiet")
                     .Select(ct => new ChiTietDonHang
                     {
@@ -187,6 +200,9 @@ namespace BanSach.DAL
                 string.IsNullOrEmpty(dh.MaKhuyenMai) || dh.GiamGia <= 0
                     ? null
                     : new XElement("GiamGia", new XAttribute("MaKhuyenMai", dh.MaKhuyenMai), dh.GiamGia),
+                string.IsNullOrEmpty(dh.MaKhuVuc)
+                    ? null
+                    : new XElement("PhiGiao", new XAttribute("MaKhuVuc", dh.MaKhuVuc), dh.PhiGiao),
                 dh.ChiTiet.Select(ct => new XElement("ChiTiet",
                     new XAttribute("MaSach", ct.MaSach),
                     new XElement("SoLuong", ct.SoLuong),

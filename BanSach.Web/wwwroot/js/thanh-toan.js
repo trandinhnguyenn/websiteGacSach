@@ -1,8 +1,9 @@
 // Trang đặt hàng: điền sẵn từ GET /api/taikhoan/hoso, gửi POST /api/donhang (giỏ lấy từ session ở server).
-// Mã khuyến mãi: thử bằng GET /api/khuyenmai/ap-dung/{ma}; server tính lại lần nữa lúc đặt.
+// Mã khuyến mãi: thử bằng GET /api/khuyenmai/ap-dung/{ma}; phí giao lấy bảng từ GET /api/phigiaohang.
+// Số tiền ở đây chỉ để khách xem trước, server tính lại toàn bộ lúc đặt.
 (() => {
     'use strict';
-    const { api, e, tien, anhBia, taiGio, hienLoi, anLoi, thongBao, coSachHetHang, LOI_HET_HANG } = BanSach;
+    const { thoiGianGiao, api, e, tien, anhBia, taiGio, hienLoi, anLoi, thongBao, coSachHetHang, LOI_HET_HANG } = BanSach;
 
     const form = document.getElementById('formDatHang');
     const khungLoi = document.getElementById('loiDatHang');
@@ -13,6 +14,9 @@
 
     let tamTinh = 0;
     let maDangAp = null;    // { maKhuyenMai, giamGia, tongTien } khi đã áp mã thành công
+    let bangPhi = null;     // { mienPhiTu, khuVuc: [...] }
+    const oKhuVuc = document.getElementById('khuVucGiao');
+    const KHOA_KHU_VUC = 'gacsach.khuVucGiao';     // nhớ khu vực lần trước trên máy này
 
     function veTomTat(gio) {
         if (gio.dong.length === 0) {
@@ -46,14 +50,59 @@
         nut.disabled = hetHang;
     }
 
+    function khuVucDangChon() {
+        return bangPhi ? bangPhi.khuVuc.find(kv => kv.maKhuVuc === oKhuVuc.value) : null;
+    }
+
+    // Miễn phí giao khi tiền hàng SAU khi trừ mã giảm giá đạt ngưỡng (giống cách server tính)
     function veTien() {
         const giam = maDangAp ? maDangAp.giamGia : 0;
+        const tienHang = tamTinh - giam;
+        const mienPhiTu = bangPhi ? bangPhi.mienPhiTu : null;
+        const duMienPhi = mienPhiTu != null && tienHang >= mienPhiTu;
+        const kv = khuVucDangChon();
+        const phi = kv && !duMienPhi ? kv.phiGiao : 0;
+
         document.getElementById('tamTinh').textContent = tien(tamTinh);
         document.getElementById('dongGiam').hidden = !maDangAp;
         document.getElementById('maDaAp').textContent = maDangAp ? maDangAp.maKhuyenMai : '';
         document.getElementById('tienGiam').textContent = `−${tien(giam)}`;
-        document.getElementById('tongThanhToan').textContent = tien(tamTinh - giam);
+        document.getElementById('phiGiao').textContent = !kv ? 'Chọn khu vực' : (phi > 0 ? tien(phi) : 'Miễn phí');
+        document.getElementById('tongThanhToan').textContent = tien(tienHang + phi);
+
+        const goiY = document.getElementById('goiYMienPhi');
+        goiY.hidden = mienPhiTu == null || tamTinh === 0;
+        if (!goiY.hidden) {
+            goiY.textContent = duMienPhi
+                ? `Đơn từ ${tien(mienPhiTu)} được miễn phí giao hàng.`
+                : `Mua thêm ${tien(mienPhiTu - tienHang)} để được miễn phí giao hàng.`;
+        }
+        document.getElementById('goiYKhuVuc').textContent = kv
+            ? [kv.moTa, `Dự kiến ${thoiGianGiao(kv)}`].filter(Boolean).join(' · ')
+            : '';
     }
+
+    async function taiBangPhi() {
+        try {
+            bangPhi = await api('/api/phigiaohang');
+            let daChon = '';
+            try { daChon = localStorage.getItem(KHOA_KHU_VUC) || ''; } catch { /* trình duyệt chặn lưu trữ */ }
+            oKhuVuc.innerHTML = '<option value="">Chọn khu vực giao hàng</option>' + bangPhi.khuVuc.map(kv =>
+                `<option value="${e(kv.maKhuVuc)}">${e(kv.tenKhuVuc)} · ${kv.phiGiao > 0 ? tien(kv.phiGiao) : 'miễn phí'}</option>`).join('');
+            if (bangPhi.khuVuc.some(kv => kv.maKhuVuc === daChon)) {
+                oKhuVuc.value = daChon;
+            }
+        } catch (loi) {
+            oKhuVuc.innerHTML = '<option value="">Không tải được bảng phí giao</option>';
+            thongBao(loi.message, 'danger');
+        }
+        veTien();
+    }
+
+    oKhuVuc.addEventListener('change', () => {
+        try { localStorage.setItem(KHOA_KHU_VUC, oKhuVuc.value); } catch { /* bỏ qua */ }
+        veTien();
+    });
 
     function veKetQuaMa(noiDung, loai) {
         ketQuaMa.className = `ket-qua-ma ket-qua-ma--${loai}`;
@@ -166,7 +215,8 @@
                     soDienThoai: document.getElementById('soDienThoai').value,
                     diaChiGiao: document.getElementById('diaChiGiao').value,
                     ghiChu: document.getElementById('ghiChu').value,
-                    maKhuyenMai: maDangAp ? maDangAp.maKhuyenMai : null
+                    maKhuyenMai: maDangAp ? maDangAp.maKhuyenMai : null,
+                    maKhuVuc: oKhuVuc.value
                 }
             });
             location.href = `/DonHang/ChiTiet/${encodeURIComponent(donHang.maDonHang)}?moi=1`;
@@ -179,4 +229,5 @@
     });
 
     batDau();
+    taiBangPhi();
 })();

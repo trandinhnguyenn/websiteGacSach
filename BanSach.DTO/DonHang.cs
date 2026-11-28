@@ -13,10 +13,12 @@ namespace BanSach.DTO
         public string? GhiChu { get; set; }
         public string? MaKhuyenMai { get; set; }    // <GiamGia MaKhuyenMai="...">, null nếu không dùng mã
         public decimal GiamGia { get; set; }        // số tiền giảm chốt lúc đặt, 0 nếu không dùng mã
+        public string? MaKhuVuc { get; set; }       // <PhiGiao MaKhuVuc="...">, null ở đơn đặt trước khi có bảng phí
+        public decimal PhiGiao { get; set; }        // phí giao chốt lúc đặt, 0 nếu miễn phí
         public List<ChiTietDonHang> ChiTiet { get; set; } = new List<ChiTietDonHang>();
 
         // Tính ra, không lưu trong XML
         public decimal TamTinh => ChiTiet.Sum(ct => ct.ThanhTien);
-        public decimal TongTien => TamTinh - GiamGia;
+        public decimal TongTien => TamTinh - GiamGia + PhiGiao;     // khách phải trả
     }
 }

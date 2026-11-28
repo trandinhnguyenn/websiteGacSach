@@ -20,6 +20,7 @@ namespace BanSach.BLL
             ["KhachHang.xml"] = new MoTaFile("DanhSachKhachHang", "KhachHang", "MaKhachHang", "Hồ sơ khách hàng", true, true, null),
             ["DonHang.xml"] = new MoTaFile("DanhSachDonHang", "DonHang", "MaDonHang", "Đơn hàng và chi tiết đơn", true, false,
                 "Đơn hàng gắn với tồn kho nên chỉ tạo / đổi qua quy trình đặt hàng"),
+            ["PhiGiaoHang.xml"] = new MoTaFile("BangPhiGiaoHang", "KhuVuc", "MaKhuVuc", "Khu vực giao và phí giao hàng", true, true, null),
             ["KhuyenMai.xml"] = new MoTaFile("DanhSachKhuyenMai", "KhuyenMai", "MaKhuyenMai", "Mã khuyến mãi", true, true, null),
             ["DanhGia.xml"] = new MoTaFile("DanhSachDanhGia", "DanhGia", "MaDanhGia", "Đánh giá sách của khách", true, false,
                 "Đánh giá do khách tự viết sau khi nhận sách, không nhập từ file"),
@@ -229,6 +230,7 @@ namespace BanSach.BLL
         //  - DonHang/@MaKhachHang, TaiKhoan/@MaKhachHang phải có trong KhachHang.xml
         //  - DanhGia/@MaSach, DanhGia/@MaKhachHang phải có trong Sach.xml, KhachHang.xml
         //  - DonHang/GiamGia/@MaKhuyenMai phải có trong KhuyenMai.xml
+        //  - DonHang/PhiGiao/@MaKhuVuc phải có trong PhiGiaoHang.xml
         private List<string> KiemTraKhoaNgoai(string tenFile, XDocument sauKhiNhap)
         {
             var loi = new List<string>();
@@ -281,6 +283,13 @@ namespace BanSach.BLL
                         ma => $"Mã {ma} đã dùng trong đơn hàng nên không bỏ đi được (tắt mã bằng HoatDong = false)");
                     break;
                 }
+                case "PhiGiaoHang.xml":
+                {
+                    var maKv = LayGiaTri(sauKhiNhap, "/BangPhiGiaoHang/KhuVuc/@MaKhuVuc");
+                    KiemTra(LayGiaTri(_store.Doc("DonHang.xml"), "/DanhSachDonHang/DonHang/PhiGiao/@MaKhuVuc"), maKv,
+                        ma => $"Khu vực {ma} đã có đơn hàng nên không bỏ đi được (tắt bằng HoatDong = false)");
+                    break;
+                }
             }
             return loi;
         }
@@ -302,6 +311,18 @@ namespace BanSach.BLL
                         DonToiThieu = (decimal?)e.Element("DonToiThieu")
                     };
                     loi.AddRange(KhuyenMaiBLL.LoiQuyTac(km).Select(l => $"Mã {(string?)e.Attribute("MaKhuyenMai")}: {l}"));
+                }
+                return loi;
+            }
+            if (tenFile == "PhiGiaoHang.xml")
+            {
+                foreach (var e in sauKhiNhap.Root!.Elements("KhuVuc"))
+                {
+                    var loiNgay = PhiGiaoHangBLL.LoiQuyTac((int)e.Element("SoNgayToiThieu")!, (int)e.Element("SoNgayToiDa")!);
+                    if (loiNgay != null)
+                    {
+                        loi.Add($"Khu vực {(string?)e.Attribute("MaKhuVuc")}: {loiNgay}");
+                    }
                 }
                 return loi;
             }

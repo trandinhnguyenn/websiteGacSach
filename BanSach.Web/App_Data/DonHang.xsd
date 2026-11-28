@@ -88,6 +88,29 @@
     </xs:simpleContent>
   </xs:complexType>
 
+  <xs:simpleType name="MaKhuVucType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="KV[0-9]{3,}" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Phí giao được bằng 0 (miễn phí giao vì đơn đủ lớn) -->
+  <xs:simpleType name="PhiType">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0" />
+      <xs:maxInclusive value="1000000" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Phí giao chốt lúc đặt; attribute là khu vực khách chọn (khóa ngoại -> PhiGiaoHang.xml) -->
+  <xs:complexType name="PhiGiaoType">
+    <xs:simpleContent>
+      <xs:extension base="PhiType">
+        <xs:attribute name="MaKhuVuc" type="MaKhuVucType" use="required" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
   <!-- Chi tiết đơn: MaSach là khóa ngoại nên để attribute, số lượng/đơn giá là dữ liệu nên để element -->
   <xs:complexType name="ChiTietType">
     <xs:sequence>
@@ -109,8 +132,11 @@
               <xs:element name="SoDienThoai" type="SoDienThoaiType" />
               <xs:element name="DiaChiGiao" type="ChuoiBatBuoc200" />
               <xs:element name="GhiChu" type="GhiChuType" minOccurs="0" />
-              <!-- Có khi khách dùng mã khuyến mãi. Tổng thanh toán = tổng (SoLuong × DonGia) - GiamGia -->
+              <!-- Có khi khách dùng mã khuyến mãi. Tiền hàng = tổng (SoLuong × DonGia) - GiamGia -->
               <xs:element name="GiamGia" type="GiamGiaType" minOccurs="0" />
+              <!-- Đơn đặt từ khi có bảng phí giao đều có phần tử này; đơn cũ không có = 0 ₫.
+                   Khách trả = tổng (SoLuong × DonGia) - GiamGia + PhiGiao -->
+              <xs:element name="PhiGiao" type="PhiGiaoType" minOccurs="0" />
               <!-- Chi tiết lồng bên trong đơn, mỗi đơn ít nhất 1 dòng -->
               <xs:element name="ChiTiet" type="ChiTietType" minOccurs="1" maxOccurs="unbounded" />
             </xs:sequence>

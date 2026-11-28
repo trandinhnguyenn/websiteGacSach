@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <!-- Mã khu vực giao: KV + ít nhất 3 chữ số (KV001...) -->
+  <xs:simpleType name="MaKhuVucType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="KV[0-9]{3,}" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TenKhuVucType">
+    <xs:restriction base="xs:token">
+      <xs:minLength value="1" />
+      <xs:maxLength value="100" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="MoTaType">
+    <xs:restriction base="xs:token">
+      <xs:maxLength value="300" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Phí giao: số nguyên đồng, được bằng 0 (khu vực giao miễn phí) -->
+  <xs:simpleType name="PhiType">
+    <xs:restriction base="xs:decimal">
+      <xs:fractionDigits value="0" />
+      <xs:minInclusive value="0" />
+      <xs:maxInclusive value="1000000" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Ngưỡng miễn phí giao: > 0 -->
+  <xs:simpleType name="NguongType">
+    <xs:restriction base="xs:decimal">
+      <xs:fractionDigits value="0" />
+      <xs:minExclusive value="0" />
+      <xs:maxInclusive value="100000000" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Số ngày giao dự kiến: 0 = giao trong ngày -->
+  <xs:simpleType name="SoNgayType">
+    <xs:restriction base="xs:int">
+      <xs:minInclusive value="0" />
+      <xs:maxInclusive value="30" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="BangPhiGiaoHang">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="KhuVuc" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="TenKhuVuc" type="TenKhuVucType" />
+              <xs:element name="MoTa" type="MoTaType" minOccurs="0" />
+              <xs:element name="PhiGiao" type="PhiType" />
+              <!-- SoNgayToiDa >= SoNgayToiThieu kiểm tra ở BLL (XSD 1.0 không so 2 phần tử được) -->
+              <xs:element name="SoNgayToiThieu" type="SoNgayType" />
+              <xs:element name="SoNgayToiDa" type="SoNgayType" />
+              <xs:element name="HoatDong" type="xs:boolean" />
+            </xs:sequence>
+            <xs:attribute name="MaKhuVuc" type="MaKhuVucType" use="required" />
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <!-- Thiết lập chung để ở attribute của phần tử gốc: tiền hàng (sau khi trừ mã giảm giá) từ mức này thì miễn phí giao.
+           Bỏ attribute = không có chương trình miễn phí giao. -->
+      <xs:attribute name="MienPhiTu" type="NguongType" use="optional" />
+    </xs:complexType>
+
+    <xs:key name="KhoaMaKhuVuc">
+      <xs:selector xpath="KhuVuc" />
+      <xs:field xpath="@MaKhuVuc" />
+    </xs:key>
+    <!-- Hai khu vực không được trùng tên, khách chọn theo tên -->
+    <xs:unique name="DuyNhatTenKhuVuc">
+      <xs:selector xpath="KhuVuc" />
+      <xs:field xpath="TenKhuVuc" />
+    </xs:unique>
+  </xs:element>
+
+</xs:schema>

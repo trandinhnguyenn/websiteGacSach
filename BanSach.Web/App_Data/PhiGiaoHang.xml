@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BangPhiGiaoHang xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="PhiGiaoHang.xsd" MienPhiTu="300000">
+  <KhuVuc MaKhuVuc="KV001">
+    <TenKhuVuc>Đà Nẵng - khu trung tâm</TenKhuVuc>
+    <MoTa>Các phường Hải Châu, Thanh Khê, Sơn Trà, Ngũ Hành Sơn, Liên Chiểu, Cẩm Lệ</MoTa>
+    <PhiGiao>15000</PhiGiao>
+    <SoNgayToiThieu>1</SoNgayToiThieu>
+    <SoNgayToiDa>1</SoNgayToiDa>
+    <HoatDong>true</HoatDong>
+  </KhuVuc>
+  <KhuVuc MaKhuVuc="KV002">
+    <TenKhuVuc>Đà Nẵng - các xã và khu Quảng Nam cũ</TenKhuVuc>
+    <MoTa>Hòa Vang, Hội An, Điện Bàn, Tam Kỳ và các xã miền núi</MoTa>
+    <PhiGiao>25000</PhiGiao>
+    <SoNgayToiThieu>1</SoNgayToiThieu>
+    <SoNgayToiDa>2</SoNgayToiDa>
+    <HoatDong>true</HoatDong>
+  </KhuVuc>
+  <KhuVuc MaKhuVuc="KV003">
+    <TenKhuVuc>Các tỉnh miền Trung</TenKhuVuc>
+    <MoTa>Huế, Quảng Trị, Quảng Ngãi, Gia Lai, Khánh Hòa...</MoTa>
+    <PhiGiao>30000</PhiGiao>
+    <SoNgayToiThieu>2</SoNgayToiThieu>
+    <SoNgayToiDa>3</SoNgayToiDa>
+    <HoatDong>true</HoatDong>
+  </KhuVuc>
+  <KhuVuc MaKhuVuc="KV004">
+    <TenKhuVuc>Hà Nội và TP. Hồ Chí Minh</TenKhuVuc>
+    <PhiGiao>35000</PhiGiao>
+    <SoNgayToiThieu>2</SoNgayToiThieu>
+    <SoNgayToiDa>4</SoNgayToiDa>
+    <HoatDong>true</HoatDong>
+  </KhuVuc>
+  <KhuVuc MaKhuVuc="KV005">
+    <TenKhuVuc>Các tỉnh, thành khác</TenKhuVuc>
+    <PhiGiao>40000</PhiGiao>
+    <SoNgayToiThieu>3</SoNgayToiThieu>
+    <SoNgayToiDa>5</SoNgayToiDa>
+    <HoatDong>true</HoatDong>
+  </KhuVuc>
+  <KhuVuc MaKhuVuc="KV006">
+    <TenKhuVuc>Đảo xa (Lý Sơn, Côn Đảo, Phú Quốc)</TenKhuVuc>
+    <MoTa>Tạm ngưng nhận đơn trong mùa mưa bão</MoTa>
+    <PhiGiao>60000</PhiGiao>
+    <SoNgayToiThieu>5</SoNgayToiThieu>
+    <SoNgayToiDa>7</SoNgayToiDa>
+    <HoatDong>false</HoatDong>
+  </KhuVuc>
+</BangPhiGiaoHang>

@@ -24,6 +24,7 @@ builder.Services.AddSingleton<DonHangDAL>();
 builder.Services.AddSingleton<NhatKyDAL>();
 builder.Services.AddSingleton<DanhGiaDAL>();
 builder.Services.AddSingleton<KhuyenMaiDAL>();
+builder.Services.AddSingleton<PhiGiaoHangDAL>();
 
 builder.Services.AddSingleton<NhatKyBLL>();
 builder.Services.AddSingleton<TheLoaiBLL>();
@@ -32,6 +33,7 @@ builder.Services.AddSingleton<KhachHangBLL>();
 builder.Services.AddSingleton<TaiKhoanBLL>();
 builder.Services.AddSingleton<GioHangBLL>();
 builder.Services.AddSingleton<KhuyenMaiBLL>();
+builder.Services.AddSingleton<PhiGiaoHangBLL>();
 builder.Services.AddSingleton<DonHangBLL>();
 builder.Services.AddSingleton<DuLieuBLL>();
 builder.Services.AddSingleton<DanhGiaBLL>();

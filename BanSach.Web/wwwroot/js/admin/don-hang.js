@@ -2,7 +2,7 @@
 // chuyển trạng thái POST /api/quantri/donhang/{ma}/trangthai. Thứ tự các bước và việc trừ / hoàn kho do server quyết định.
 (() => {
     'use strict';
-    const { dongGiamGia, api, e, tien, ngayGio, anhBia, thongBao, hienLoi, anLoi, phanTrang, doiGoXong } = BanSach;
+    const { dongTienDon, api, e, tien, ngayGio, anhBia, thongBao, hienLoi, anLoi, phanTrang, doiGoXong } = BanSach;
 
     const MAU_TRANG_THAI = { ChoXacNhan: 'vang', DaXacNhan: 'cham', DangGiao: 'cham', HoanThanh: 'den', DaHuy: 'do' };
     // Nhãn nút cho từng bước tiến tới (bước hủy đặt nhãn riêng vì còn tùy đơn đã trừ kho hay chưa)
@@ -127,7 +127,7 @@
                             </div>
                             <span>${tien(ct.thanhTien)}</span>
                         </div>`).join('')}
-                    ${dongGiamGia(don)}
+                    ${dongTienDon(don)}
                     <div class="tom-tat__dong tom-tat__dong--tong"><span>Tổng cộng (${don.tongSoLuong} cuốn)</span><strong>${tien(don.tongTien)}</strong></div>
                 </div>
                 <div class="col-md-5">
