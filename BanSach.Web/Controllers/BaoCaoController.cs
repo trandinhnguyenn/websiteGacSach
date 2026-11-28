@@ -15,12 +15,14 @@ namespace BanSach.Web.Controllers
     {
         private readonly BaoCaoBLL _baoCao;
         private readonly DonHangBLL _donHangBll;
+        private readonly PhieuNhapBLL _phieuNhapBll;
         private readonly IFileVersionProvider _phienBanFile;
 
-        public BaoCaoController(BaoCaoBLL baoCao, DonHangBLL donHangBll, IFileVersionProvider phienBanFile)
+        public BaoCaoController(BaoCaoBLL baoCao, DonHangBLL donHangBll, PhieuNhapBLL phieuNhapBll, IFileVersionProvider phienBanFile)
         {
             _baoCao = baoCao;
             _donHangBll = donHangBll;
+            _phieuNhapBll = phieuNhapBll;
             _phienBanFile = phienBanFile;
         }
 
@@ -66,6 +68,21 @@ namespace BanSach.Web.Controllers
                 ? "/Admin/DonHang"
                 : $"/DonHang/ChiTiet/{Uri.EscapeDataString(don.MaDonHang)}";
             return Html(_baoCao.InHoaDon(don.MaDonHang, CuaHang, trangQuayLai));
+        }
+
+        // /BaoCao/PhieuNhap/PN001
+        [Authorize(Roles = VaiTro.Admin)]
+        public IActionResult PhieuNhap(string id)
+        {
+            try
+            {
+                _phieuNhapBll.LayChiTiet(id ?? string.Empty);
+            }
+            catch (LoiNghiepVuException)
+            {
+                return NotFound();
+            }
+            return Html(_baoCao.InPhieuNhap(id!, CuaHang));
         }
 
         private ContentResult Html(byte[] noiDung)

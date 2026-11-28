@@ -2979,3 +2979,62 @@ a:hover {
 .dong-tat td {
     color: var(--chu-phu);
 }
+
+/* ---------- Phiếu nhập kho ---------- */
+.dong-da-huy td {
+    color: var(--chu-phu);
+}
+
+#bangPhieuNhap strong + .nhan {
+    margin-left: .35rem;
+}
+
+.bang-dong-nhap td:first-child {
+    min-width: 18rem;
+}
+
+.bang-dong-nhap .cot-so-luong {
+    width: 7rem;
+}
+
+.bang-dong-nhap .cot-gia-nhap {
+    width: 9.5rem;
+}
+
+.tong-phieu-nhap {
+    display: flex;
+    align-items: baseline;
+    gap: .5rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.tong-phieu-nhap strong {
+    font-size: 1.25rem;
+}
+
+/* Điện thoại: mỗi dòng phiếu thành một khối (sách ở trên, SL / giá / thành tiền ở dưới) thay vì bảng vuốt ngang */
+@media (max-width: 767.98px) {
+    .bang-dong-nhap thead {
+        display: none;
+    }
+
+    .bang-dong-nhap tr {
+        display: grid;
+        grid-template-columns: 5rem minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: .5rem;
+        padding: .75rem 0;
+        border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+    }
+
+    .bang-dong-nhap td {
+        display: block;
+        padding: 0;
+        border: 0;
+    }
+
+    .bang-dong-nhap td:first-child {
+        grid-column: 1 / -1;
+        min-width: 0;
+    }
+}

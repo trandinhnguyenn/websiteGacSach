@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachPhieuNhap xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="PhieuNhap.xsd">
+  <PhieuNhap MaPhieuNhap="PN001">
+    <NgayNhap>2026-07-28T09:00:00</NgayNhap>
+    <NhaCungCap>Công ty Phát hành sách Miền Trung</NhaCungCap>
+    <NguoiLap>admin</NguoiLap>
+    <GhiChu>Nhập đầu kỳ, sách văn học và kỹ năng</GhiChu>
+    <TrangThai>DaNhap</TrangThai>
+    <ChiTiet MaSach="S001">
+      <SoLuong>30</SoLuong>
+      <GiaNhap>87000</GiaNhap>
+    </ChiTiet>
+    <ChiTiet MaSach="S002">
+      <SoLuong>20</SoLuong>
+      <GiaNhap>77000</GiaNhap>
+    </ChiTiet>
+    <ChiTiet MaSach="S004">
+      <SoLuong>10</SoLuong>
+      <GiaNhap>68000</GiaNhap>
+    </ChiTiet>
+    <ChiTiet MaSach="S010">
+      <SoLuong>10</SoLuong>
+      <GiaNhap>64000</GiaNhap>
+    </ChiTiet>
+    <ChiTiet MaSach="S011">
+      <SoLuong>15</SoLuong>
+      <GiaNhap>73000</GiaNhap>
+    </ChiTiet>
+  </PhieuNhap>
+  <PhieuNhap MaPhieuNhap="PN002">
+    <NgayNhap>2026-08-20T14:15:00</NgayNhap>
+    <NhaCungCap>Tổng kho sách thiếu nhi Hòa Bình</NhaCungCap>
+    <NguoiLap>admin</NguoiLap>
+    <TrangThai>DaNhap</TrangThai>
+    <ChiTiet MaSach="S013">
+      <SoLuong>40</SoLuong>
+      <GiaNhap>42000</GiaNhap>
+    </ChiTiet>
+    <ChiTiet MaSach="S014">
+      <SoLuong>25</SoLuong>
+      <GiaNhap>31000</GiaNhap>
+    </ChiTiet>
+    <ChiTiet MaSach="S015">
+      <SoLuong>60</SoLuong>
+      <GiaNhap>17000</GiaNhap>
+    </ChiTiet>
+    <ChiTiet MaSach="S016">
+      <SoLuong>10</SoLuong>
+      <GiaNhap>50000</GiaNhap>
+    </ChiTiet>
+  </PhieuNhap>
+  <PhieuNhap MaPhieuNhap="PN003">
+    <NgayNhap>2026-09-15T10:30:00</NgayNhap>
+    <NhaCungCap>Công ty Sách Công nghệ Bách Khoa</NhaCungCap>
+    <NguoiLap>admin</NguoiLap>
+    <TrangThai>DaHuy</TrangThai>
+    <Huy>
+      <NgayHuy>2026-09-16T08:45:00</NgayHuy>
+      <NguoiHuy>admin</NguoiHuy>
+      <LyDo>Nhà cung cấp giao nhầm bản in cũ, đã trả lại hàng</LyDo>
+    </Huy>
+    <ChiTiet MaSach="S017">
+      <SoLuong>10</SoLuong>
+      <GiaNhap>167000</GiaNhap>
+    </ChiTiet>
+    <ChiTiet MaSach="S018">
+      <SoLuong>8</SoLuong>
+      <GiaNhap>139000</GiaNhap>
+    </ChiTiet>
+  </PhieuNhap>
+  <PhieuNhap MaPhieuNhap="PN004">
+    <NgayNhap>2026-09-18T16:00:00</NgayNhap>
+    <NhaCungCap>Công ty Sách Công nghệ Bách Khoa</NhaCungCap>
+    <NguoiLap>admin</NguoiLap>
+    <GhiChu>Giao lại thay phiếu PN003</GhiChu>
+    <TrangThai>DaNhap</TrangThai>
+    <ChiTiet MaSach="S017">
+      <SoLuong>10</SoLuong>
+      <GiaNhap>167000</GiaNhap>
+    </ChiTiet>
+    <ChiTiet MaSach="S018">
+      <SoLuong>8</SoLuong>
+      <GiaNhap>139000</GiaNhap>
+    </ChiTiet>
+    <ChiTiet MaSach="S019">
+      <SoLuong>15</SoLuong>
+      <GiaNhap>66000</GiaNhap>
+    </ChiTiet>
+    <ChiTiet MaSach="S020">
+      <SoLuong>12</SoLuong>
+      <GiaNhap>69000</GiaNhap>
+    </ChiTiet>
+  </PhieuNhap>
+  <PhieuNhap MaPhieuNhap="PN005">
+    <NgayNhap>2026-10-30T08:20:00</NgayNhap>
+    <NhaCungCap>Công ty Phát hành sách Miền Trung</NhaCungCap>
+    <NguoiLap>admin</NguoiLap>
+    <GhiChu>Hàng đợt cuối năm</GhiChu>
+    <TrangThai>DaNhap</TrangThai>
+    <ChiTiet MaSach="S005">
+      <SoLuong>30</SoLuong>
+      <GiaNhap>55000</GiaNhap>
+    </ChiTiet>
+    <ChiTiet MaSach="S009">
+      <SoLuong>40</SoLuong>
+      <GiaNhap>60000</GiaNhap>
+    </ChiTiet>
+    <ChiTiet MaSach="S012">
+      <SoLuong>20</SoLuong>
+      <GiaNhap>56000</GiaNhap>
+    </ChiTiet>
+  </PhieuNhap>
+</DanhSachPhieuNhap>

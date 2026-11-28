@@ -20,6 +20,8 @@ namespace BanSach.BLL
             ["KhachHang.xml"] = new MoTaFile("DanhSachKhachHang", "KhachHang", "MaKhachHang", "Hồ sơ khách hàng", true, true, null),
             ["DonHang.xml"] = new MoTaFile("DanhSachDonHang", "DonHang", "MaDonHang", "Đơn hàng và chi tiết đơn", true, false,
                 "Đơn hàng gắn với tồn kho nên chỉ tạo / đổi qua quy trình đặt hàng"),
+            ["PhieuNhap.xml"] = new MoTaFile("DanhSachPhieuNhap", "PhieuNhap", "MaPhieuNhap", "Phiếu nhập kho từ nhà cung cấp", true, false,
+                "Phiếu nhập gắn với tồn kho nên chỉ tạo / hủy qua trang Nhập hàng"),
             ["PhiGiaoHang.xml"] = new MoTaFile("BangPhiGiaoHang", "KhuVuc", "MaKhuVuc", "Khu vực giao và phí giao hàng", true, true, null),
             ["KhuyenMai.xml"] = new MoTaFile("DanhSachKhuyenMai", "KhuyenMai", "MaKhuyenMai", "Mã khuyến mãi", true, true, null),
             ["DanhGia.xml"] = new MoTaFile("DanhSachDanhGia", "DanhGia", "MaDanhGia", "Đánh giá sách của khách", true, false,
@@ -231,6 +233,7 @@ namespace BanSach.BLL
         //  - DanhGia/@MaSach, DanhGia/@MaKhachHang phải có trong Sach.xml, KhachHang.xml
         //  - DonHang/GiamGia/@MaKhuyenMai phải có trong KhuyenMai.xml
         //  - DonHang/PhiGiao/@MaKhuVuc phải có trong PhiGiaoHang.xml
+        //  - PhieuNhap/ChiTiet/@MaSach phải có trong Sach.xml
         private List<string> KiemTraKhoaNgoai(string tenFile, XDocument sauKhiNhap)
         {
             var loi = new List<string>();
@@ -263,6 +266,8 @@ namespace BanSach.BLL
                         ma => $"Sách {ma} đã có trong đơn hàng nên không bỏ đi được");
                     KiemTra(LayGiaTri(_store.Doc("DanhGia.xml"), "/DanhSachDanhGia/DanhGia/@MaSach"), maSach,
                         ma => $"Sách {ma} đã có đánh giá của khách nên không bỏ đi được");
+                    KiemTra(LayGiaTri(_store.Doc("PhieuNhap.xml"), "/DanhSachPhieuNhap/PhieuNhap/ChiTiet/@MaSach"), maSach,
+                        ma => $"Sách {ma} đã có trong phiếu nhập kho nên không bỏ đi được");
                     break;
                 }
                 case "KhachHang.xml":

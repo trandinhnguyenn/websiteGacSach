@@ -9,14 +9,16 @@ namespace BanSach.BLL
         private readonly TheLoaiDAL _theLoaiDal;
         private readonly DonHangDAL _donHangDal;
         private readonly DanhGiaDAL _danhGiaDal;
+        private readonly PhieuNhapDAL _phieuNhapDal;
         private readonly NhatKyBLL _nhatKy;
 
-        public SachBLL(SachDAL sachDal, TheLoaiDAL theLoaiDal, DonHangDAL donHangDal, DanhGiaDAL danhGiaDal, NhatKyBLL nhatKy)
+        public SachBLL(SachDAL sachDal, TheLoaiDAL theLoaiDal, DonHangDAL donHangDal, DanhGiaDAL danhGiaDal, PhieuNhapDAL phieuNhapDal, NhatKyBLL nhatKy)
         {
             _sachDal = sachDal;
             _theLoaiDal = theLoaiDal;
             _donHangDal = donHangDal;
             _danhGiaDal = danhGiaDal;
+            _phieuNhapDal = phieuNhapDal;
             _nhatKy = nhatKy;
         }
 
@@ -220,7 +222,7 @@ namespace BanSach.BLL
             }
         }
 
-        // Chặn xóa sách đã có trong đơn hàng (kiểm tra chéo DonHang.xml bằng XPath)
+        // Chặn xóa sách đã có trong đơn hàng hoặc phiếu nhập (kiểm tra chéo DonHang.xml, PhieuNhap.xml bằng XPath)
         public Sach Xoa(string ma, NguoiThucHien nguoi)
         {
             lock (XmlStore.Khoa)
@@ -231,6 +233,13 @@ namespace BanSach.BLL
                 {
                     throw LoiNghiepVuException.XungDot(
                         $"Sách \"{sach.TenSach}\" đã có trong {soDon} đơn hàng, không xóa được (cần giữ lại để đối chiếu đơn cũ).");
+                }
+
+                var soPhieu = _phieuNhapDal.DemPhieuChuaSach(ma);
+                if (soPhieu > 0)
+                {
+                    throw LoiNghiepVuException.XungDot(
+                        $"Sách \"{sach.TenSach}\" đã có trong {soPhieu} phiếu nhập kho, không xóa được (cần giữ lại để đối chiếu phiếu nhập).");
                 }
 
                 _sachDal.Xoa(ma);

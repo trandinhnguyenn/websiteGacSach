@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <!-- Mã phiếu nhập: PN + ít nhất 3 chữ số (PN001...) -->
+  <xs:simpleType name="MaPhieuNhapType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="PN[0-9]{3,}" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="MaSachType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="S[0-9]{3,}" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Phiếu đã nhập (đã cộng kho) hoặc đã hủy (đã trừ lại kho). Phiếu không sửa được, sai thì hủy và lập phiếu mới. -->
+  <xs:simpleType name="TrangThaiType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="DaNhap" />
+      <xs:enumeration value="DaHuy" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="NhaCungCapType">
+    <xs:restriction base="xs:token">
+      <xs:minLength value="1" />
+      <xs:maxLength value="150" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Tên đăng nhập của admin lập phiếu, cùng mẫu với TaiKhoan.xsd -->
+  <xs:simpleType name="TenDangNhapType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z0-9_.]{3,30}" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="GhiChuType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="500" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="LyDoHuyType">
+    <xs:restriction base="xs:token">
+      <xs:minLength value="1" />
+      <xs:maxLength value="200" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SoLuongType">
+    <xs:restriction base="xs:int">
+      <xs:minInclusive value="1" />
+      <xs:maxInclusive value="10000" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Giá nhập mỗi cuốn: số nguyên đồng, > 0 -->
+  <xs:simpleType name="GiaNhapType">
+    <xs:restriction base="xs:decimal">
+      <xs:fractionDigits value="0" />
+      <xs:minExclusive value="0" />
+      <xs:maxInclusive value="100000000" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="ChiTietType">
+    <xs:sequence>
+      <xs:element name="SoLuong" type="SoLuongType" />
+      <xs:element name="GiaNhap" type="GiaNhapType" />
+    </xs:sequence>
+    <xs:attribute name="MaSach" type="MaSachType" use="required" />
+  </xs:complexType>
+
+  <!-- Thông tin hủy: chỉ có ở phiếu đã hủy (BLL ghi cùng lúc với TrangThai = DaHuy) -->
+  <xs:complexType name="HuyType">
+    <xs:sequence>
+      <xs:element name="NgayHuy" type="xs:dateTime" />
+      <xs:element name="NguoiHuy" type="TenDangNhapType" />
+      <xs:element name="LyDo" type="LyDoHuyType" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="DanhSachPhieuNhap">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="PhieuNhap" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="NgayNhap" type="xs:dateTime" />
+              <xs:element name="NhaCungCap" type="NhaCungCapType" />
+              <xs:element name="NguoiLap" type="TenDangNhapType" />
+              <xs:element name="GhiChu" type="GhiChuType" minOccurs="0" />
+              <xs:element name="TrangThai" type="TrangThaiType" />
+              <xs:element name="Huy" type="HuyType" minOccurs="0" />
+              <!-- Mỗi phiếu ít nhất 1 dòng, tối đa 100 dòng -->
+              <xs:element name="ChiTiet" type="ChiTietType" minOccurs="1" maxOccurs="100" />
+            </xs:sequence>
+            <xs:attribute name="MaPhieuNhap" type="MaPhieuNhapType" use="required" />
+          </xs:complexType>
+
+          <!-- Trong 1 phiếu, mỗi sách chỉ một dòng -->
+          <xs:unique name="DuyNhatSachTrongPhieu">
+            <xs:selector xpath="ChiTiet" />
+            <xs:field xpath="@MaSach" />
+          </xs:unique>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+
+    <xs:key name="KhoaMaPhieuNhap">
+      <xs:selector xpath="PhieuNhap" />
+      <xs:field xpath="@MaPhieuNhap" />
+    </xs:key>
+  </xs:element>
+
+</xs:schema>

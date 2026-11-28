@@ -31,6 +31,7 @@
       <xs:enumeration value="NhapXml" />
       <xs:enumeration value="DangKy" />
       <xs:enumeration value="DoiMatKhau" />
+      <xs:enumeration value="HuyPhieu" />
     </xs:restriction>
   </xs:simpleType>
 
@@ -46,10 +47,11 @@
       <xs:enumeration value="DanhGia" />
       <xs:enumeration value="KhuyenMai" />
       <xs:enumeration value="PhiGiaoHang" />
+      <xs:enumeration value="PhieuNhap" />
     </xs:restriction>
   </xs:simpleType>
 
-  <!-- Mã đối tượng: chữ in hoa + số (TL001, S001, KH001, DH001, DG001...) hoặc mã khuyến mãi do admin đặt (CHAOBANMOI) -->
+  <!-- Mã đối tượng: chữ in hoa + số (TL001, S001, KH001, DH001, DG001...) hoặc mã khuyến mãi do admin đặt (CHAOBANMOI), phiếu nhập (PN001) -->
   <xs:simpleType name="MaDoiTuongType">
     <xs:restriction base="xs:string">
       <xs:pattern value="[A-Z]{1,2}[0-9]{3,}|[A-Z0-9]{4,20}" />

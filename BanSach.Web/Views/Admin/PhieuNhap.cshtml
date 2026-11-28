@@ -1,0 +1,121 @@
+@{
+    ViewData["Title"] = "Nhập hàng";
+}
+
+<div class="tieu-de-trang">
+    <h1>Nhập hàng</h1>
+    <button type="button" class="btn btn-primary" id="nutLap">+ Lập phiếu nhập</button>
+</div>
+<p class="text-muted">Lập phiếu thì tồn kho các sách được cộng ngay. Phiếu không sửa được: nhập sai thì hủy phiếu (kho trừ lại) rồi lập phiếu mới.</p>
+
+<div class="row g-4 mb-4">
+    <div class="col-6 col-md-4">
+        <div class="so-lieu"><span class="so-lieu__so" id="soPhieu">…</span><span class="so-lieu__nhan">Phiếu đã nhập</span></div>
+    </div>
+    <div class="col-6 col-md-4">
+        <div class="so-lieu"><span class="so-lieu__so" id="soCuon">…</span><span class="so-lieu__nhan">Cuốn đã nhập</span></div>
+    </div>
+    <div class="col-12 col-md-4">
+        <div class="so-lieu"><span class="so-lieu__so" id="tongTienNhap">…</span><span class="so-lieu__nhan">Tổng tiền nhập (không tính phiếu hủy)</span></div>
+    </div>
+</div>
+
+<div class="row g-2 mb-3">
+    <div class="col-md-6">
+        <input type="search" class="form-control" id="timPhieu" placeholder="Tìm theo mã phiếu, nhà cung cấp, tên sách..." aria-label="Tìm phiếu nhập">
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover bang-quan-tri">
+        <thead>
+            <tr>
+                <th>Phiếu</th>
+                <th>Nhà cung cấp</th>
+                <th>Sách</th>
+                <th class="text-end">Số cuốn</th>
+                <th class="text-end">Tiền nhập</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody id="bangPhieuNhap">
+            <tr><td colspan="6" class="text-muted">Đang tải...</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="modal fade" id="modalPhieuNhap" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <form class="modal-content" id="formPhieuNhap" novalidate>
+            <div class="modal-header">
+                <h2 class="modal-title h5">Lập phiếu nhập kho</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-danger d-none" data-khung-loi></div>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label for="nhaCungCap" class="form-label">Nhà cung cấp <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="nhaCungCap" maxlength="150" list="dsNhaCungCap" autocomplete="off" required>
+                        <datalist id="dsNhaCungCap"></datalist>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="ghiChuPhieu" class="form-label">Ghi chú</label>
+                        <input type="text" class="form-control" id="ghiChuPhieu" maxlength="500" placeholder="Số hóa đơn của nhà cung cấp, đợt hàng...">
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table align-middle bang-dong-nhap">
+                        <thead>
+                            <tr>
+                                <th>Sách</th>
+                                <th class="cot-so-luong">Số lượng</th>
+                                <th class="cot-gia-nhap">Giá nhập (VNĐ)</th>
+                                <th class="text-end">Thành tiền</th>
+                                <th><span class="visually-hidden">Bỏ dòng</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="dongNhap"></tbody>
+                    </table>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="nutThemDong">+ Thêm dòng</button>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <div class="tong-phieu-nhap" aria-live="polite">
+                    <span id="tomTatPhieu">0 cuốn</span>
+                    <strong id="tongPhieu">0 ₫</strong>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary" id="nutLuu">Lưu và cộng kho</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal fade" id="modalHuy" tabindex="-1">
+    <div class="modal-dialog">
+        <form class="modal-content" id="formHuy" novalidate>
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="tieuDeHuy">Hủy phiếu nhập</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-danger d-none" data-khung-loi></div>
+                <p id="moTaHuy"></p>
+                <label for="lyDoHuy" class="form-label">Lý do hủy <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="lyDoHuy" maxlength="200" required placeholder="Trả hàng cho nhà cung cấp, nhập nhầm số lượng...">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Không hủy</button>
+                <button type="submit" class="btn btn-danger" id="nutXacNhanHuy">Hủy phiếu, trừ kho</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/admin/phieu-nhap.js" asp-append-version="true"></script>
+}

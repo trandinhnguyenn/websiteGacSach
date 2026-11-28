@@ -8,8 +8,8 @@ namespace BanSach.DTO
         public string? MaDoiTuong { get; set; }                 // attribute, mã bản ghi bị tác động
         public DateTime ThoiGian { get; set; }
         public string TenDangNhap { get; set; } = string.Empty;
-        public string HanhDong { get; set; } = string.Empty;    // Them | Sua | Xoa | DoiTrangThai | HuyDon | NhapXml | DangKy | DoiMatKhau
-        public string DoiTuong { get; set; } = string.Empty;    // TheLoai | Sach | KhachHang | DonHang | DuLieu | TaiKhoan | DanhGia | KhuyenMai | PhiGiaoHang
+        public string HanhDong { get; set; } = string.Empty;    // Them | Sua | Xoa | DoiTrangThai | HuyDon | NhapXml | DangKy | DoiMatKhau | HuyPhieu
+        public string DoiTuong { get; set; } = string.Empty;    // TheLoai | Sach | KhachHang | DonHang | DuLieu | TaiKhoan | DanhGia | KhuyenMai | PhiGiaoHang | PhieuNhap
         public string NoiDung { get; set; } = string.Empty;
     }
 
@@ -24,6 +24,7 @@ namespace BanSach.DTO
         public const string NhapXml = "NhapXml";
         public const string DangKy = "DangKy";
         public const string DoiMatKhau = "DoiMatKhau";
+        public const string HuyPhieu = "HuyPhieu";
     }
 
     public static class DoiTuongNhatKy
@@ -37,5 +38,6 @@ namespace BanSach.DTO
         public const string DanhGia = "DanhGia";
         public const string KhuyenMai = "KhuyenMai";
         public const string PhiGiaoHang = "PhiGiaoHang";
+        public const string PhieuNhap = "PhieuNhap";
     }
 }

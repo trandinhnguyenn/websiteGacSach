@@ -25,6 +25,7 @@ namespace BanSach.BLL
         public const string TonKho = "BaoCaoTonKho.xslt";
         public const string DoanhThu = "BaoCaoDoanhThu.xslt";
         public const string HoaDon = "HoaDon.xslt";
+        public const string PhieuNhap = "PhieuNhap.xslt";
 
         private readonly XmlStore _store;
         private readonly string _thuMucXslt;
@@ -65,6 +66,14 @@ namespace BanSach.BLL
             thamSo.AddParam("ngayIn", string.Empty, DateTime.Now.ToString("HH:mm dd/MM/yyyy"));
             thamSo.AddParam("trangQuayLai", string.Empty, trangQuayLai);
             return BienDoi(HoaDon, "DonHang.xml", thamSo);
+        }
+
+        public byte[] InPhieuNhap(string maPhieuNhap, ThongTinCuaHang cuaHang)
+        {
+            var thamSo = ThamSoChung(cuaHang);
+            thamSo.AddParam("maPhieuNhap", string.Empty, maPhieuNhap);
+            thamSo.AddParam("sach", string.Empty, _store.Doc("Sach.xml").CreateNavigator());
+            return BienDoi(PhieuNhap, "PhieuNhap.xml", thamSo);
         }
 
         private static XsltArgumentList ThamSoChung(ThongTinCuaHang cuaHang)
