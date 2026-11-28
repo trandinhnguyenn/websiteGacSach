@@ -36,18 +36,9 @@
   <TinhThanh MaTinh="AGG">An Giang</TinhThanh>
   <TinhThanh MaTinh="CMU">Cà Mau</TinhThanh>
   <KhuVuc MaKhuVuc="KV001">
-    <TenKhuVuc>Đà Nẵng - khu trung tâm</TenKhuVuc>
-    <MoTa>Các phường Hải Châu, Thanh Khê, Sơn Trà, Ngũ Hành Sơn, Liên Chiểu, Cẩm Lệ</MoTa>
-    <PhiGiao>15000</PhiGiao>
-    <SoNgayToiThieu>1</SoNgayToiThieu>
-    <SoNgayToiDa>1</SoNgayToiDa>
-    <HoatDong>true</HoatDong>
-    <PhamVi MaTinh="DNG" />
-  </KhuVuc>
-  <KhuVuc MaKhuVuc="KV002">
-    <TenKhuVuc>Đà Nẵng - các xã và khu Quảng Nam cũ</TenKhuVuc>
-    <MoTa>Hòa Vang, Hội An, Điện Bàn, Tam Kỳ và các xã miền núi</MoTa>
-    <PhiGiao>25000</PhiGiao>
+    <TenKhuVuc>Đà Nẵng</TenKhuVuc>
+    <MoTa>Toàn thành phố, gồm cả Hòa Vang và khu Quảng Nam cũ</MoTa>
+    <PhiGiao>20000</PhiGiao>
     <SoNgayToiThieu>1</SoNgayToiThieu>
     <SoNgayToiDa>2</SoNgayToiDa>
     <HoatDong>true</HoatDong>

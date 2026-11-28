@@ -1,6 +1,6 @@
 // Trang đặt hàng: điền sẵn từ GET /api/taikhoan/hoso, gửi POST /api/donhang (giỏ lấy từ session ở server).
 // Mã khuyến mãi: thử bằng GET /api/khuyenmai/ap-dung/{ma}; phí giao lấy bảng từ GET /api/phigiaohang.
-// Khách chọn tỉnh, thành; khu vực giao suy ra từ tỉnh (chỉ hỏi thêm khi tỉnh có nhiều khu vực, như Đà Nẵng).
+// Khách chọn tỉnh, thành; khu vực giao suy ra từ tỉnh (chỉ hỏi thêm khi tỉnh thuộc nhiều khu vực đang nhận đơn).
 // Số tiền ở đây chỉ để khách xem trước, server tính lại toàn bộ lúc đặt.
 (() => {
     'use strict';

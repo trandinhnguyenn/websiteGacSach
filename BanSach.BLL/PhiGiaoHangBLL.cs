@@ -6,7 +6,7 @@ using BanSach.DTO;
 namespace BanSach.BLL
 {
     // Phí giao hàng theo khu vực. Khách chọn TỈNH, THÀNH lúc đặt; khu vực suy ra từ tỉnh (KhuVuc/PhamVi), khách chỉ chọn
-    // thêm khu vực khi tỉnh có nhiều khu vực (Đà Nẵng nội thành / ngoại thành). Phí chốt vào <PhiGiao> của đơn nên đổi
+    // thêm khu vực khi tỉnh có nhiều khu vực (ví dụ tỉnh vừa có khu thường vừa có khu đảo xa). Phí chốt vào <PhiGiao> của đơn nên đổi
     // bảng phí không ảnh hưởng đơn cũ. Miễn phí giao khi tiền hàng SAU khi trừ mã giảm giá đạt ngưỡng MienPhiTu.
     public class PhiGiaoHangBLL
     {
