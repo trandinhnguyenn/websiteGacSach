@@ -13,5 +13,9 @@ namespace BanSach.DTO
         public int SoLuongTon { get; set; }
         public string? HinhAnh { get; set; }                    // tên file ảnh trong wwwroot/images/sach
         public string? MoTa { get; set; }
+
+        // Không lưu trong Sach.xml: BLL tính từ DanhGia.xml rồi gắn vào để hiện số sao trên thẻ sách
+        public double? DiemDanhGia { get; set; }
+        public int SoDanhGia { get; set; }
     }
 }

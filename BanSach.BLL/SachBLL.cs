@@ -8,13 +8,15 @@ namespace BanSach.BLL
         private readonly SachDAL _sachDal;
         private readonly TheLoaiDAL _theLoaiDal;
         private readonly DonHangDAL _donHangDal;
+        private readonly DanhGiaDAL _danhGiaDal;
         private readonly NhatKyBLL _nhatKy;
 
-        public SachBLL(SachDAL sachDal, TheLoaiDAL theLoaiDal, DonHangDAL donHangDal, NhatKyBLL nhatKy)
+        public SachBLL(SachDAL sachDal, TheLoaiDAL theLoaiDal, DonHangDAL donHangDal, DanhGiaDAL danhGiaDal, NhatKyBLL nhatKy)
         {
             _sachDal = sachDal;
             _theLoaiDal = theLoaiDal;
             _donHangDal = donHangDal;
+            _danhGiaDal = danhGiaDal;
             _nhatKy = nhatKy;
         }
 
@@ -26,7 +28,7 @@ namespace BanSach.BLL
                 throw new LoiNghiepVuException(LoaiLoi.KhongHopLe, "Giá từ phải nhỏ hơn hoặc bằng giá đến");
             }
 
-            var truyVan = _sachDal.LayTatCa().AsEnumerable();
+            var truyVan = GanDanhGia(_sachDal.LayTatCa()).AsEnumerable();
 
             // Tìm không dấu, không phân biệt hoa thường bằng XPath translate():
             // gõ "nguyen nhat anh" vẫn ra "Nguyễn Nhật Ánh"
@@ -66,6 +68,10 @@ namespace BanSach.BLL
                 case "moi":
                     truyVan = truyVan.OrderByDescending(s => s.NamXuatBan).ThenByDescending(s => s.MaSach);
                     break;
+                case "danh-gia":
+                    // Điểm cao trước; cùng điểm thì nhiều lượt đánh giá hơn xếp trên, chưa có đánh giá xuống cuối
+                    truyVan = truyVan.OrderByDescending(s => s.DiemDanhGia ?? 0).ThenByDescending(s => s.SoDanhGia).ThenBy(s => s.MaSach);
+                    break;
                 case "ton-it":
                     truyVan = truyVan.OrderBy(s => s.SoLuongTon).ThenBy(s => s.MaSach);
                     break;
@@ -79,8 +85,25 @@ namespace BanSach.BLL
 
         public Sach LayTheoMa(string ma)
         {
-            return _sachDal.LayTheoMa(ma)
+            var sach = _sachDal.LayTheoMa(ma)
                 ?? throw LoiNghiepVuException.KhongTimThay($"Không tìm thấy sách {ma}");
+            GanDanhGia(new List<Sach> { sach });
+            return sach;
+        }
+
+        // Gắn điểm trung bình + số đánh giá (tính từ DanhGia.xml) vào từng sách
+        private List<Sach> GanDanhGia(List<Sach> danhSach)
+        {
+            var tomTat = _danhGiaDal.TomTatTungSach();
+            foreach (var sach in danhSach)
+            {
+                if (tomTat.TryGetValue(sach.MaSach, out var dg))
+                {
+                    sach.DiemDanhGia = dg.Diem;
+                    sach.SoDanhGia = dg.So;
+                }
+            }
+            return danhSach;
         }
 
         // Tìm kiếm nâng cao bằng XPath (DAL dựng biểu thức), trả cả biểu thức để giao diện hiện ra
@@ -122,7 +145,7 @@ namespace BanSach.BLL
         public List<Sach> LayLienQuan(string ma, int soLuong)
         {
             var sach = LayTheoMa(ma);
-            return _sachDal.LayTatCa()
+            return GanDanhGia(_sachDal.LayTatCa())
                 .Where(s => s.MaTheLoai == sach.MaTheLoai && s.MaSach != ma)
                 .OrderByDescending(s => s.SoLuongTon > 0)
                 .ThenByDescending(s => s.NamXuatBan)

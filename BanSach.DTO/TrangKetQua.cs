@@ -17,7 +17,7 @@ namespace BanSach.DTO
         public string? MaTheLoai { get; set; }
         public decimal? GiaTu { get; set; }
         public decimal? GiaDen { get; set; }
-        public string? SapXep { get; set; }         // ten | gia-tang | gia-giam | moi | ton-it | ma
+        public string? SapXep { get; set; }         // ten | gia-tang | gia-giam | moi | danh-gia | ton-it | ma
         public int Trang { get; set; } = 1;
         public int KichThuoc { get; set; } = 10;
     }

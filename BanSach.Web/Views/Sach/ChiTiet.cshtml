@@ -22,6 +22,7 @@
         <div class="chi-tiet__thong-tin">
             <h1 class="chi-tiet__ten" id="tenSach">&nbsp;</h1>
             <p class="chi-tiet__tac-gia" id="tacGiaSach">&nbsp;</p>
+            <a class="chi-tiet__danh-gia" id="tomTatDanhGia" href="#danhGia" hidden></a>
             <p class="chi-tiet__gia" id="giaSach">&nbsp;</p>
             <p class="chi-tiet__ton" id="tonSach">&nbsp;</p>
 
@@ -60,6 +61,24 @@
         <a class="btn btn-primary" asp-controller="Sach" asp-action="Index">Xem các sách khác</a>
     </div>
 
+    <!-- Đánh giá: danh-gia-sach.js lấy từ GET /api/danhgia/sach/{ma} (DanhGia.xml) -->
+    <section class="phan danh-gia d-none" id="danhGia" aria-labelledby="tieuDeDanhGia">
+        <div class="phan__dau">
+            <h2 class="phan__tieu-de" id="tieuDeDanhGia">Đánh giá</h2>
+        </div>
+        <div class="danh-gia__khung">
+            <div class="danh-gia__trai">
+                <div id="tongDanhGia"></div>
+                <div class="danh-gia__viet" id="khungVietDanhGia" data-dang-nhap="/TaiKhoan/DangNhap?returnUrl=@Uri.EscapeDataString($"/Sach/ChiTiet/{ViewData["MaSach"]}#danhGia")"></div>
+            </div>
+            <div class="danh-gia__phai">
+                <div class="danh-gia__loc" id="locSaoDanhGia" role="group" aria-label="Lọc theo số sao"></div>
+                <ol class="danh-gia__ds" id="dsDanhGia" aria-live="polite"></ol>
+                <nav id="phanTrangDanhGia" aria-label="Trang đánh giá"></nav>
+            </div>
+        </div>
+    </section>
+
     <section class="phan phan--lien-quan d-none" id="khungLienQuan" aria-labelledby="tieuDeLienQuan">
         <div class="phan__dau">
             <h2 class="phan__tieu-de" id="tieuDeLienQuan">Cùng thể loại</h2>
@@ -70,4 +89,5 @@
 
 @section Scripts {
     <script src="~/js/chi-tiet-sach.js" asp-append-version="true"></script>
+    <script src="~/js/danh-gia-sach.js" asp-append-version="true"></script>
 }

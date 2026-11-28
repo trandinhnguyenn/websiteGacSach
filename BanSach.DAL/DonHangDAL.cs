@@ -46,6 +46,19 @@ namespace BanSach.DAL
             return Convert.ToInt32(doc.XPathEvaluate(bieuThuc));
         }
 
+        // XPath: đếm số đơn của một khách có chứa một cuốn sách, lọc thêm theo trạng thái nếu truyền vào
+        // (dùng để chỉ cho khách đã nhận sách viết đánh giá)
+        public int DemDonCuaKhachCoSach(string maKhachHang, string maSach, string? trangThai = null)
+        {
+            var doc = _store.Doc(TenFile);
+            var dieuKien = $"@MaKhachHang={XPathHelper.Literal(maKhachHang)} and ChiTiet/@MaSach={XPathHelper.Literal(maSach)}";
+            if (trangThai != null)
+            {
+                dieuKien += $" and TrangThai={XPathHelper.Literal(trangThai)}";
+            }
+            return Convert.ToInt32(doc.XPathEvaluate($"count(/DanhSachDonHang/DonHang[{dieuKien}])"));
+        }
+
         // XPath: đếm số đơn của một khách hàng (dùng để chặn xóa khách đã mua)
         public int DemTheoKhachHang(string maKhachHang)
         {

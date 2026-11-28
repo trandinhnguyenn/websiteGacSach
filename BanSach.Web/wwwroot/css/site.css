@@ -71,6 +71,7 @@
     --giay: #F3F3F0;         /* nền chờ tải, vùng phụ */
     --cham: #2B3990;         /* xanh chàm: chỉ cho trạng thái tương tác */
     --do: #B3261E;           /* hết hàng, lỗi */
+    --sao: #D08A00;          /* sao đánh giá */
 
     --chu-tieu-de: 'Bricolage Grotesque', system-ui, sans-serif;
     --chu-doc: 'Newsreader', Georgia, serif;
@@ -1855,6 +1856,317 @@ a:hover {
 
 .phan--lien-quan {
     padding-top: 6rem;
+}
+
+/* ---------- Đánh giá sách ---------- */
+/* Hàng 5 sao: lớp đậm cắt theo phần trăm điểm, phủ lên lớp nhạt */
+.hang-sao {
+    position: relative;
+    display: inline-block;
+    font-size: .875rem;
+    line-height: 1;
+    letter-spacing: .08em;
+    white-space: nowrap;
+    vertical-align: -.05em;
+    font-family: system-ui, sans-serif;
+}
+
+.hang-sao__nen {
+    color: #D9D9D2;
+}
+
+.hang-sao__day {
+    position: absolute;
+    inset: 0 auto 0 0;
+    overflow: hidden;
+    color: var(--sao);
+}
+
+.hang-sao--lon {
+    font-size: 1.375rem;
+}
+
+.the-sach__danh-gia,
+.chi-tiet__danh-gia {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    color: var(--chu-phu);
+    font-size: .8125rem;
+    font-variant-numeric: tabular-nums;
+    margin: -.1rem 0 .35rem;
+}
+
+.chi-tiet__danh-gia {
+    width: fit-content;
+    font-size: .9375rem;
+    margin: -.75rem 0 1.25rem;
+    text-decoration: none;
+}
+
+.chi-tiet__danh-gia:hover span:last-child {
+    color: var(--muc);
+    text-decoration: underline;
+}
+
+.danh-gia {
+    scroll-margin-top: 96px;
+}
+
+.danh-gia__khung {
+    display: grid;
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    gap: 4rem;
+    margin-top: 2rem;
+    align-items: start;
+}
+
+.danh-gia__diem {
+    font-weight: 800;
+    font-stretch: 75%;
+    font-size: 4.5rem;
+    line-height: .9;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    margin: 0 0 .5rem;
+}
+
+.danh-gia__diem small {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--chu-phu);
+    letter-spacing: 0;
+    margin-left: .2rem;
+}
+
+.danh-gia__dem {
+    color: var(--chu-phu);
+    margin: .5rem 0 1.25rem;
+}
+
+.danh-gia__phan-bo {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.danh-gia__phan-bo li {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr 1.75rem;
+    align-items: center;
+    gap: .6rem;
+    font-size: .875rem;
+    font-variant-numeric: tabular-nums;
+    padding: .2rem 0;
+}
+
+.danh-gia__muc {
+    color: var(--chu-phu);
+    white-space: nowrap;
+}
+
+.danh-gia__so {
+    color: var(--chu-phu);
+    text-align: right;
+}
+
+.danh-gia__thanh {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--giay);
+    overflow: hidden;
+}
+
+.danh-gia__thanh span {
+    display: block;
+    height: 100%;
+    background: var(--muc);
+    border-radius: inherit;
+}
+
+.danh-gia__viet {
+    border-top: 1px solid var(--ke);
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+}
+
+.danh-gia__viet h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: .75rem;
+}
+
+.danh-gia__viet > p,
+.danh-gia__ly-do {
+    color: var(--chu-phu);
+    margin: 0;
+}
+
+.danh-gia__an {
+    background: #F6EDD6;
+    color: #6B4A00;
+    font-size: .875rem;
+    padding: .5rem .75rem;
+    border-radius: var(--bo-goc);
+}
+
+.danh-gia__dem-chu {
+    text-align: right;
+    font-size: .75rem;
+    color: var(--chu-phu);
+    font-variant-numeric: tabular-nums;
+    margin-top: .25rem;
+}
+
+.danh-gia__chua-co {
+    color: var(--chu-phu);
+    font-family: var(--chu-doc);
+    font-size: 1.1875rem;
+    margin: 0;
+}
+
+/* Chọn sao trong form: radio ẩn, nhãn là ngôi sao lớn */
+.chon-sao {
+    border: 0;
+    padding: 0;
+    margin: 0 0 1rem;
+}
+
+.chon-sao__hang {
+    display: flex;
+    align-items: center;
+}
+
+.chon-sao label {
+    font-size: 2rem;
+    line-height: 1;
+    padding: 0 .1rem;
+    color: #D9D9D2;
+    cursor: pointer;
+    transition: color .12s, transform .12s;
+    font-family: system-ui, sans-serif;
+}
+
+.chon-sao label.sang {
+    color: var(--sao);
+}
+
+.chon-sao label:hover {
+    transform: scale(1.12);
+}
+
+.chon-sao input:focus-visible + label {
+    outline: 2px solid var(--cham);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+.chon-sao__nhan {
+    margin-left: .75rem;
+    font-weight: 600;
+}
+
+/* Nút lọc theo số sao */
+.danh-gia__loc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-bottom: .5rem;
+}
+
+.chip {
+    border: 1px solid var(--ke);
+    background: var(--trang);
+    color: var(--muc);
+    border-radius: 999px;
+    padding: .3rem .85rem;
+    font-size: .875rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.chip:hover {
+    border-color: var(--muc);
+}
+
+.chip.dang-chon {
+    background: var(--muc);
+    border-color: var(--muc);
+    color: var(--trang);
+}
+
+.danh-gia__ds {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+}
+
+.mot-danh-gia {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--ke);
+}
+
+.mot-danh-gia__dau {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin-bottom: .5rem;
+}
+
+.mot-danh-gia__dau strong {
+    font-size: .9375rem;
+}
+
+.mot-danh-gia__noi-dung p {
+    font-family: var(--chu-doc);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    max-width: 62ch;
+    margin: 0 0 .5rem;
+}
+
+.mot-danh-gia__chan {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .35rem .75rem;
+    color: var(--chu-phu);
+    font-size: .875rem;
+    margin: .5rem 0 .75rem;
+}
+
+.mot-danh-gia__da-mua {
+    color: #2F6B3A;
+    font-weight: 600;
+}
+
+.mot-danh-gia__da-mua::before {
+    content: '✓ ';
+}
+
+@media (max-width: 991.98px) {
+    .danh-gia__khung {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+}
+
+/* Bảng quản trị đánh giá: dòng bị ẩn mờ đi, cột nội dung được xuống dòng */
+.dong-danh-gia-an td {
+    background: #FBFAF6;
+}
+
+.dong-danh-gia-an .cot-noi-dung-danh-gia {
+    opacity: .6;
+}
+
+.cot-noi-dung-danh-gia {
+    min-width: 13rem;
+    max-width: 28rem;
+    white-space: normal;
+}
+
+.cot-sach-danh-gia {
+    min-width: 9rem;
 }
 
 /* ---------- Ô số lượng (− n +) ---------- */

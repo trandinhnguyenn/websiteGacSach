@@ -14,7 +14,7 @@
         DoiMatKhau: ['Đổi mật khẩu', 'vang']
     };
     const TEN_DOI_TUONG = {
-        TheLoai: 'Thể loại', Sach: 'Sách', KhachHang: 'Khách hàng', DonHang: 'Đơn hàng', DuLieu: 'Dữ liệu', TaiKhoan: 'Tài khoản'
+        TheLoai: 'Thể loại', Sach: 'Sách', KhachHang: 'Khách hàng', DonHang: 'Đơn hàng', DuLieu: 'Dữ liệu', TaiKhoan: 'Tài khoản', DanhGia: 'Đánh giá'
     };
 
     const bang = document.getElementById('bangNhatKy');

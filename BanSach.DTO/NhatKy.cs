@@ -9,7 +9,7 @@ namespace BanSach.DTO
         public DateTime ThoiGian { get; set; }
         public string TenDangNhap { get; set; } = string.Empty;
         public string HanhDong { get; set; } = string.Empty;    // Them | Sua | Xoa | DoiTrangThai | HuyDon | NhapXml | DangKy | DoiMatKhau
-        public string DoiTuong { get; set; } = string.Empty;    // TheLoai | Sach | KhachHang | DonHang | DuLieu | TaiKhoan
+        public string DoiTuong { get; set; } = string.Empty;    // TheLoai | Sach | KhachHang | DonHang | DuLieu | TaiKhoan | DanhGia
         public string NoiDung { get; set; } = string.Empty;
     }
 
@@ -34,5 +34,6 @@ namespace BanSach.DTO
         public const string DonHang = "DonHang";
         public const string DuLieu = "DuLieu";
         public const string TaiKhoan = "TaiKhoan";
+        public const string DanhGia = "DanhGia";
     }
 }

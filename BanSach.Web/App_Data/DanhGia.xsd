@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <!-- Mã đánh giá: DG + ít nhất 3 chữ số (DG001...) -->
+  <xs:simpleType name="MaDanhGiaType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="DG[0-9]{3,}" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="MaSachType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="S[0-9]{3,}" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="MaKhachHangType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="KH[0-9]{3,}" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Số sao: số nguyên từ 1 đến 5 -->
+  <xs:simpleType name="SoSaoType">
+    <xs:restriction base="xs:int">
+      <xs:minInclusive value="1" />
+      <xs:maxInclusive value="5" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Lời nhận xét không bắt buộc; có thì tối đa 1000 ký tự -->
+  <xs:simpleType name="NoiDungType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1" />
+      <xs:maxLength value="1000" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Admin có thể ẩn đánh giá vi phạm mà không xóa hẳn -->
+  <xs:simpleType name="TrangThaiType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Hien" />
+      <xs:enumeration value="An" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="DanhSachDanhGia">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="DanhGia" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="SoSao" type="SoSaoType" />
+              <xs:element name="NoiDung" type="NoiDungType" minOccurs="0" />
+              <xs:element name="NgayViet" type="xs:dateTime" />
+              <!-- Chỉ có khi khách sửa lại đánh giá của mình -->
+              <xs:element name="NgaySua" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="TrangThai" type="TrangThaiType" />
+            </xs:sequence>
+            <xs:attribute name="MaDanhGia" type="MaDanhGiaType" use="required" />
+            <!-- Khóa ngoại sang Sach.xml và KhachHang.xml (BLL kiểm tra vì XSD không keyref giữa 2 file) -->
+            <xs:attribute name="MaSach" type="MaSachType" use="required" />
+            <xs:attribute name="MaKhachHang" type="MaKhachHangType" use="required" />
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+
+    <xs:key name="KhoaMaDanhGia">
+      <xs:selector xpath="DanhGia" />
+      <xs:field xpath="@MaDanhGia" />
+    </xs:key>
+
+    <!-- Khóa ghép 2 trường: mỗi khách chỉ đánh giá một cuốn sách một lần (muốn đổi thì sửa đánh giá cũ) -->
+    <xs:unique name="MotDanhGiaMoiSachMoiKhach">
+      <xs:selector xpath="DanhGia" />
+      <xs:field xpath="@MaSach" />
+      <xs:field xpath="@MaKhachHang" />
+    </xs:unique>
+  </xs:element>
+
+</xs:schema>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachDanhGia xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="DanhGia.xsd">
+  <DanhGia MaDanhGia="DG001" MaSach="S001" MaKhachHang="KH001">
+    <SoSao>5</SoSao>
+    <NoiDung>Mua hai cuốn, một cho mình một tặng em trai. Đọc tới đoạn Thiều đánh Tường mà khựng lại mất một lúc. Giấy dày, chữ dễ đọc.</NoiDung>
+    <NgayViet>2026-08-10T21:05:00</NgayViet>
+    <TrangThai>Hien</TrangThai>
+  </DanhGia>
+  <DanhGia MaDanhGia="DG002" MaSach="S009" MaKhachHang="KH001">
+    <SoSao>4</SoSao>
+    <NoiDung>Nội dung hay nhưng ví dụ hơi cũ, nhiều chuyện kể về nước Mỹ đầu thế kỷ trước. Vẫn đáng đọc một lần.</NoiDung>
+    <NgayViet>2026-08-15T08:30:00</NgayViet>
+    <TrangThai>Hien</TrangThai>
+  </DanhGia>
+  <DanhGia MaDanhGia="DG003" MaSach="S005" MaKhachHang="KH002">
+    <SoSao>5</SoSao>
+    <NoiDung>Đọc trong hai buổi tối. Sách mỏng, câu chữ đơn giản mà nghĩ được nhiều.</NoiDung>
+    <NgayViet>2026-08-20T22:10:00</NgayViet>
+    <TrangThai>Hien</TrangThai>
+  </DanhGia>
+  <DanhGia MaDanhGia="DG004" MaSach="S006" MaKhachHang="KH002">
+    <SoSao>3</SoSao>
+    <NoiDung>Văn đẹp nhưng chậm và buồn quá, mình đọc tới giữa thì phải nghỉ một tuần mới đọc tiếp được.</NoiDung>
+    <NgayViet>2026-08-28T19:45:00</NgayViet>
+    <NgaySua>2026-09-02T07:20:00</NgaySua>
+    <TrangThai>Hien</TrangThai>
+  </DanhGia>
+  <DanhGia MaDanhGia="DG005" MaSach="S012" MaKhachHang="KH002">
+    <SoSao>4</SoSao>
+    <NgayViet>2026-08-28T19:50:00</NgayViet>
+    <TrangThai>Hien</TrangThai>
+  </DanhGia>
+  <DanhGia MaDanhGia="DG006" MaSach="S017" MaKhachHang="KH003">
+    <SoSao>5</SoSao>
+    <NoiDung>Sách nên đọc khi đã code được một thời gian, lúc đó mới thấy mấy lỗi tác giả nói mình mắc gần hết. Bản dịch ổn, thuật ngữ vẫn giữ tiếng Anh trong ngoặc.</NoiDung>
+    <NgayViet>2026-09-01T23:15:00</NgayViet>
+    <TrangThai>Hien</TrangThai>
+  </DanhGia>
+  <DanhGia MaDanhGia="DG007" MaSach="S019" MaKhachHang="KH003">
+    <SoSao>4</SoSao>
+    <NoiDung>Giáo trình kinh điển, giải thích kỹ. Ví dụ viết bằng giả mã kiểu Pascal nên phải tự chuyển sang C++.</NoiDung>
+    <NgayViet>2026-09-03T10:00:00</NgayViet>
+    <TrangThai>Hien</TrangThai>
+  </DanhGia>
+  <DanhGia MaDanhGia="DG008" MaSach="S009" MaKhachHang="KH002">
+    <SoSao>5</SoSao>
+    <NoiDung>Mua lần hai để tặng sếp. Đóng gói cẩn thận, giao nhanh.</NoiDung>
+    <NgayViet>2026-09-25T12:40:00</NgayViet>
+    <TrangThai>Hien</TrangThai>
+  </DanhGia>
+  <DanhGia MaDanhGia="DG009" MaSach="S020" MaKhachHang="KH003">
+    <SoSao>5</SoSao>
+    <NoiDung>Đọc như nói chuyện với một anh đi trước. Phần nói về phỏng vấn và lương rất thực tế.</NoiDung>
+    <NgayViet>2026-10-12T20:20:00</NgayViet>
+    <TrangThai>Hien</TrangThai>
+  </DanhGia>
+  <DanhGia MaDanhGia="DG010" MaSach="S009" MaKhachHang="KH003">
+    <SoSao>1</SoSao>
+    <NoiDung>Ai cần sách giá rẻ hơn thì nhắn mình qua Zalo nhé, có đủ bộ.</NoiDung>
+    <NgayViet>2026-10-13T09:05:00</NgayViet>
+    <TrangThai>An</TrangThai>
+  </DanhGia>
+  <DanhGia MaDanhGia="DG011" MaSach="S002" MaKhachHang="KH001">
+    <SoSao>5</SoSao>
+    <NoiDung>Đã xem phim rồi mới đọc sách, sách vẫn hay hơn.</NoiDung>
+    <NgayViet>2026-09-10T21:30:00</NgayViet>
+    <TrangThai>Hien</TrangThai>
+  </DanhGia>
+</DanhSachDanhGia>

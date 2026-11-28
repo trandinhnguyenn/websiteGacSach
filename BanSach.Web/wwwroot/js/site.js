@@ -155,6 +155,20 @@ const BanSach = (() => {
         return `/images/sach/${encodeURIComponent(ten)}${phienBan ? '?v=' + phienBan : ''}`;
     }
 
+    // Hàng 5 sao: lớp sao đậm phủ lên lớp sao nhạt, rộng theo phần trăm điểm (4,5 điểm = 90%).
+    // Trình đọc màn hình đọc nhãn "4,5 trên 5 sao" thay cho 5 ký tự sao.
+    function sao(diem, lop = '') {
+        const phanTram = Math.max(0, Math.min(100, (Number(diem) || 0) / 5 * 100));
+        const nhan = `${Number(diem || 0).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} trên 5 sao`;
+        return `<span class="hang-sao ${lop}" role="img" aria-label="${nhan}">
+            <span class="hang-sao__nen" aria-hidden="true">★★★★★</span>
+            <span class="hang-sao__day" aria-hidden="true" style="width:${phanTram}%">★★★★★</span></span>`;
+    }
+
+    function diemDanhGia(diem) {
+        return Number(diem || 0).toLocaleString('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    }
+
     function duongDanSach(maSach) {
         return `/Sach/ChiTiet/${encodeURIComponent(maSach)}`;
     }
@@ -187,6 +201,9 @@ const BanSach = (() => {
                     <h3 class="the-sach__ten">${e(s.tenSach)}</h3>
                 </a>
                 <p class="the-sach__tac-gia">${e(s.tacGia)}</p>
+                ${s.soDanhGia > 0
+                    ? `<p class="the-sach__danh-gia">${sao(s.diemDanhGia)}<span>${diemDanhGia(s.diemDanhGia)} · ${s.soDanhGia} đánh giá</span></p>`
+                    : ''}
                 <div class="the-sach__chan">
                     <span class="the-sach__gia">${tien(s.giaBan)}</span>${nut}
                 </div>
@@ -435,7 +452,7 @@ const BanSach = (() => {
         }
     });
 
-    return { api, e, tien, ngayGio, thongBao, hienLoi, anLoi, phanTrang, doiGoXong, anhBia, theSach, theChoTai, duongDanSach,
+    return { api, e, tien, ngayGio, sao, diemDanhGia, thongBao, hienLoi, anLoi, phanTrang, doiGoXong, anhBia, theSach, theChoTai, duongDanSach,
         coSachHetHang, soCuonDatDuoc, LOI_HET_HANG,
         taiGio, themVaoGio, dongGio, LoiApi, quyTacMatKhau, theoDoiMatKhau, laQuanTri };
 })();

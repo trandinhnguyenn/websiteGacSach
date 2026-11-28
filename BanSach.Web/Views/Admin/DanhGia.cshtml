@@ -1,0 +1,56 @@
+@{
+    ViewData["Title"] = "Quản lý đánh giá";
+}
+
+<div class="tieu-de-trang">
+    <h1>Đánh giá</h1>
+</div>
+
+<!-- Dữ liệu lấy từ GET /api/danhgia (DanhGia.xml). Đánh giá bị ẩn: khách khác không thấy, không tính vào điểm trung bình -->
+<div class="row g-2 mb-3">
+    <div class="col-md-5">
+        <input type="search" class="form-control" id="locTuKhoa" placeholder="Tìm tên sách, tên khách, nội dung" aria-label="Tìm đánh giá">
+    </div>
+    <div class="col-6 col-md-3">
+        <select class="form-select" id="locTrangThai" aria-label="Lọc theo trạng thái">
+            <option value="">Mọi trạng thái</option>
+            <option value="Hien">Đang hiện</option>
+            <option value="An">Đã ẩn</option>
+        </select>
+    </div>
+    <div class="col-6 col-md-2">
+        <select class="form-select" id="locSoSao" aria-label="Lọc theo số sao">
+            <option value="">Mọi mức sao</option>
+            <option value="5">5 sao</option>
+            <option value="4">4 sao</option>
+            <option value="3">3 sao</option>
+            <option value="2">2 sao</option>
+            <option value="1">1 sao</option>
+        </select>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover bang-quan-tri">
+        <thead>
+            <tr>
+                <th>Sách</th>
+                <th>Khách · Ngày</th>
+                <th>Đánh giá</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody id="bangDanhGia">
+            <tr><td colspan="4" class="text-muted">Đang tải...</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="d-flex justify-content-between align-items-center">
+    <div class="small text-muted" id="tongSoDanhGia"></div>
+    <nav id="phanTrangDanhGia"></nav>
+</div>
+
+@section Scripts {
+    <script src="~/js/admin/danh-gia.js" asp-append-version="true"></script>
+}

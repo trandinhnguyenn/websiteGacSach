@@ -43,10 +43,11 @@
       <xs:enumeration value="DonHang" />
       <xs:enumeration value="DuLieu" />
       <xs:enumeration value="TaiKhoan" />
+      <xs:enumeration value="DanhGia" />
     </xs:restriction>
   </xs:simpleType>
 
-  <!-- Mã đối tượng: chữ in hoa + số (TL001, S001, KH001, DH001...) -->
+  <!-- Mã đối tượng: chữ in hoa + số (TL001, S001, KH001, DH001, DG001...) -->
   <xs:simpleType name="MaDoiTuongType">
     <xs:restriction base="xs:string">
       <xs:pattern value="[A-Z]{1,2}[0-9]{3,}" />

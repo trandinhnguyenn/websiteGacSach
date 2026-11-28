@@ -22,6 +22,7 @@ builder.Services.AddSingleton<KhachHangDAL>();
 builder.Services.AddSingleton<TaiKhoanDAL>();
 builder.Services.AddSingleton<DonHangDAL>();
 builder.Services.AddSingleton<NhatKyDAL>();
+builder.Services.AddSingleton<DanhGiaDAL>();
 
 builder.Services.AddSingleton<NhatKyBLL>();
 builder.Services.AddSingleton<TheLoaiBLL>();
@@ -31,6 +32,7 @@ builder.Services.AddSingleton<TaiKhoanBLL>();
 builder.Services.AddSingleton<GioHangBLL>();
 builder.Services.AddSingleton<DonHangBLL>();
 builder.Services.AddSingleton<DuLieuBLL>();
+builder.Services.AddSingleton<DanhGiaBLL>();
 // Báo cáo XSLT: file .xslt để trong thư mục Xslt cạnh App_Data
 builder.Services.AddSingleton(sp => new BaoCaoBLL(
     sp.GetRequiredService<XmlStore>(),

@@ -34,6 +34,11 @@ namespace BanSach.Web.Controllers
             return View();
         }
 
+        public IActionResult DanhGia()
+        {
+            return View();
+        }
+
         public IActionResult NhatKy()
         {
             return View();
