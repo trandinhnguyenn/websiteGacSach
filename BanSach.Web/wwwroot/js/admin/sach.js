@@ -1,7 +1,7 @@
 // Quản lý sách: lọc / phân trang qua GET /api/sach, thêm / sửa / xóa / đổi ảnh qua các API tương ứng
 (() => {
     'use strict';
-    const { api, e, tien, thongBao, hienLoi, anLoi, phanTrang, doiGoXong, anhBia } = BanSach;
+    const { api, e, tien, phanTramGiam, thongBao, hienLoi, anLoi, phanTrang, doiGoXong, anhBia } = BanSach;
     const DUNG_LUONG_ANH_TOI_DA = 2 * 1024 * 1024;
 
     const bang = document.getElementById('bangSach');
@@ -61,7 +61,8 @@
                         <div class="dong-phu">${e(s.tacGia)}, ${e(s.nhaXuatBan)}, ${s.namXuatBan}</div>
                     </td>
                     <td class="dong-phu">${e(tenTheLoai[s.maTheLoai] || s.maTheLoai)}</td>
-                    <td class="text-end text-nowrap">${tien(s.giaBan)}</td>
+                    <td class="text-end text-nowrap">${tien(s.giaBan)}${phanTramGiam(s) > 0
+                        ? `<div class="dong-phu"><s>${tien(s.giaGoc)}</s> −${phanTramGiam(s)}%</div>` : ''}</td>
                     <td class="text-end">${veTonKho(s.soLuongTon)}</td>
                     <td class="cot-hanh-dong">
                         <button type="button" class="btn btn-sm btn-outline-secondary" data-sua="${e(s.maSach)}">Sửa</button>
@@ -92,6 +93,10 @@
         document.getElementById('nhaXuatBan').value = sach ? sach.nhaXuatBan : '';
         document.getElementById('namXuatBan').value = sach ? sach.namXuatBan : new Date().getFullYear();
         document.getElementById('giaBan').value = sach ? sach.giaBan : '';
+        document.getElementById('giaGoc').value = sach && sach.giaGoc ? sach.giaGoc : '';
+        document.getElementById('isbn').value = sach ? (sach.isbn || '') : '';
+        document.getElementById('soTrang').value = sach && sach.soTrang ? sach.soTrang : '';
+        document.getElementById('khoSach').value = sach ? (sach.khoSach || '') : '';
         document.getElementById('soLuongTon').value = sach ? sach.soLuongTon : 0;
         document.getElementById('moTaSach').value = sach ? (sach.moTa || '') : '';
         document.getElementById('namXuatBan').max = new Date().getFullYear() + 1;
@@ -105,6 +110,11 @@
     function laySo(id) {
         const giaTri = document.getElementById(id).value;
         return giaTri === '' ? 0 : Number(giaTri);
+    }
+
+    function laySoTuyChon(id) {
+        const giaTri = document.getElementById(id).value;
+        return giaTri === '' ? null : Number(giaTri);
     }
 
     // Xem trước ảnh ngay khi chọn file; kiểm tra sơ bộ ở trình duyệt, server vẫn kiểm tra lại
@@ -136,6 +146,11 @@
             nhaXuatBan: document.getElementById('nhaXuatBan').value,
             namXuatBan: laySo('namXuatBan'),
             giaBan: laySo('giaBan'),
+            // Ô không bắt buộc: để trống thì gửi null (không phải 0)
+            giaGoc: laySoTuyChon('giaGoc'),
+            isbn: document.getElementById('isbn').value,
+            soTrang: laySoTuyChon('soTrang'),
+            khoSach: document.getElementById('khoSach').value,
             soLuongTon: laySo('soLuongTon'),
             moTa: document.getElementById('moTaSach').value
         };

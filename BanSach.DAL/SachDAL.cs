@@ -36,13 +36,16 @@ namespace BanSach.DAL
         {
             var doc = _store.Doc(TenFile);
             var tuKhoa = XPathHelper.Literal(tuKhoaKhongDau);
+            var tuKhoaSo = XPathHelper.Literal(tuKhoaKhongDau.Replace("-", string.Empty).Replace(" ", string.Empty));
 
             string BoDau(string truong) => $"translate({truong}, '{BangBoDau.Tu}', '{BangBoDau.Sang}')";
 
             var bieuThuc = "/DanhSachSach/Sach["
                 + $"contains({BoDau("TenSach")}, {tuKhoa})"
                 + $" or contains({BoDau("TacGia")}, {tuKhoa})"
-                + $" or {BoDau("@MaSach")} = {tuKhoa}]";
+                + $" or {BoDau("@MaSach")} = {tuKhoa}"
+                // ISBN: bỏ gạch nối ở cả 2 phía rồi so, gõ "9786041" hay "978-604-1" đều khớp
+                + $" or (string-length({tuKhoaSo}) >= 4 and contains(translate(ISBN, '-', ''), {tuKhoaSo}))]";
 
             return doc.XPathSelectElements(bieuThuc)
                 .Select(e => (string)e.Attribute("MaSach")!)
@@ -244,6 +247,10 @@ namespace BanSach.DAL
                 TacGia = (string)e.Element("TacGia")!,
                 NhaXuatBan = (string)e.Element("NhaXuatBan")!,
                 NamXuatBan = (int)e.Element("NamXuatBan")!,
+                ISBN = (string?)e.Element("ISBN"),
+                SoTrang = (int?)e.Element("SoTrang"),
+                KhoSach = (string?)e.Element("KhoSach"),
+                GiaGoc = (decimal?)e.Element("GiaGoc"),
                 GiaBan = (decimal)e.Element("GiaBan")!,
                 SoLuongTon = (int)e.Element("SoLuongTon")!,
                 HinhAnh = (string?)e.Element("HinhAnh"),
@@ -261,6 +268,10 @@ namespace BanSach.DAL
                 new XElement("TacGia", s.TacGia),
                 new XElement("NhaXuatBan", s.NhaXuatBan),
                 new XElement("NamXuatBan", s.NamXuatBan),
+                string.IsNullOrEmpty(s.ISBN) ? null : new XElement("ISBN", s.ISBN),
+                s.SoTrang.HasValue ? new XElement("SoTrang", s.SoTrang.Value) : null,
+                string.IsNullOrEmpty(s.KhoSach) ? null : new XElement("KhoSach", s.KhoSach),
+                s.GiaGoc.HasValue ? new XElement("GiaGoc", s.GiaGoc.Value) : null,
                 new XElement("GiaBan", s.GiaBan),
                 new XElement("SoLuongTon", s.SoLuongTon),
                 string.IsNullOrEmpty(s.HinhAnh) ? null : new XElement("HinhAnh", s.HinhAnh),

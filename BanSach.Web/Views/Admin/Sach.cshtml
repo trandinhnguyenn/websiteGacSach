@@ -85,12 +85,30 @@
                                 <input type="number" class="form-control" id="namXuatBan" min="1900" step="1" required>
                             </div>
                             <div class="col-md-6">
+                                <label for="isbn" class="form-label">ISBN</label>
+                                <input type="text" class="form-control" id="isbn" maxlength="17" placeholder="978-604-1-23456-7" inputmode="numeric" aria-describedby="goiYIsbn">
+                                <div class="form-text" id="goiYIsbn">ISBN-13 có gạch nối, như in trên bìa sau.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="soTrang" class="form-label">Số trang</label>
+                                <input type="number" class="form-control" id="soTrang" min="1" max="10000" step="1">
+                            </div>
+                            <div class="col-md-6">
                                 <label for="giaBan" class="form-label">Giá bán (VNĐ) <span class="text-danger">*</span></label>
                                 <input type="number" class="form-control" id="giaBan" min="1" step="1" required>
                             </div>
                             <div class="col-md-6">
+                                <label for="giaGoc" class="form-label">Giá gốc (VNĐ)</label>
+                                <input type="number" class="form-control" id="giaGoc" min="1" step="1" aria-describedby="goiYGiaGoc">
+                                <div class="form-text" id="goiYGiaGoc">Giá in trên bìa. Có giá gốc thì web hiện giá gạch ngang và % giảm.</div>
+                            </div>
+                            <div class="col-md-6">
                                 <label for="soLuongTon" class="form-label">Số lượng tồn <span class="text-danger">*</span></label>
                                 <input type="number" class="form-control" id="soLuongTon" min="0" step="1" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="khoSach" class="form-label">Khổ sách</label>
+                                <input type="text" class="form-control" id="khoSach" maxlength="20" placeholder="13 x 20,5 cm">
                             </div>
                             <div class="col-12">
                                 <label for="moTaSach" class="form-label">Mô tả</label>

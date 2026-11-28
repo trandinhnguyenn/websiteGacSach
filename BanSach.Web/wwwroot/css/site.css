@@ -1490,6 +1490,44 @@ a:hover {
     background: var(--giay);
 }
 
+/* Giá gốc gạch ngang + nhãn % giảm */
+.gia-goc {
+    color: var(--chu-phu);
+    font-weight: 400;
+    font-size: .8125em;
+    margin-left: .3rem;
+    white-space: nowrap;
+}
+
+.nhan-giam {
+    position: absolute;
+    top: .75rem;
+    left: .75rem;
+    z-index: 2;
+    background: var(--do);
+    color: var(--trang);
+    font-size: .75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    padding: .2rem .45rem;
+    border-radius: var(--bo-goc);
+    line-height: 1.3;
+}
+
+/* Nhãn % đứng cạnh giá ở trang chi tiết */
+.nhan-giam--dong {
+    position: static;
+    display: inline-block;
+    vertical-align: .35em;
+    margin-left: .35rem;
+    font-size: .8125rem;
+}
+
+.so-isbn {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .02em;
+}
+
 /* Admin xem thẻ sách: số tồn kho ở chỗ nút Thêm vào giỏ */
 .the-sach__kho {
     font-size: .8125rem;

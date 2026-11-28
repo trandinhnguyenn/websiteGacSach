@@ -9,6 +9,10 @@ namespace BanSach.DTO
         public string TacGia { get; set; } = string.Empty;
         public string NhaXuatBan { get; set; } = string.Empty;
         public int NamXuatBan { get; set; }
+        public string? ISBN { get; set; }                       // ISBN-13 có gạch nối, không bắt buộc, có thì duy nhất
+        public int? SoTrang { get; set; }
+        public string? KhoSach { get; set; }                    // "13 x 20,5 cm"
+        public decimal? GiaGoc { get; set; }                    // giá bìa; có thì phải lớn hơn giá bán
         public decimal GiaBan { get; set; }
         public int SoLuongTon { get; set; }
         public string? HinhAnh { get; set; }                    // tên file ảnh trong wwwroot/images/sach

@@ -1,7 +1,7 @@
 // Trang chi tiết sách: GET /api/sach/{ma}, GET /api/theloai (tên thể loại), GET /api/sach/{ma}/lienquan
 (() => {
     'use strict';
-    const { api, e, tien, anhBia, theSach, themVaoGio, thongBao } = BanSach;
+    const { api, e, tien, giaBan, phanTramGiam, anhBia, theSach, themVaoGio, thongBao } = BanSach;
 
     const trang = document.getElementById('trangChiTiet');
     const ma = trang.dataset.ma;
@@ -57,7 +57,9 @@
             document.querySelector('.sach-3d__gay').style.backgroundImage = `url("${anhBia(s.hinhAnh)}")`;
             document.getElementById('tenSach').textContent = s.tenSach;
             document.getElementById('tacGiaSach').textContent = s.tacGia;
-            document.getElementById('giaSach').textContent = tien(s.giaBan);
+            const giam = phanTramGiam(s);
+            document.getElementById('giaSach').innerHTML = giaBan(s)
+                + (giam > 0 ? ` <span class="nhan-giam nhan-giam--dong">−${giam}%</span>` : '');
             veTon(s.soLuongTon);
             veGioiThieu(s.moTa);
 
@@ -66,6 +68,9 @@
                 <dt>Thể loại</dt><dd><a href="/Sach?maTheLoai=${encodeURIComponent(s.maTheLoai)}">${e(tenTheLoai)}</a></dd>
                 <dt>Nhà xuất bản</dt><dd>${e(s.nhaXuatBan)}</dd>
                 <dt>Năm xuất bản</dt><dd>${s.namXuatBan}</dd>
+                ${s.soTrang ? `<dt>Số trang</dt><dd>${s.soTrang}</dd>` : ''}
+                ${s.khoSach ? `<dt>Khổ sách</dt><dd>${e(s.khoSach)}</dd>` : ''}
+                ${s.isbn ? `<dt>ISBN</dt><dd class="so-isbn">${e(s.isbn)}</dd>` : ''}
                 <dt>Mã sách</dt><dd>${e(s.maSach)}</dd>`;
 
             if (formMua) {

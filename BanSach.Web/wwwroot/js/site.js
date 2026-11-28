@@ -169,6 +169,18 @@ const BanSach = (() => {
         return Number(diem || 0).toLocaleString('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     }
 
+    // Phần trăm giảm so với giá gốc (0 khi không có giá gốc)
+    function phanTramGiam(s) {
+        return s.giaGoc && s.giaGoc > s.giaBan ? Math.round((s.giaGoc - s.giaBan) / s.giaGoc * 100) : 0;
+    }
+
+    // Giá bán, kèm giá gốc gạch ngang khi đang giảm giá
+    function giaBan(s) {
+        return phanTramGiam(s) > 0
+            ? `${tien(s.giaBan)} <s class="gia-goc"><span class="visually-hidden">Giá gốc </span>${tien(s.giaGoc)}</s>`
+            : tien(s.giaBan);
+    }
+
     function duongDanSach(maSach) {
         return `/Sach/ChiTiet/${encodeURIComponent(maSach)}`;
     }
@@ -194,6 +206,7 @@ const BanSach = (() => {
             <article class="the-sach ${hetHang ? 'het-hang' : ''}">
                 <a class="the-sach__lien-ket" href="${duongDanSach(s.maSach)}">
                     <div class="the-sach__san">
+                        ${phanTramGiam(s) > 0 ? `<span class="nhan-giam">−${phanTramGiam(s)}%</span>` : ''}
                         <div class="the-sach__bia">
                             <img src="${anhBia(s.hinhAnh)}" alt="Bìa sách ${e(s.tenSach)}" loading="lazy" decoding="async">
                         </div>
@@ -205,7 +218,7 @@ const BanSach = (() => {
                     ? `<p class="the-sach__danh-gia">${sao(s.diemDanhGia)}<span>${diemDanhGia(s.diemDanhGia)} · ${s.soDanhGia} đánh giá</span></p>`
                     : ''}
                 <div class="the-sach__chan">
-                    <span class="the-sach__gia">${tien(s.giaBan)}</span>${nut}
+                    <span class="the-sach__gia">${giaBan(s)}</span>${nut}
                 </div>
             </article>`;
     }
@@ -452,7 +465,7 @@ const BanSach = (() => {
         }
     });
 
-    return { api, e, tien, ngayGio, sao, diemDanhGia, thongBao, hienLoi, anLoi, phanTrang, doiGoXong, anhBia, theSach, theChoTai, duongDanSach,
+    return { api, e, tien, ngayGio, sao, diemDanhGia, giaBan, phanTramGiam, thongBao, hienLoi, anLoi, phanTrang, doiGoXong, anhBia, theSach, theChoTai, duongDanSach,
         coSachHetHang, soCuonDatDuoc, LOI_HET_HANG,
         taiGio, themVaoGio, dongGio, LoiApi, quyTacMatKhau, theoDoiMatKhau, laQuanTri };
 })();

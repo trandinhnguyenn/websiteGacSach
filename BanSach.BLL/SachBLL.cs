@@ -190,6 +190,10 @@ namespace BanSach.BLL
                     ("TacGia", cu.TacGia, sach.TacGia),
                     ("NhaXuatBan", cu.NhaXuatBan, sach.NhaXuatBan),
                     ("NamXuatBan", cu.NamXuatBan, sach.NamXuatBan),
+                    ("ISBN", cu.ISBN, sach.ISBN),
+                    ("SoTrang", cu.SoTrang, sach.SoTrang),
+                    ("KhoSach", cu.KhoSach, sach.KhoSach),
+                    ("GiaGoc", cu.GiaGoc, sach.GiaGoc),
                     ("GiaBan", cu.GiaBan, sach.GiaBan),
                     ("SoLuongTon", cu.SoLuongTon, sach.SoLuongTon),
                     ("MoTa", cu.MoTa, sach.MoTa));
@@ -244,10 +248,15 @@ namespace BanSach.BLL
                 TacGia = ChuanHoa.MotDong(dauVao.TacGia),
                 NhaXuatBan = ChuanHoa.MotDong(dauVao.NhaXuatBan),
                 NamXuatBan = dauVao.NamXuatBan,
+                ISBN = ChuanHoa.MotDongTuyChon(dauVao.ISBN)?.Replace(" ", string.Empty),
+                SoTrang = dauVao.SoTrang is > 0 ? dauVao.SoTrang : null,
+                GiaGoc = dauVao.GiaGoc is > 0 ? dauVao.GiaGoc : null,
                 GiaBan = dauVao.GiaBan,
                 SoLuongTon = dauVao.SoLuongTon,
                 MoTa = ChuanHoa.NhieuDong(dauVao.MoTa)
             };
+            var khoSach = ChuanHoa.MotDongTuyChon(dauVao.KhoSach);
+            sach.KhoSach = khoSach == null ? null : SachHopLe.ChuanHoaKhoSach(khoSach);
 
             var namToiDa = DateTime.Now.Year + 1;
             var kiemTra = new BoKiemTra();
@@ -259,6 +268,18 @@ namespace BanSach.BLL
             kiemTra.Them(sach.GiaBan <= 0 || sach.GiaBan > 100000000, "Giá bán phải lớn hơn 0 và không quá 100.000.000");
             kiemTra.Them(sach.GiaBan != decimal.Round(sach.GiaBan, 0), "Giá bán phải là số nguyên (VNĐ)");
             kiemTra.Them(sach.SoLuongTon < 0 || sach.SoLuongTon > 1000000, "Số lượng tồn phải từ 0 đến 1.000.000");
+            var loiIsbn = sach.ISBN == null ? null : SachHopLe.LoiISBN(sach.ISBN);
+            kiemTra.Them(loiIsbn != null, loiIsbn ?? string.Empty);
+            kiemTra.Them(dauVao.SoTrang is < 0 or > 10000, "Số trang phải từ 1 đến 10.000");
+            kiemTra.Them(khoSach != null && sach.KhoSach == null, "Khổ sách ghi dạng rộng x cao, vd 13 x 20,5 cm");
+            if (sach.GiaGoc.HasValue)
+            {
+                kiemTra.Them(sach.GiaGoc.Value > 100000000 || sach.GiaGoc.Value != decimal.Round(sach.GiaGoc.Value, 0),
+                    "Giá gốc phải là số nguyên (VNĐ), không quá 100.000.000");
+                // Ràng buộc giữa 2 thẻ GiaGoc và GiaBan: XSD 1.0 không có xs:assert nên kiểm tra ở đây
+                kiemTra.Them(sach.GiaGoc.Value <= sach.GiaBan,
+                    "Giá gốc phải lớn hơn giá bán (không giảm giá thì để trống giá gốc)");
+            }
             kiemTra.ToiDa(sach.MoTa, "Mô tả", 2000);
             kiemTra.NemNeuCoLoi();
             return sach;
@@ -268,6 +289,15 @@ namespace BanSach.BLL
         // nhập thêm hàng thì tăng tồn kho, không tạo mã mới. Khác năm thì coi là bản tái bản, vẫn cho thêm.
         private void KiemTraTrung(Sach sach, string? maBoQua)
         {
+            if (sach.ISBN != null)
+            {
+                var trungIsbn = _sachDal.LayTatCa().FirstOrDefault(s => s.MaSach != maBoQua && s.ISBN == sach.ISBN);
+                if (trungIsbn != null)
+                {
+                    throw LoiNghiepVuException.XungDot($"ISBN {sach.ISBN} đã dùng cho sách {trungIsbn.MaSach} \"{trungIsbn.TenSach}\".");
+                }
+            }
+
             var trung = _sachDal.LayTatCa().FirstOrDefault(s =>
                 s.MaSach != maBoQua &&
                 s.NamXuatBan == sach.NamXuatBan &&

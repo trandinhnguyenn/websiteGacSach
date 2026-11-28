@@ -36,7 +36,32 @@
     </xs:restriction>
   </xs:simpleType>
 
-  <!-- Giá bán phải > 0 (minExclusive), tính bằng VNĐ -->
+  <!-- ISBN-13 có gạch nối: 978/979 - nhóm ngôn ngữ/quốc gia - nhà xuất bản - tên sách - số kiểm tra.
+       Ví dụ 978-604-1-23456-7 (604 là mã Việt Nam). Đủ 17 ký tự = 13 chữ số + 4 gạch.
+       XSD chỉ kiểm tra được hình dạng; số kiểm tra (chữ số cuối) do BLL tính lại. -->
+  <xs:simpleType name="ISBNType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="97[89]-[0-9]{1,5}-[0-9]{1,7}-[0-9]{1,6}-[0-9]" />
+      <xs:length value="17" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SoTrangType">
+    <xs:restriction base="xs:int">
+      <xs:minInclusive value="1" />
+      <xs:maxInclusive value="10000" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Khổ sách: rộng x cao (cm), vd "13 x 20,5 cm" -->
+  <xs:simpleType name="KhoSachType">
+    <xs:restriction base="xs:token">
+      <xs:pattern value="[0-9]{1,2}(,[0-9])? x [0-9]{1,2}(,[0-9])? cm" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Giá bán phải > 0 (minExclusive), tính bằng VNĐ. Giá gốc (giá bìa) dùng chung kiểu này;
+       "giá bán không vượt giá gốc" là ràng buộc giữa 2 thẻ, XSD 1.0 không viết được nên BLL kiểm tra -->
   <xs:simpleType name="GiaBanType">
     <xs:restriction base="xs:decimal">
       <xs:minExclusive value="0" />
@@ -75,6 +100,11 @@
               <xs:element name="TacGia" type="ChuoiBatBuoc100" />
               <xs:element name="NhaXuatBan" type="ChuoiBatBuoc100" />
               <xs:element name="NamXuatBan" type="NamXuatBanType" />
+              <xs:element name="ISBN" type="ISBNType" minOccurs="0" />
+              <xs:element name="SoTrang" type="SoTrangType" minOccurs="0" />
+              <xs:element name="KhoSach" type="KhoSachType" minOccurs="0" />
+              <!-- Có giá gốc thì trang web hiện giá gốc gạch ngang và % giảm -->
+              <xs:element name="GiaGoc" type="GiaBanType" minOccurs="0" />
               <xs:element name="GiaBan" type="GiaBanType" />
               <xs:element name="SoLuongTon" type="SoLuongTonType" />
               <xs:element name="HinhAnh" type="HinhAnhType" minOccurs="0" />
@@ -92,6 +122,13 @@
       <xs:selector xpath="Sach" />
       <xs:field xpath="@MaSach" />
     </xs:key>
+
+    <!-- ISBN không trùng giữa 2 sách. Dùng unique (không phải key) vì ISBN không bắt buộc:
+         sách không có thẻ ISBN được bỏ qua -->
+    <xs:unique name="DuyNhatISBN">
+      <xs:selector xpath="Sach" />
+      <xs:field xpath="ISBN" />
+    </xs:unique>
   </xs:element>
 
 </xs:schema>

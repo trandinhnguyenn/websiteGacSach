@@ -184,6 +184,9 @@ namespace BanSach.BLL
                 // ----- Bước 3: dữ liệu sau khi gộp phải qua XSD (vd trùng số điện thoại với khách đang có) -----
                 NemNeuCoLoi(_store.LayLoiXsd(sauKhiNhap, tenFile), "Dữ liệu sau khi gộp vi phạm ràng buộc trong XSD");
 
+                // ----- Bước 3b: quy tắc XSD không diễn đạt được (số kiểm tra ISBN, giá gốc > giá bán) -----
+                NemNeuCoLoi(KiemTraQuyTac(tenFile, sauKhiNhap), "Dữ liệu nhập sai quy tắc nghiệp vụ");
+
                 // ----- Bước 4: khóa ngoại sang các file khác (XSD không kiểm tra được giữa 2 file) -----
                 NemNeuCoLoi(KiemTraKhoaNgoai(tenFile, sauKhiNhap), "Dữ liệu nhập làm hỏng liên kết với file khác");
 
@@ -268,6 +271,33 @@ namespace BanSach.BLL
                     KiemTra(LayGiaTri(_store.Doc("DanhGia.xml"), "/DanhSachDanhGia/DanhGia/@MaKhachHang"), maKhach,
                         ma => $"Khách {ma} đã viết đánh giá nên không bỏ đi được");
                     break;
+                }
+            }
+            return loi;
+        }
+
+        // Quy tắc trong cùng một bản ghi mà XSD 1.0 không viết được: số kiểm tra ISBN, giá gốc > giá bán
+        private static List<string> KiemTraQuyTac(string tenFile, XDocument sauKhiNhap)
+        {
+            var loi = new List<string>();
+            if (tenFile != "Sach.xml")
+            {
+                return loi;
+            }
+
+            foreach (var s in sauKhiNhap.Root!.Elements("Sach"))
+            {
+                var ma = (string?)s.Attribute("MaSach");
+                var isbn = (string?)s.Element("ISBN");
+                if (isbn != null && SachHopLe.LoiISBN(isbn) is { } loiIsbn)
+                {
+                    loi.Add($"Sách {ma}: {loiIsbn}");
+                }
+                var giaGoc = (decimal?)s.Element("GiaGoc");
+                var giaBan = (decimal)s.Element("GiaBan")!;
+                if (giaGoc.HasValue && giaGoc.Value <= giaBan)
+                {
+                    loi.Add($"Sách {ma}: giá gốc {giaGoc.Value:0} phải lớn hơn giá bán {giaBan:0}");
                 }
             }
             return loi;
