@@ -446,3 +446,47 @@ tfoot td {
         break-after: avoid;
     }
 }
+
+/* ---------- Nhập - xuất - tồn ---------- */
+.chon-ky {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem .75rem;
+}
+
+.chon-ky input,
+.chon-ky button {
+    font: inherit;
+    padding: .35rem .5rem;
+    border: 1px solid #c9c9c2;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.chon-ky button {
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Dòng tổng của mỗi thể loại */
+.bang-nxt .dong-nhom td {
+    font-weight: 700;
+    background: var(--giay);
+    border-bottom-color: var(--muc);
+}
+
+.bang-nxt .dong-nhom td:first-child {
+    padding-left: .5rem;
+}
+
+@media screen and (max-width: 640px) {
+    .thanh-cong-cu {
+        flex-wrap: wrap;
+    }
+
+    .chon-ky {
+        order: 3;
+        width: 100%;
+    }
+}

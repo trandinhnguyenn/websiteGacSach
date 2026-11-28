@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 using BanSach.BLL;
 using BanSach.DTO;
@@ -68,6 +69,20 @@ namespace BanSach.Web.Controllers
                 ? "/Admin/DonHang"
                 : $"/DonHang/ChiTiet/{Uri.EscapeDataString(don.MaDonHang)}";
             return Html(_baoCao.InHoaDon(don.MaDonHang, CuaHang, trangQuayLai));
+        }
+
+        // /BaoCao/NhapXuatTon?tu=2026-09-01&den=2026-09-30 (bỏ trống = không giới hạn; sai định dạng thì bỏ qua)
+        [Authorize(Roles = VaiTro.Admin)]
+        public IActionResult NhapXuatTon(string? tu, string? den)
+        {
+            return Html(_baoCao.BaoCaoNhapXuatTon(CuaHang, DocNgay(tu), DocNgay(den)));
+        }
+
+        private static DateOnly? DocNgay(string? chuoi)
+        {
+            return DateOnly.TryParseExact(chuoi, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var ngay)
+                ? ngay
+                : null;
         }
 
         // /BaoCao/PhieuNhap/PN001

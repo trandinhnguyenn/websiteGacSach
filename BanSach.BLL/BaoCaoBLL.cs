@@ -26,6 +26,7 @@ namespace BanSach.BLL
         public const string DoanhThu = "BaoCaoDoanhThu.xslt";
         public const string HoaDon = "HoaDon.xslt";
         public const string PhieuNhap = "PhieuNhap.xslt";
+        public const string NhapXuatTon = "BaoCaoNhapXuatTon.xslt";
 
         private readonly XmlStore _store;
         private readonly string _thuMucXslt;
@@ -67,6 +68,37 @@ namespace BanSach.BLL
             thamSo.AddParam("trangQuayLai", string.Empty, trangQuayLai);
             return BienDoi(HoaDon, "DonHang.xml", thamSo);
         }
+
+        // Kỳ báo cáo: null = không giới hạn phía đó. Ngày truyền vào XSLT dạng số yyyymmdd để so sánh được bằng XPath 1.0.
+        public byte[] BaoCaoNhapXuatTon(ThongTinCuaHang cuaHang, DateOnly? tuNgay, DateOnly? denNgay)
+        {
+            if (tuNgay.HasValue && denNgay.HasValue && tuNgay > denNgay)
+            {
+                (tuNgay, denNgay) = (denNgay, tuNgay);
+            }
+
+            static string HienThi(DateOnly ngay) => ngay.ToString("dd/MM/yyyy");
+            var tenKy = (tuNgay, denNgay) switch
+            {
+                (null, null) => "Toàn bộ thời gian",
+                (DateOnly tu, null) => $"Từ {HienThi(tu)} đến nay",
+                (null, DateOnly den) => $"Từ đầu đến {HienThi(den)}",
+                (DateOnly tu, DateOnly den) => $"{HienThi(tu)} – {HienThi(den)}"
+            };
+
+            var thamSo = ThamSoChung(cuaHang);
+            thamSo.AddParam("phieuNhap", string.Empty, _store.Doc("PhieuNhap.xml").CreateNavigator());
+            thamSo.AddParam("donHang", string.Empty, _store.Doc("DonHang.xml").CreateNavigator());
+            thamSo.AddParam("theLoai", string.Empty, _store.Doc("TheLoai.xml").CreateNavigator());
+            thamSo.AddParam("tuNgay", string.Empty, (double)(tuNgay.HasValue ? SoNgay(tuNgay.Value) : 0));
+            thamSo.AddParam("denNgay", string.Empty, (double)(denNgay.HasValue ? SoNgay(denNgay.Value) : 99991231));
+            thamSo.AddParam("tuNgayChuoi", string.Empty, tuNgay?.ToString("yyyy-MM-dd") ?? string.Empty);
+            thamSo.AddParam("denNgayChuoi", string.Empty, denNgay?.ToString("yyyy-MM-dd") ?? string.Empty);
+            thamSo.AddParam("tenKy", string.Empty, tenKy);
+            return BienDoi(NhapXuatTon, "Sach.xml", thamSo);
+        }
+
+        private static int SoNgay(DateOnly ngay) => ngay.Year * 10000 + ngay.Month * 100 + ngay.Day;
 
         public byte[] InPhieuNhap(string maPhieuNhap, ThongTinCuaHang cuaHang)
         {
