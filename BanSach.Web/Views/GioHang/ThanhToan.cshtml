@@ -22,16 +22,18 @@
             <input class="form-control form-control-lg" id="soDienThoai" type="tel" maxlength="14" autocomplete="tel" required>
         </div>
         <div class="mb-3">
-            <label class="form-label" for="diaChiGiao">Địa chỉ giao hàng</label>
-            <input class="form-control form-control-lg" id="diaChiGiao" maxlength="200" autocomplete="street-address" required>
-        </div>
-        <div class="mb-3">
-            <label class="form-label" for="khuVucGiao">Khu vực giao</label>
-            <select class="form-select form-select-lg" id="khuVucGiao" required aria-describedby="goiYKhuVuc">
+            <label class="form-label" for="tinhThanh">Tỉnh, thành phố</label>
+            <select class="form-select form-select-lg" id="tinhThanh" required autocomplete="address-level1">
                 <option value="">Đang tải...</option>
             </select>
-            <div class="form-text" id="goiYKhuVuc"></div>
         </div>
+        <div class="mb-3">
+            <label class="form-label" for="diaChiGiao">Số nhà, đường, phường / xã</label>
+            <input class="form-control form-control-lg" id="diaChiGiao" maxlength="200" autocomplete="street-address" required aria-describedby="loiDiaChi">
+            <div class="invalid-feedback" id="loiDiaChi"></div>
+        </div>
+        <!-- Khu vực giao suy ra từ tỉnh; tỉnh có nhiều khu vực (Đà Nẵng) thì khách chọn thêm ở đây -->
+        <div class="khung-khu-vuc mb-3" id="khungKhuVuc" aria-live="polite" hidden></div>
         <div class="mb-4">
             <label class="form-label" for="ghiChu">Ghi chú cho cửa hàng (không bắt buộc)</label>
             <textarea class="form-control" id="ghiChu" rows="3" maxlength="500" placeholder="Ví dụ: giao giờ hành chính, gọi trước khi giao"></textarea>

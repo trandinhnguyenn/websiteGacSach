@@ -77,7 +77,7 @@ namespace BanSach.BLL
             kiemTra.Them(!MauSoDienThoai.IsMatch(soDienThoai), "Số điện thoại người nhận phải gồm 10 chữ số, bắt đầu bằng 0");
             kiemTra.BatBuoc(diaChiGiao, "Địa chỉ giao hàng", 200);
             kiemTra.ToiDa(ghiChu, "Ghi chú", 500);
-            kiemTra.Them(string.IsNullOrWhiteSpace(thongTin.MaKhuVuc), "Chọn khu vực giao hàng");
+            kiemTra.Them(string.IsNullOrWhiteSpace(thongTin.MaTinh), "Chọn tỉnh, thành phố giao hàng");
             kiemTra.NemNeuCoLoi();
 
             lock (XmlStore.Khoa)
@@ -133,7 +133,13 @@ namespace BanSach.BLL
                     }
                 }
 
-                var (khuVuc, phiGiao) = _phiGiao.TinhPhi(thongTin.MaKhuVuc, donHang.TamTinh - donHang.GiamGia);
+                var (_, khuVuc, phiGiao, diaChiDayDu) = _phiGiao.TinhPhi(
+                    thongTin.MaTinh, thongTin.MaKhuVuc, diaChiGiao, donHang.TamTinh - donHang.GiamGia);
+                if (diaChiDayDu.Length > 200)
+                {
+                    throw new LoiNghiepVuException(LoaiLoi.KhongHopLe, "Địa chỉ giao hàng (kèm tên tỉnh, thành) tối đa 200 ký tự");
+                }
+                donHang.DiaChiGiao = diaChiDayDu;
                 donHang.MaKhuVuc = khuVuc.MaKhuVuc;
                 donHang.PhiGiao = phiGiao;
 

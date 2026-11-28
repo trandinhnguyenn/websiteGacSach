@@ -163,8 +163,10 @@ namespace BanSach.BLL
                 {
                     var maMoi = banGhiMoi.Select(e => (string)e.Attribute(moTa.Khoa)!).ToHashSet();
                     ketQua.Xoa = cu.Keys.Count(ma => !maMoi.Contains(ma));
-                    // Giữ thuộc tính của phần tử gốc hiện tại (xsi:noNamespaceSchemaLocation), thay toàn bộ bản ghi
+                    // Giữ thuộc tính của phần tử gốc hiện tại (xsi:noNamespaceSchemaLocation) và các phần tử không phải bản ghi
+                    // (danh mục TinhThanh của PhiGiaoHang.xml), thay toàn bộ bản ghi
                     sauKhiNhap = new XDocument(new XElement(hienTai.Root.Name, hienTai.Root.Attributes(),
+                        hienTai.Root.Elements().Where(e => e.Name != moTa.BanGhi),
                         banGhiMoi.Select(BoThongTinDong)));
                 }
                 else

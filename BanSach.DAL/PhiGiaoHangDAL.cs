@@ -21,6 +21,9 @@ namespace BanSach.DAL
             return new BangPhiGiao
             {
                 MienPhiTu = (decimal?)doc.Root!.Attribute("MienPhiTu"),
+                TinhThanh = doc.Root.Elements("TinhThanh")
+                    .Select(e => new TinhThanh { MaTinh = (string)e.Attribute("MaTinh")!, TenTinh = e.Value })
+                    .ToList(),
                 KhuVuc = doc.Root.Elements("KhuVuc").Select(ChuyenSangDTO).ToList()
             };
         }
@@ -120,7 +123,8 @@ namespace BanSach.DAL
                 PhiGiao = (decimal)e.Element("PhiGiao")!,
                 SoNgayToiThieu = (int)e.Element("SoNgayToiThieu")!,
                 SoNgayToiDa = (int)e.Element("SoNgayToiDa")!,
-                HoatDong = (bool)e.Element("HoatDong")!
+                HoatDong = (bool)e.Element("HoatDong")!,
+                PhamVi = e.Elements("PhamVi").Select(pv => (string)pv.Attribute("MaTinh")!).ToList()
             };
         }
 
@@ -134,7 +138,8 @@ namespace BanSach.DAL
                 new XElement("PhiGiao", kv.PhiGiao),
                 new XElement("SoNgayToiThieu", kv.SoNgayToiThieu),
                 new XElement("SoNgayToiDa", kv.SoNgayToiDa),
-                new XElement("HoatDong", kv.HoatDong ? "true" : "false"));
+                new XElement("HoatDong", kv.HoatDong ? "true" : "false"),
+                kv.PhamVi.Select(ma => new XElement("PhamVi", new XAttribute("MaTinh", ma))));
         }
     }
 }

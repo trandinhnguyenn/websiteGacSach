@@ -6,7 +6,8 @@
     <h1>Phí giao hàng</h1>
     <button type="button" class="btn btn-primary" id="nutThem">+ Thêm khu vực</button>
 </div>
-<p class="text-muted">Khách chọn khu vực lúc đặt hàng, phí được chốt vào đơn. Đổi phí ở đây không ảnh hưởng các đơn đã đặt.</p>
+<p class="text-muted">Khách chọn tỉnh, thành lúc đặt hàng; khu vực tự suy ra từ tỉnh, tỉnh thuộc nhiều khu vực (Đà Nẵng) thì khách chọn thêm. Phí được chốt vào đơn, đổi phí ở đây không ảnh hưởng các đơn đã đặt.</p>
+<div class="alert alert-warning d-none" id="canhBaoTinh"></div>
 
 <form class="khung-mien-phi" id="formMienPhi" novalidate>
     <div>
@@ -38,7 +39,7 @@
 </div>
 
 <div class="modal fade" id="modalKhuVuc" tabindex="-1">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
         <form class="modal-content" id="formKhuVuc" novalidate>
             <div class="modal-header">
                 <h2 class="modal-title h5" id="tieuDeModal">Thêm khu vực</h2>
@@ -66,6 +67,13 @@
                     <div class="col-sm-4 col-6">
                         <label for="soNgayToiDa" class="form-label">Chậm nhất (ngày)</label>
                         <input type="number" class="form-control" id="soNgayToiDa" min="0" max="30" step="1" required>
+                    </div>
+                    <div class="col-12">
+                        <fieldset>
+                            <legend class="form-label fs-6 mb-1">Giao tới tỉnh, thành <span class="text-danger">*</span> <span class="dong-phu" id="demTinh"></span></legend>
+                            <p class="form-text mt-0">Một tỉnh có thể thuộc nhiều khu vực, khi đó khách chọn thêm khu vực lúc đặt hàng.</p>
+                            <div class="luoi-tinh" id="luoiTinh"></div>
+                        </fieldset>
                     </div>
                     <div class="col-12">
                         <div class="form-check">

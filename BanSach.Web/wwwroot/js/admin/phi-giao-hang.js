@@ -12,11 +12,25 @@
     const o = (id) => document.getElementById(id);
 
     let danhSach = [];
+    let tinhThanh = [];     // danh mục tỉnh, thành trong PhiGiaoHang.xml
     let maDangSua = null;   // null = đang thêm mới
+
+    const tenTinh = (ma) => (tinhThanh.find(t => t.maTinh === ma) || { tenTinh: ma }).tenTinh;
+    function moTaPhamVi(kv) {
+        const ten = kv.phamVi.map(tenTinh);
+        if (ten.length === 0) {
+            return '<span class="text-danger">Chưa gán tỉnh nào, khách không chọn được</span>';
+        }
+        return ten.length <= 4 ? e(ten.join(', ')) : `${e(ten.slice(0, 3).join(', '))} và ${ten.length - 3} tỉnh, thành khác`;
+    }
 
     function ve(duLieu) {
         danhSach = duLieu.khuVuc;
+        tinhThanh = duLieu.tinhThanh;
         o('mienPhiTu').value = duLieu.mienPhiTu ?? '';
+        const canhBao = o('canhBaoTinh');
+        canhBao.classList.toggle('d-none', duLieu.tinhChuaGiao.length === 0);
+        canhBao.textContent = `Khách ở ${duLieu.tinhChuaGiao.join(', ')} chưa đặt hàng được vì không có khu vực nào đang nhận đơn giao tới.`;
         if (danhSach.length === 0) {
             bang.innerHTML = '<tr><td colspan="6" class="text-muted">Chưa có khu vực nào, khách sẽ không đặt hàng được</td></tr>';
             return;
@@ -27,6 +41,7 @@
                 <td>
                     <div class="ten-chinh">${e(kv.tenKhuVuc)} ${kv.hoatDong ? '' : '<span class="nhan nhan--do">Tạm ngưng</span>'}</div>
                     ${kv.moTa ? `<div class="dong-phu">${e(kv.moTa)}</div>` : ''}
+                    <div class="dong-phu">Giao tới: ${moTaPhamVi(kv)}</div>
                 </td>
                 <td class="text-end text-nowrap">${kv.phiGiao > 0 ? tien(kv.phiGiao) : 'Miễn phí'}</td>
                 <td class="text-nowrap">${thoiGianGiao(kv)}</td>
@@ -70,9 +85,22 @@
         o('soNgayToiThieu').value = kv ? kv.soNgayToiThieu : '';
         o('soNgayToiDa').value = kv ? kv.soNgayToiDa : '';
         o('hoatDongKv').checked = kv ? kv.hoatDong : true;
+        const daChon = new Set(kv ? kv.phamVi : []);
+        o('luoiTinh').innerHTML = tinhThanh.map(t => `
+            <label class="form-check">
+                <input class="form-check-input" type="checkbox" name="phamVi" value="${e(t.maTinh)}" ${daChon.has(t.maTinh) ? 'checked' : ''}>
+                <span class="form-check-label">${e(t.tenTinh)}</span>
+            </label>`).join('');
+        demTinh();
         anLoi(khungLoi);
         modal.show();
     }
+
+    function demTinh() {
+        const so = form.querySelectorAll('input[name="phamVi"]:checked').length;
+        o('demTinh').textContent = `(${so} / ${tinhThanh.length})`;
+    }
+    o('luoiTinh').addEventListener('change', demTinh);
 
     modalEl.addEventListener('shown.bs.modal', () => o('tenKhuVuc').focus());
     o('nutThem').addEventListener('click', () => moForm(null));
@@ -92,7 +120,8 @@
             phiGiao: so('phiGiao'),
             soNgayToiThieu: so('soNgayToiThieu'),
             soNgayToiDa: so('soNgayToiDa'),
-            hoatDong: o('hoatDongKv').checked
+            hoatDong: o('hoatDongKv').checked,
+            phamVi: [...form.querySelectorAll('input[name="phamVi"]:checked')].map(c => c.value)
         };
         try {
             if (maDangSua) {

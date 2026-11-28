@@ -1,5 +1,6 @@
 // Trang đặt hàng: điền sẵn từ GET /api/taikhoan/hoso, gửi POST /api/donhang (giỏ lấy từ session ở server).
 // Mã khuyến mãi: thử bằng GET /api/khuyenmai/ap-dung/{ma}; phí giao lấy bảng từ GET /api/phigiaohang.
+// Khách chọn tỉnh, thành; khu vực giao suy ra từ tỉnh (chỉ hỏi thêm khi tỉnh có nhiều khu vực, như Đà Nẵng).
 // Số tiền ở đây chỉ để khách xem trước, server tính lại toàn bộ lúc đặt.
 (() => {
     'use strict';
@@ -14,9 +15,15 @@
 
     let tamTinh = 0;
     let maDangAp = null;    // { maKhuyenMai, giamGia, tongTien } khi đã áp mã thành công
-    let bangPhi = null;     // { mienPhiTu, khuVuc: [...] }
-    const oKhuVuc = document.getElementById('khuVucGiao');
-    const KHOA_KHU_VUC = 'gacsach.khuVucGiao';     // nhớ khu vực lần trước trên máy này
+    let bangPhi = null;     // { mienPhiTu, tinhThanh: [...], khuVuc: [{ ..., phamVi: [maTinh] }] }
+    let maKhuVucChon = '';  // chỉ dùng khi tỉnh có nhiều khu vực
+    const oTinh = document.getElementById('tinhThanh');
+    const oDiaChi = document.getElementById('diaChiGiao');
+    const khungKhuVuc = document.getElementById('khungKhuVuc');
+    const KHOA_TINH = 'gacsach.tinhGiao';          // nhớ lựa chọn lần trước trên máy này
+    const KHOA_KHU_VUC = 'gacsach.khuVucGiao';
+    const doc = (k) => { try { return localStorage.getItem(k) || ''; } catch { return ''; } };
+    const ghi = (k, v) => { try { localStorage.setItem(k, v); } catch { /* trình duyệt chặn lưu trữ */ } };
 
     function veTomTat(gio) {
         if (gio.dong.length === 0) {
@@ -50,8 +57,80 @@
         nut.disabled = hetHang;
     }
 
+    // ----- Tỉnh, thành và khu vực -----
+    // Giống PhiGiaoHangBLL.ChuanTen ở server: "TP. Hồ Chí Minh" -> "ho chi minh"
+    function chuanTen(chuoi) {
+        return (chuoi || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D')
+            .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/^(tp|thanh pho|tinh) /, '');
+    }
+
+    // Tỉnh ghi ở phần sau dấu phẩy cuối của địa chỉ (nếu có)
+    function tinhTrongDiaChi(diaChi) {
+        if (!bangPhi) {
+            return null;
+        }
+        const phanCuoi = ` ${chuanTen(diaChi.split(',').pop())} `;
+        return bangPhi.tinhThanh
+            .map(t => ({ t, ten: chuanTen(t.tenTinh) }))
+            .filter(x => x.ten && phanCuoi.includes(` ${x.ten} `))
+            .sort((a, b) => b.ten.length - a.ten.length)
+            .map(x => x.t)[0] || null;
+    }
+
+    const tinhDangChon = () => bangPhi ? bangPhi.tinhThanh.find(t => t.maTinh === oTinh.value) : null;
+    const khuVucCuaTinh = (maTinh) => bangPhi ? bangPhi.khuVuc.filter(kv => kv.phamVi.includes(maTinh)) : [];
+
     function khuVucDangChon() {
-        return bangPhi ? bangPhi.khuVuc.find(kv => kv.maKhuVuc === oKhuVuc.value) : null;
+        const ds = khuVucCuaTinh(oTinh.value);
+        return ds.length === 1 ? ds[0] : ds.find(kv => kv.maKhuVuc === maKhuVucChon) || null;
+    }
+
+    // Địa chỉ ghi một tỉnh khác tỉnh đang chọn: báo ngay (server cũng chặn)
+    function kiemTraDiaChi() {
+        const ghiTinh = tinhTrongDiaChi(oDiaChi.value);
+        const tinh = tinhDangChon();
+        const lech = ghiTinh && tinh && ghiTinh.maTinh !== tinh.maTinh;
+        oDiaChi.classList.toggle('is-invalid', !!lech);
+        document.getElementById('loiDiaChi').textContent = lech
+            ? `Địa chỉ ghi ${ghiTinh.tenTinh} nhưng tỉnh, thành đang chọn là ${tinh.tenTinh}.`
+            : '';
+        return !lech;
+    }
+
+    const moTaPhi = (kv) => kv.phiGiao > 0 ? tien(kv.phiGiao) : 'miễn phí';
+
+    function veKhuVuc() {
+        const tinh = tinhDangChon();
+        const ds = tinh ? khuVucCuaTinh(tinh.maTinh) : [];
+        khungKhuVuc.hidden = !tinh;
+        if (!tinh) {
+            khungKhuVuc.innerHTML = '';
+        } else if (ds.length === 0) {
+            khungKhuVuc.innerHTML = `<p class="khu-vuc-loi">Cửa hàng chưa giao tới ${e(tinh.tenTinh)}.</p>`;
+        } else if (ds.length === 1) {
+            const kv = ds[0];
+            khungKhuVuc.innerHTML = `<p class="khu-vuc-tu-dong">Khu vực giao: <strong>${e(kv.tenKhuVuc)}</strong>
+                · ${moTaPhi(kv)} · dự kiến ${thoiGianGiao(kv)}</p>`;
+        } else {
+            if (!ds.some(kv => kv.maKhuVuc === maKhuVucChon)) {
+                maKhuVucChon = ds.some(kv => kv.maKhuVuc === doc(KHOA_KHU_VUC)) ? doc(KHOA_KHU_VUC) : '';
+            }
+            khungKhuVuc.innerHTML = `
+                <fieldset>
+                    <legend class="form-label">Khu vực trong ${e(tinh.tenTinh)}</legend>
+                    ${ds.map(kv => `
+                    <label class="lua-chon-kv">
+                        <input class="form-check-input" type="radio" name="khuVuc" value="${e(kv.maKhuVuc)}" ${kv.maKhuVuc === maKhuVucChon ? 'checked' : ''} required>
+                        <span class="lua-chon-kv__noi-dung">
+                            <span class="lua-chon-kv__ten">${e(kv.tenKhuVuc)}</span>
+                            ${kv.moTa ? `<span class="lua-chon-kv__mo-ta">${e(kv.moTa)}</span>` : ''}
+                            <span class="lua-chon-kv__mo-ta">Dự kiến ${thoiGianGiao(kv)}</span>
+                        </span>
+                        <span class="lua-chon-kv__phi">${moTaPhi(kv)}</span>
+                    </label>`).join('')}
+                </fieldset>`;
+        }
+        veTien();
     }
 
     // Miễn phí giao khi tiền hàng SAU khi trừ mã giảm giá đạt ngưỡng (giống cách server tính)
@@ -67,7 +146,9 @@
         document.getElementById('dongGiam').hidden = !maDangAp;
         document.getElementById('maDaAp').textContent = maDangAp ? maDangAp.maKhuyenMai : '';
         document.getElementById('tienGiam').textContent = `−${tien(giam)}`;
-        document.getElementById('phiGiao').textContent = !kv ? 'Chọn khu vực' : (phi > 0 ? tien(phi) : 'Miễn phí');
+        document.getElementById('phiGiao').textContent = !kv
+            ? (tinhDangChon() && khuVucCuaTinh(oTinh.value).length > 1 ? 'Chọn khu vực' : 'Chọn tỉnh, thành')
+            : (phi > 0 ? tien(phi) : 'Miễn phí');
         document.getElementById('tongThanhToan').textContent = tien(tienHang + phi);
 
         const goiY = document.getElementById('goiYMienPhi');
@@ -77,31 +158,54 @@
                 ? `Đơn từ ${tien(mienPhiTu)} được miễn phí giao hàng.`
                 : `Mua thêm ${tien(mienPhiTu - tienHang)} để được miễn phí giao hàng.`;
         }
-        document.getElementById('goiYKhuVuc').textContent = kv
-            ? [kv.moTa, `Dự kiến ${thoiGianGiao(kv)}`].filter(Boolean).join(' · ')
-            : '';
     }
 
     async function taiBangPhi() {
         try {
             bangPhi = await api('/api/phigiaohang');
-            let daChon = '';
-            try { daChon = localStorage.getItem(KHOA_KHU_VUC) || ''; } catch { /* trình duyệt chặn lưu trữ */ }
-            oKhuVuc.innerHTML = '<option value="">Chọn khu vực giao hàng</option>' + bangPhi.khuVuc.map(kv =>
-                `<option value="${e(kv.maKhuVuc)}">${e(kv.tenKhuVuc)} · ${kv.phiGiao > 0 ? tien(kv.phiGiao) : 'miễn phí'}</option>`).join('');
-            if (bangPhi.khuVuc.some(kv => kv.maKhuVuc === daChon)) {
-                oKhuVuc.value = daChon;
+            oTinh.innerHTML = '<option value="">Chọn tỉnh, thành phố</option>' + bangPhi.tinhThanh.map(t =>
+                `<option value="${e(t.maTinh)}">${e(t.tenTinh)}</option>`).join('');
+            const daChon = doc(KHOA_TINH);
+            if (bangPhi.tinhThanh.some(t => t.maTinh === daChon)) {
+                oTinh.value = daChon;
             }
         } catch (loi) {
-            oKhuVuc.innerHTML = '<option value="">Không tải được bảng phí giao</option>';
+            oTinh.innerHTML = '<option value="">Không tải được danh sách tỉnh, thành</option>';
             thongBao(loi.message, 'danger');
         }
-        veTien();
     }
 
-    oKhuVuc.addEventListener('change', () => {
-        try { localStorage.setItem(KHOA_KHU_VUC, oKhuVuc.value); } catch { /* bỏ qua */ }
-        veTien();
+    // Địa chỉ trong hồ sơ ghi đủ tỉnh ("..., TP. Đà Nẵng"): chọn sẵn tỉnh đó và bỏ phần tỉnh khỏi ô địa chỉ
+    function tachTinhKhoiDiaChi(diaChi) {
+        const tinh = tinhTrongDiaChi(diaChi);
+        if (!tinh) {
+            return diaChi;
+        }
+        oTinh.value = tinh.maTinh;
+        const cacPhan = diaChi.split(',');
+        return cacPhan.length > 1 ? cacPhan.slice(0, -1).join(',').trim() : diaChi;
+    }
+
+    oTinh.addEventListener('change', () => {
+        ghi(KHOA_TINH, oTinh.value);
+        kiemTraDiaChi();
+        veKhuVuc();
+    });
+    oDiaChi.addEventListener('input', () => {
+        // Chưa chọn tỉnh mà địa chỉ đã ghi tỉnh: chọn giúp
+        const ghiTinh = tinhTrongDiaChi(oDiaChi.value);
+        if (ghiTinh && !oTinh.value) {
+            oTinh.value = ghiTinh.maTinh;
+            veKhuVuc();
+        }
+        kiemTraDiaChi();
+    });
+    khungKhuVuc.addEventListener('change', (su) => {
+        if (su.target.name === 'khuVuc') {
+            maKhuVucChon = su.target.value;
+            ghi(KHOA_KHU_VUC, maKhuVucChon);
+            veTien();
+        }
     });
 
     function veKetQuaMa(noiDung, loai) {
@@ -194,18 +298,24 @@
 
     async function batDau() {
         try {
-            const [hoSo] = await Promise.all([api('/api/taikhoan/hoso'), taiGio()]);
+            const [hoSo] = await Promise.all([api('/api/taikhoan/hoso'), taiGio(), taiBangPhi()]);
             document.getElementById('nguoiNhan').value = hoSo.hoTen;
             document.getElementById('soDienThoai').value = hoSo.soDienThoai;
-            document.getElementById('diaChiGiao').value = hoSo.diaChi;
+            oDiaChi.value = tachTinhKhoiDiaChi(hoSo.diaChi || '');
         } catch (loi) {
             thongBao(loi.message, 'danger');
         }
+        kiemTraDiaChi();
+        veKhuVuc();
     }
 
     form.addEventListener('submit', async (su) => {
         su.preventDefault();
         anLoi(khungLoi);
+        if (!kiemTraDiaChi()) {
+            oDiaChi.focus();
+            return;
+        }
         nut.disabled = true;
         try {
             const donHang = await api('/api/donhang', {
@@ -216,7 +326,8 @@
                     diaChiGiao: document.getElementById('diaChiGiao').value,
                     ghiChu: document.getElementById('ghiChu').value,
                     maKhuyenMai: maDangAp ? maDangAp.maKhuyenMai : null,
-                    maKhuVuc: oKhuVuc.value
+                    maTinh: oTinh.value,
+                    maKhuVuc: khuVucDangChon() ? khuVucDangChon().maKhuVuc : maKhuVucChon
                 }
             });
             location.href = `/DonHang/ChiTiet/${encodeURIComponent(donHang.maDonHang)}?moi=1`;
@@ -229,5 +340,4 @@
     });
 
     batDau();
-    taiBangPhi();
 })();

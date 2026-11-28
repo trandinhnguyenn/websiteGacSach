@@ -15,7 +15,8 @@ namespace BanSach.DTO
         public string? DiaChiGiao { get; set; }
         public string? GhiChu { get; set; }
         public string? MaKhuyenMai { get; set; }    // không bắt buộc
-        public string? MaKhuVuc { get; set; }       // khu vực giao (PhiGiaoHang.xml), bắt buộc
+        public string? MaTinh { get; set; }         // tỉnh, thành giao tới (PhiGiaoHang.xml/TinhThanh), bắt buộc
+        public string? MaKhuVuc { get; set; }       // chỉ cần khi tỉnh có nhiều khu vực (Đà Nẵng); tỉnh có 1 khu vực thì server tự chọn
     }
 
     // Admin chuyển trạng thái đơn: ChoXacNhan -> DaXacNhan -> DangGiao -> HoanThanh, hoặc sang DaHuy

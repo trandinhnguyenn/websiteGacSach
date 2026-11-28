@@ -8,6 +8,33 @@
     </xs:restriction>
   </xs:simpleType>
 
+  <!-- Mã tỉnh, thành: 2-4 chữ in hoa do cửa hàng tự đặt (DNG, HCM...) -->
+  <xs:simpleType name="MaTinhType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z]{2,4}" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="TinhThanhType">
+    <xs:simpleContent>
+      <xs:extension base="TenTinhType">
+        <xs:attribute name="MaTinh" type="MaTinhType" use="required" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:simpleType name="TenTinhType">
+    <xs:restriction base="xs:token">
+      <xs:minLength value="1" />
+      <xs:maxLength value="50" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Một tỉnh, thành mà khu vực giao tới (phần tử rỗng, chỉ có attribute) -->
+  <xs:complexType name="PhamViType">
+    <xs:attribute name="MaTinh" type="MaTinhType" use="required" />
+  </xs:complexType>
+
   <xs:simpleType name="TenKhuVucType">
     <xs:restriction base="xs:token">
       <xs:minLength value="1" />
@@ -50,6 +77,8 @@
   <xs:element name="BangPhiGiaoHang">
     <xs:complexType>
       <xs:sequence>
+        <!-- Danh mục tỉnh, thành đứng trước, khách chọn tỉnh lúc đặt hàng -->
+        <xs:element name="TinhThanh" type="TinhThanhType" minOccurs="1" maxOccurs="unbounded" />
         <xs:element name="KhuVuc" minOccurs="0" maxOccurs="unbounded">
           <xs:complexType>
             <xs:sequence>
@@ -60,15 +89,38 @@
               <xs:element name="SoNgayToiThieu" type="SoNgayType" />
               <xs:element name="SoNgayToiDa" type="SoNgayType" />
               <xs:element name="HoatDong" type="xs:boolean" />
+              <!-- Các tỉnh, thành khu vực này giao tới. Một tỉnh được thuộc nhiều khu vực (Đà Nẵng có nội thành và ngoại thành):
+                   khi đó khách chọn thêm khu vực trong tỉnh. Khu vực không có PhamVi thì khách không chọn được. -->
+              <xs:element name="PhamVi" type="PhamViType" minOccurs="0" maxOccurs="unbounded" />
             </xs:sequence>
             <xs:attribute name="MaKhuVuc" type="MaKhuVucType" use="required" />
           </xs:complexType>
+
+          <!-- Trong một khu vực, mỗi tỉnh chỉ ghi một lần -->
+          <xs:unique name="DuyNhatTinhTrongKhuVuc">
+            <xs:selector xpath="PhamVi" />
+            <xs:field xpath="@MaTinh" />
+          </xs:unique>
         </xs:element>
       </xs:sequence>
       <!-- Thiết lập chung để ở attribute của phần tử gốc: tiền hàng (sau khi trừ mã giảm giá) từ mức này thì miễn phí giao.
            Bỏ attribute = không có chương trình miễn phí giao. -->
       <xs:attribute name="MienPhiTu" type="NguongType" use="optional" />
     </xs:complexType>
+
+    <xs:key name="KhoaMaTinh">
+      <xs:selector xpath="TinhThanh" />
+      <xs:field xpath="@MaTinh" />
+    </xs:key>
+    <xs:unique name="DuyNhatTenTinh">
+      <xs:selector xpath="TinhThanh" />
+      <xs:field xpath="." />
+    </xs:unique>
+    <!-- Khóa ngoại trong cùng file: PhamVi/@MaTinh phải là một tỉnh có trong danh mục -->
+    <xs:keyref name="PhamViThuocTinh" refer="KhoaMaTinh">
+      <xs:selector xpath="KhuVuc/PhamVi" />
+      <xs:field xpath="@MaTinh" />
+    </xs:keyref>
 
     <xs:key name="KhoaMaKhuVuc">
       <xs:selector xpath="KhuVuc" />

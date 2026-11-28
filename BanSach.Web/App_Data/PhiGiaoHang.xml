@@ -1,5 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <BangPhiGiaoHang xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="PhiGiaoHang.xsd" MienPhiTu="300000">
+  <!-- Danh mục tỉnh, thành (34 đơn vị sau sắp xếp năm 2025). KhuVuc/PhamVi/@MaTinh trỏ vào đây (xs:keyref) -->
+  <TinhThanh MaTinh="HNI">Hà Nội</TinhThanh>
+  <TinhThanh MaTinh="CBG">Cao Bằng</TinhThanh>
+  <TinhThanh MaTinh="TQG">Tuyên Quang</TinhThanh>
+  <TinhThanh MaTinh="LCI">Lào Cai</TinhThanh>
+  <TinhThanh MaTinh="DBN">Điện Biên</TinhThanh>
+  <TinhThanh MaTinh="LCU">Lai Châu</TinhThanh>
+  <TinhThanh MaTinh="SLA">Sơn La</TinhThanh>
+  <TinhThanh MaTinh="TNN">Thái Nguyên</TinhThanh>
+  <TinhThanh MaTinh="LSN">Lạng Sơn</TinhThanh>
+  <TinhThanh MaTinh="QNH">Quảng Ninh</TinhThanh>
+  <TinhThanh MaTinh="BNH">Bắc Ninh</TinhThanh>
+  <TinhThanh MaTinh="PTO">Phú Thọ</TinhThanh>
+  <TinhThanh MaTinh="HPG">Hải Phòng</TinhThanh>
+  <TinhThanh MaTinh="HYN">Hưng Yên</TinhThanh>
+  <TinhThanh MaTinh="NBH">Ninh Bình</TinhThanh>
+  <TinhThanh MaTinh="THA">Thanh Hóa</TinhThanh>
+  <TinhThanh MaTinh="NAN">Nghệ An</TinhThanh>
+  <TinhThanh MaTinh="HTH">Hà Tĩnh</TinhThanh>
+  <TinhThanh MaTinh="QTR">Quảng Trị</TinhThanh>
+  <TinhThanh MaTinh="HUE">Huế</TinhThanh>
+  <TinhThanh MaTinh="DNG">Đà Nẵng</TinhThanh>
+  <TinhThanh MaTinh="QNG">Quảng Ngãi</TinhThanh>
+  <TinhThanh MaTinh="GLA">Gia Lai</TinhThanh>
+  <TinhThanh MaTinh="DLK">Đắk Lắk</TinhThanh>
+  <TinhThanh MaTinh="KHA">Khánh Hòa</TinhThanh>
+  <TinhThanh MaTinh="LDG">Lâm Đồng</TinhThanh>
+  <TinhThanh MaTinh="DNI">Đồng Nai</TinhThanh>
+  <TinhThanh MaTinh="TNH">Tây Ninh</TinhThanh>
+  <TinhThanh MaTinh="HCM">TP. Hồ Chí Minh</TinhThanh>
+  <TinhThanh MaTinh="VLG">Vĩnh Long</TinhThanh>
+  <TinhThanh MaTinh="DTP">Đồng Tháp</TinhThanh>
+  <TinhThanh MaTinh="CTO">Cần Thơ</TinhThanh>
+  <TinhThanh MaTinh="AGG">An Giang</TinhThanh>
+  <TinhThanh MaTinh="CMU">Cà Mau</TinhThanh>
   <KhuVuc MaKhuVuc="KV001">
     <TenKhuVuc>Đà Nẵng - khu trung tâm</TenKhuVuc>
     <MoTa>Các phường Hải Châu, Thanh Khê, Sơn Trà, Ngũ Hành Sơn, Liên Chiểu, Cẩm Lệ</MoTa>
@@ -7,6 +42,7 @@
     <SoNgayToiThieu>1</SoNgayToiThieu>
     <SoNgayToiDa>1</SoNgayToiDa>
     <HoatDong>true</HoatDong>
+    <PhamVi MaTinh="DNG" />
   </KhuVuc>
   <KhuVuc MaKhuVuc="KV002">
     <TenKhuVuc>Đà Nẵng - các xã và khu Quảng Nam cũ</TenKhuVuc>
@@ -15,14 +51,25 @@
     <SoNgayToiThieu>1</SoNgayToiThieu>
     <SoNgayToiDa>2</SoNgayToiDa>
     <HoatDong>true</HoatDong>
+    <PhamVi MaTinh="DNG" />
   </KhuVuc>
   <KhuVuc MaKhuVuc="KV003">
     <TenKhuVuc>Các tỉnh miền Trung</TenKhuVuc>
-    <MoTa>Huế, Quảng Trị, Quảng Ngãi, Gia Lai, Khánh Hòa...</MoTa>
+    <MoTa>Từ Thanh Hóa tới Khánh Hòa, Lâm Đồng và Tây Nguyên</MoTa>
     <PhiGiao>30000</PhiGiao>
     <SoNgayToiThieu>2</SoNgayToiThieu>
     <SoNgayToiDa>3</SoNgayToiDa>
     <HoatDong>true</HoatDong>
+    <PhamVi MaTinh="THA" />
+    <PhamVi MaTinh="NAN" />
+    <PhamVi MaTinh="HTH" />
+    <PhamVi MaTinh="QTR" />
+    <PhamVi MaTinh="HUE" />
+    <PhamVi MaTinh="QNG" />
+    <PhamVi MaTinh="GLA" />
+    <PhamVi MaTinh="DLK" />
+    <PhamVi MaTinh="KHA" />
+    <PhamVi MaTinh="LDG" />
   </KhuVuc>
   <KhuVuc MaKhuVuc="KV004">
     <TenKhuVuc>Hà Nội và TP. Hồ Chí Minh</TenKhuVuc>
@@ -30,6 +77,8 @@
     <SoNgayToiThieu>2</SoNgayToiThieu>
     <SoNgayToiDa>4</SoNgayToiDa>
     <HoatDong>true</HoatDong>
+    <PhamVi MaTinh="HNI" />
+    <PhamVi MaTinh="HCM" />
   </KhuVuc>
   <KhuVuc MaKhuVuc="KV005">
     <TenKhuVuc>Các tỉnh, thành khác</TenKhuVuc>
@@ -37,6 +86,27 @@
     <SoNgayToiThieu>3</SoNgayToiThieu>
     <SoNgayToiDa>5</SoNgayToiDa>
     <HoatDong>true</HoatDong>
+    <PhamVi MaTinh="CBG" />
+    <PhamVi MaTinh="TQG" />
+    <PhamVi MaTinh="LCI" />
+    <PhamVi MaTinh="DBN" />
+    <PhamVi MaTinh="LCU" />
+    <PhamVi MaTinh="SLA" />
+    <PhamVi MaTinh="TNN" />
+    <PhamVi MaTinh="LSN" />
+    <PhamVi MaTinh="QNH" />
+    <PhamVi MaTinh="BNH" />
+    <PhamVi MaTinh="PTO" />
+    <PhamVi MaTinh="HPG" />
+    <PhamVi MaTinh="HYN" />
+    <PhamVi MaTinh="NBH" />
+    <PhamVi MaTinh="DNI" />
+    <PhamVi MaTinh="TNH" />
+    <PhamVi MaTinh="VLG" />
+    <PhamVi MaTinh="DTP" />
+    <PhamVi MaTinh="CTO" />
+    <PhamVi MaTinh="AGG" />
+    <PhamVi MaTinh="CMU" />
   </KhuVuc>
   <KhuVuc MaKhuVuc="KV006">
     <TenKhuVuc>Đảo xa (Lý Sơn, Côn Đảo, Phú Quốc)</TenKhuVuc>
@@ -45,5 +115,8 @@
     <SoNgayToiThieu>5</SoNgayToiThieu>
     <SoNgayToiDa>7</SoNgayToiDa>
     <HoatDong>false</HoatDong>
+    <PhamVi MaTinh="QNG" />
+    <PhamVi MaTinh="HCM" />
+    <PhamVi MaTinh="AGG" />
   </KhuVuc>
 </BangPhiGiaoHang>
