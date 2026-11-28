@@ -1,0 +1,106 @@
+@{
+    ViewData["Title"] = "Mã khuyến mãi";
+}
+
+<div class="tieu-de-trang">
+    <h1>Khuyến mãi</h1>
+    <button type="button" class="btn btn-primary" id="nutThem">+ Thêm mã</button>
+</div>
+<p class="text-muted">Khách nhập mã ở trang đặt hàng. Lượt dùng đếm từ DonHang.xml: đơn bị hủy thì trả lại lượt.</p>
+
+<div class="table-responsive">
+    <table class="table table-hover bang-quan-tri bang-khuyen-mai">
+        <thead>
+            <tr>
+                <th>Mã</th>
+                <th>Ưu đãi</th>
+                <th>Thời gian</th>
+                <th class="text-end">Đã dùng</th>
+                <th class="text-end">Đã giảm</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody id="bangKhuyenMai">
+            <tr><td colspan="6" class="text-muted">Đang tải...</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="modal fade" id="modalKhuyenMai" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <form class="modal-content" id="formKhuyenMai" novalidate>
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="tieuDeModal">Thêm mã khuyến mãi</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-danger d-none" data-khung-loi></div>
+                <div class="row g-3">
+                    <div class="col-md-5">
+                        <label for="maKm" class="form-label">Mã <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control o-ma-km" id="maKm" maxlength="20" autocomplete="off" spellcheck="false" aria-describedby="goiYMa" required>
+                        <div class="form-text" id="goiYMa">4–20 chữ không dấu hoặc số, viết liền. Lưu rồi thì không đổi được.</div>
+                    </div>
+                    <div class="col-md-7">
+                        <label for="moTaKm" class="form-label">Mô tả cho khách <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="moTaKm" maxlength="200" required placeholder="Giảm 10% cho đơn từ 150.000 ₫">
+                    </div>
+
+                    <div class="col-md-4">
+                        <span class="form-label d-block">Kiểu giảm</span>
+                        <div class="btn-group w-100" role="group" aria-label="Kiểu giảm">
+                            <input type="radio" class="btn-check" name="kieuGiam" id="kieuPhanTram" value="PhanTram" checked>
+                            <label class="btn btn-outline-secondary" for="kieuPhanTram">Theo %</label>
+                            <input type="radio" class="btn-check" name="kieuGiam" id="kieuSoTien" value="SoTien">
+                            <label class="btn btn-outline-secondary" for="kieuSoTien">Số tiền</label>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-6">
+                        <label for="giaTriGiam" class="form-label" id="nhanGiaTri">Phần trăm giảm <span class="text-danger">*</span></label>
+                        <input type="number" class="form-control" id="giaTriGiam" min="1" step="1" required>
+                    </div>
+                    <div class="col-md-4 col-6" id="oGiamToiDa">
+                        <label for="giamToiDa" class="form-label">Giảm tối đa (VNĐ)</label>
+                        <input type="number" class="form-control" id="giamToiDa" min="1" step="1000" placeholder="Không giới hạn">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="donToiThieu" class="form-label">Đơn tối thiểu (VNĐ)</label>
+                        <input type="number" class="form-control" id="donToiThieu" min="1" step="1000" placeholder="Đơn nào cũng dùng được">
+                    </div>
+                    <div class="col-md-4 col-6">
+                        <label for="ngayBatDau" class="form-label">Từ ngày <span class="text-danger">*</span></label>
+                        <input type="date" class="form-control" id="ngayBatDau" required>
+                    </div>
+                    <div class="col-md-4 col-6">
+                        <label for="ngayKetThuc" class="form-label">Đến hết ngày <span class="text-danger">*</span></label>
+                        <input type="date" class="form-control" id="ngayKetThuc" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="soLuotToiDa" class="form-label">Tổng số lượt</label>
+                        <input type="number" class="form-control" id="soLuotToiDa" min="1" step="1" placeholder="Không giới hạn">
+                    </div>
+                    <div class="col-md-8 d-flex flex-column justify-content-end gap-1">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="moiKhachMotLan">
+                            <label class="form-check-label" for="moiKhachMotLan">Mỗi khách chỉ dùng một lần</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="hoatDong" checked>
+                            <label class="form-check-label" for="hoatDong">Đang bật (bỏ chọn để tạm ngưng ngay)</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="submit" class="btn btn-primary" id="nutLuu">Lưu</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/admin/khuyen-mai.js" asp-append-version="true"></script>
+}

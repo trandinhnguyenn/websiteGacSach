@@ -14,7 +14,10 @@ namespace BanSach.DTO
         public string? GhiChu { get; set; }
         public List<ChiTietDonHangXem> ChiTiet { get; set; } = new List<ChiTietDonHangXem>();
         public int TongSoLuong { get; set; }
-        public decimal TongTien { get; set; }
+        public decimal TamTinh { get; set; }        // tiền hàng trước giảm
+        public string? MaKhuyenMai { get; set; }
+        public decimal GiamGia { get; set; }
+        public decimal TongTien { get; set; }       // khách phải trả = TamTinh - GiamGia
         public bool CoTheHuy { get; set; }      // khách chỉ hủy được khi đơn còn Chờ xác nhận
     }
 

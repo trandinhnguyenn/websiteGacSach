@@ -37,6 +37,19 @@
     <aside class="tom-tat">
         <h2 class="tieu-de-nho">Đơn của bạn</h2>
         <div id="dsThanhToan"></div>
+
+        <div class="khung-ma-km">
+            <label class="form-label" for="maKhuyenMai">Mã khuyến mãi</label>
+            <div class="input-group">
+                <input class="form-control o-ma-km" id="maKhuyenMai" maxlength="20" autocomplete="off" spellcheck="false" placeholder="Nhập mã" aria-describedby="ketQuaMa">
+                <button type="button" class="btn btn-outline-secondary" id="nutApMa">Áp dụng</button>
+            </div>
+            <div class="ket-qua-ma" id="ketQuaMa" aria-live="polite"></div>
+            <div class="ds-ma-km" id="dsMaKm"></div>
+        </div>
+
+        <div class="tom-tat__dong"><span>Tạm tính</span><span id="tamTinh">0 ₫</span></div>
+        <div class="tom-tat__dong tom-tat__dong--giam" id="dongGiam" hidden><span>Giảm giá <span class="ma" id="maDaAp"></span></span><span id="tienGiam"></span></div>
         <div class="tom-tat__dong tom-tat__dong--tong"><span>Tổng cộng</span><strong id="tongThanhToan">0 ₫</strong></div>
         <a class="small" asp-controller="GioHang" asp-action="Index">Sửa giỏ hàng</a>
     </aside>

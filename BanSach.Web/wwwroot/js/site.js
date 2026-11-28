@@ -181,6 +181,15 @@ const BanSach = (() => {
             : tien(s.giaBan);
     }
 
+    // Dòng "Tạm tính" + "Giảm giá (mã ...)" đặt trên dòng Tổng cộng, chỉ khi đơn có dùng mã khuyến mãi
+    function dongGiamGia(don) {
+        if (!don.giamGia) {
+            return '';
+        }
+        return `<div class="tom-tat__dong"><span>Tạm tính</span><span>${tien(don.tamTinh)}</span></div>
+            <div class="tom-tat__dong tom-tat__dong--giam"><span>Giảm giá <span class="ma">${e(don.maKhuyenMai)}</span></span><span>−${tien(don.giamGia)}</span></div>`;
+    }
+
     function duongDanSach(maSach) {
         return `/Sach/ChiTiet/${encodeURIComponent(maSach)}`;
     }
@@ -465,7 +474,7 @@ const BanSach = (() => {
         }
     });
 
-    return { api, e, tien, ngayGio, sao, diemDanhGia, giaBan, phanTramGiam, thongBao, hienLoi, anLoi, phanTrang, doiGoXong, anhBia, theSach, theChoTai, duongDanSach,
+    return { api, e, tien, ngayGio, sao, diemDanhGia, giaBan, phanTramGiam, dongGiamGia, thongBao, hienLoi, anLoi, phanTrang, doiGoXong, anhBia, theSach, theChoTai, duongDanSach,
         coSachHetHang, soCuonDatDuoc, LOI_HET_HANG,
         taiGio, themVaoGio, dongGio, LoiApi, quyTacMatKhau, theoDoiMatKhau, laQuanTri };
 })();

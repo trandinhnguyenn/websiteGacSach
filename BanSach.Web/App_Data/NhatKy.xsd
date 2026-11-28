@@ -44,13 +44,14 @@
       <xs:enumeration value="DuLieu" />
       <xs:enumeration value="TaiKhoan" />
       <xs:enumeration value="DanhGia" />
+      <xs:enumeration value="KhuyenMai" />
     </xs:restriction>
   </xs:simpleType>
 
-  <!-- Mã đối tượng: chữ in hoa + số (TL001, S001, KH001, DH001, DG001...) -->
+  <!-- Mã đối tượng: chữ in hoa + số (TL001, S001, KH001, DH001, DG001...) hoặc mã khuyến mãi do admin đặt (CHAOBANMOI) -->
   <xs:simpleType name="MaDoiTuongType">
     <xs:restriction base="xs:string">
-      <xs:pattern value="[A-Z]{1,2}[0-9]{3,}" />
+      <xs:pattern value="[A-Z]{1,2}[0-9]{3,}|[A-Z0-9]{4,20}" />
     </xs:restriction>
   </xs:simpleType>
 

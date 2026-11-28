@@ -72,6 +72,22 @@
     </xs:restriction>
   </xs:simpleType>
 
+  <xs:simpleType name="MaKhuyenMaiType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z0-9]{4,20}" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Số tiền được giảm nhờ mã khuyến mãi, chốt lúc đặt (mã sửa / xóa sau này không làm đổi đơn cũ).
+       simpleContent: nội dung là số tiền, attribute là mã đã dùng (khóa ngoại -> KhuyenMai.xml) -->
+  <xs:complexType name="GiamGiaType">
+    <xs:simpleContent>
+      <xs:extension base="DonGiaType">
+        <xs:attribute name="MaKhuyenMai" type="MaKhuyenMaiType" use="required" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
   <!-- Chi tiết đơn: MaSach là khóa ngoại nên để attribute, số lượng/đơn giá là dữ liệu nên để element -->
   <xs:complexType name="ChiTietType">
     <xs:sequence>
@@ -93,6 +109,8 @@
               <xs:element name="SoDienThoai" type="SoDienThoaiType" />
               <xs:element name="DiaChiGiao" type="ChuoiBatBuoc200" />
               <xs:element name="GhiChu" type="GhiChuType" minOccurs="0" />
+              <!-- Có khi khách dùng mã khuyến mãi. Tổng thanh toán = tổng (SoLuong × DonGia) - GiamGia -->
+              <xs:element name="GiamGia" type="GiamGiaType" minOccurs="0" />
               <!-- Chi tiết lồng bên trong đơn, mỗi đơn ít nhất 1 dòng -->
               <xs:element name="ChiTiet" type="ChiTietType" minOccurs="1" maxOccurs="unbounded" />
             </xs:sequence>

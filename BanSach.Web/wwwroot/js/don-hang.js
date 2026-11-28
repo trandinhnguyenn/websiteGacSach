@@ -1,7 +1,7 @@
 // Đơn hàng của tôi: danh sách (GET /api/donhang/cua-toi) và chi tiết (GET /api/donhang/{ma}, POST /api/donhang/{ma}/huy)
 (() => {
     'use strict';
-    const { api, e, tien, ngayGio, anhBia, duongDanSach, thongBao } = BanSach;
+    const { dongGiamGia, api, e, tien, ngayGio, anhBia, duongDanSach, thongBao } = BanSach;
 
     const BUOC = [
         ['ChoXacNhan', 'Chờ xác nhận'],
@@ -84,6 +84,7 @@
         document.getElementById('sdtDon').textContent = don.soDienThoai;
         document.getElementById('diaChiDon').textContent = don.diaChiGiao;
         document.getElementById('ghiChuDon').textContent = don.ghiChu ? `Ghi chú: ${don.ghiChu}` : '';
+        document.getElementById('giamGiaDon').innerHTML = dongGiamGia(don);
         document.getElementById('tongDon').textContent = tien(don.tongTien);
         document.getElementById('nutHuyDon').classList.toggle('d-none', !don.coTheHuy);
         document.getElementById('noiDungDon').classList.remove('d-none');

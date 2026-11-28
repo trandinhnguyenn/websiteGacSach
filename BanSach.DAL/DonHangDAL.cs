@@ -59,6 +59,39 @@ namespace BanSach.DAL
             return Convert.ToInt32(doc.XPathEvaluate($"count(/DanhSachDonHang/DonHang[{dieuKien}])"));
         }
 
+        // XPath: số lượt đã dùng một mã khuyến mãi = số đơn CHƯA HỦY có <GiamGia MaKhuyenMai="...">.
+        // Truyền maKhachHang để đếm riêng một khách (mã "mỗi khách một lần"); tinhCaDonHuy để chặn xóa mã đã có trong đơn.
+        public int DemLuotDungMa(string maKhuyenMai, string? maKhachHang = null, bool tinhCaDonHuy = false)
+        {
+            var doc = _store.Doc(TenFile);
+            var dieuKien = $"GiamGia/@MaKhuyenMai={XPathHelper.Literal(maKhuyenMai)}";
+            if (!tinhCaDonHuy)
+            {
+                dieuKien += $" and TrangThai!={XPathHelper.Literal(TrangThaiDonHang.DaHuy)}";
+            }
+            if (maKhachHang != null)
+            {
+                dieuKien += $" and @MaKhachHang={XPathHelper.Literal(maKhachHang)}";
+            }
+            return Convert.ToInt32(doc.XPathEvaluate($"count(/DanhSachDonHang/DonHang[{dieuKien}])"));
+        }
+
+        // LINQ GroupBy: lượt dùng + tổng tiền giảm của từng mã (đơn chưa hủy) và số đơn kể cả đơn hủy, đọc file một lần
+        public Dictionary<string, (int LuotDung, int SoDon, decimal TienGiam)> ThongKeTungMa()
+        {
+            var doc = _store.Doc(TenFile);
+            return doc.Root!.Elements("DonHang")
+                .Where(e => e.Element("GiamGia") != null)
+                .GroupBy(e => (string)e.Element("GiamGia")!.Attribute("MaKhuyenMai")!)
+                .ToDictionary(
+                    nhom => nhom.Key,
+                    nhom =>
+                    {
+                        var conHieuLuc = nhom.Where(e => (string?)e.Element("TrangThai") != TrangThaiDonHang.DaHuy).ToList();
+                        return (conHieuLuc.Count, nhom.Count(), conHieuLuc.Sum(e => (decimal)e.Element("GiamGia")!));
+                    });
+        }
+
         // XPath: đếm số đơn của một khách hàng (dùng để chặn xóa khách đã mua)
         public int DemTheoKhachHang(string maKhachHang)
         {
@@ -126,6 +159,8 @@ namespace BanSach.DAL
                 SoDienThoai = (string)e.Element("SoDienThoai")!,
                 DiaChiGiao = (string)e.Element("DiaChiGiao")!,
                 GhiChu = (string?)e.Element("GhiChu"),
+                MaKhuyenMai = (string?)e.Element("GiamGia")?.Attribute("MaKhuyenMai"),
+                GiamGia = (decimal?)e.Element("GiamGia") ?? 0,
                 ChiTiet = e.Elements("ChiTiet")
                     .Select(ct => new ChiTietDonHang
                     {
@@ -149,6 +184,9 @@ namespace BanSach.DAL
                 new XElement("SoDienThoai", dh.SoDienThoai),
                 new XElement("DiaChiGiao", dh.DiaChiGiao),
                 string.IsNullOrEmpty(dh.GhiChu) ? null : new XElement("GhiChu", dh.GhiChu),
+                string.IsNullOrEmpty(dh.MaKhuyenMai) || dh.GiamGia <= 0
+                    ? null
+                    : new XElement("GiamGia", new XAttribute("MaKhuyenMai", dh.MaKhuyenMai), dh.GiamGia),
                 dh.ChiTiet.Select(ct => new XElement("ChiTiet",
                     new XAttribute("MaSach", ct.MaSach),
                     new XElement("SoLuong", ct.SoLuong),

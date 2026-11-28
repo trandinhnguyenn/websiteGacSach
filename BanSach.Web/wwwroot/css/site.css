@@ -2461,6 +2461,102 @@ a:hover {
     font-size: 1.125rem;
 }
 
+.tom-tat__dong--giam {
+    color: var(--do);
+}
+
+.tom-tat__dong--giam .ma {
+    color: inherit;
+    font-weight: 600;
+}
+
+/* Ô mã khuyến mãi ở trang đặt hàng */
+.khung-ma-km {
+    border-top: 1px solid var(--ke);
+    margin-top: .75rem;
+    padding: 1rem 0 .5rem;
+}
+
+.o-ma-km {
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    font-variant-numeric: tabular-nums;
+}
+
+.o-ma-km::placeholder {
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.ket-qua-ma {
+    font-size: .875rem;
+    margin-top: .4rem;
+    min-height: 0;
+}
+
+.ket-qua-ma:empty {
+    display: none;
+}
+
+.ket-qua-ma--ok {
+    color: #1F6B3A;
+}
+
+.ket-qua-ma--loi {
+    color: var(--do);
+}
+
+.ds-ma-km__tieu-de {
+    font-size: .75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--chu-phu);
+    margin: 1rem 0 .5rem;
+}
+
+.the-ma-km {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    border: 1px dashed var(--ke);
+    border-radius: var(--bo-goc);
+    padding: .6rem .75rem;
+    margin-bottom: .5rem;
+    background: var(--trang);
+}
+
+.the-ma-km--dang-ap {
+    border-style: solid;
+    border-color: var(--muc);
+}
+
+.the-ma-km--chua {
+    background: transparent;
+}
+
+.the-ma-km--chua .the-ma-km__ma {
+    color: var(--chu-phu);
+}
+
+.the-ma-km__ma {
+    font-weight: 700;
+    letter-spacing: .04em;
+    font-size: .875rem;
+}
+
+.the-ma-km__mo-ta {
+    font-size: .8125rem;
+    margin: .1rem 0 0;
+}
+
+.the-ma-km__phu {
+    font-size: .75rem;
+    color: var(--chu-phu);
+    margin: .1rem 0 0;
+}
+
 .tom-tat__ghi-chu {
     color: var(--chu-phu);
     font-size: .9375rem;
@@ -2849,4 +2945,16 @@ a:hover {
     .chi-tiet__san:hover .sach-3d {
         transform: rotateY(26deg) rotateX(3deg);
     }
+}
+
+/* ---------- Quản lý khuyến mãi ---------- */
+.ma-km-bang {
+    font-weight: 700;
+    letter-spacing: .04em;
+    display: inline-block;
+    margin-bottom: .25rem;
+}
+
+.bang-khuyen-mai td:nth-child(2) {
+    min-width: 16rem;
 }

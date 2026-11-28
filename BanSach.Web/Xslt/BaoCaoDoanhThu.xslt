@@ -2,9 +2,10 @@
 <!--
   Báo cáo doanh thu: biến đổi DonHang.xml thành trang HTML.
   Đầu vào chính: DonHang.xml. Tham số $sach: toàn bộ Sach.xml để lấy tên sách.
-  Chỉ đơn "HoanThanh" mới tính vào doanh thu.
+  Chỉ đơn "HoanThanh" mới tính vào doanh thu. Doanh thu = tiền hàng (SoLuong × DonGia) - tiền giảm bằng mã khuyến mãi (GiamGia).
   Kỹ thuật XSLT 1.0:
-    - Hai nhóm Muenchian: đơn hoàn thành theo tháng (substring(NgayDat, 1, 7)) và dòng chi tiết theo mã sách
+    - Ba nhóm Muenchian: đơn hoàn thành theo tháng (substring(NgayDat, 1, 7)), dòng chi tiết theo mã sách,
+      và dòng giảm giá theo mã khuyến mãi (GiamGia/@MaKhuyenMai)
     - xsl:sort theo một biểu thức tính được (tổng số cuốn đã bán của mỗi sách)
     - Template đệ quy chia đôi để cộng "SoLuong × DonGia"
 -->
@@ -23,15 +24,18 @@
   <xsl:key name="don-xong-theo-thang" match="DonHang[TrangThai = 'HoanThanh']" use="substring(NgayDat, 1, 7)" />
   <xsl:key name="dong-ban-theo-sach" match="DonHang[TrangThai = 'HoanThanh']/ChiTiet" use="@MaSach" />
   <xsl:key name="don-theo-trang-thai" match="DonHang" use="TrangThai" />
+  <xsl:key name="giam-theo-ma" match="DonHang[TrangThai = 'HoanThanh']/GiamGia" use="@MaKhuyenMai" />
 
   <xsl:variable name="donXong" select="/DanhSachDonHang/DonHang[TrangThai = 'HoanThanh']" />
 
   <xsl:template match="/">
-    <xsl:variable name="doanhThu">
+    <xsl:variable name="tienHang">
       <xsl:call-template name="tong-tien">
         <xsl:with-param name="dong" select="$donXong/ChiTiet" />
       </xsl:call-template>
     </xsl:variable>
+    <xsl:variable name="tienGiam" select="sum($donXong/GiamGia)" />
+    <xsl:variable name="doanhThu" select="$tienHang - $tienGiam" />
 
     <html lang="vi">
       <head>
@@ -82,6 +86,7 @@
                       <th>Tháng</th>
                       <th class="so">Số đơn</th>
                       <th class="so">Số cuốn</th>
+                      <th class="so">Giảm giá</th>
                       <th class="so">Doanh thu</th>
                     </tr>
                   </thead>
@@ -94,13 +99,14 @@
                         <td><xsl:value-of select="concat(substring(NgayDat, 6, 2), '/', substring(NgayDat, 1, 4))" /></td>
                         <td class="so"><xsl:value-of select="count($donTrongThang)" /></td>
                         <td class="so"><xsl:value-of select="sum($donTrongThang/ChiTiet/SoLuong)" /></td>
+                        <td class="so"><xsl:call-template name="so-giam"><xsl:with-param name="tien" select="sum($donTrongThang/GiamGia)" /></xsl:call-template></td>
                         <td class="so">
                           <xsl:variable name="tienThang">
                             <xsl:call-template name="tong-tien">
                               <xsl:with-param name="dong" select="$donTrongThang/ChiTiet" />
                             </xsl:call-template>
                           </xsl:variable>
-                          <xsl:value-of select="format-number($tienThang, '#.##0', 'vn')" /> ₫
+                          <xsl:value-of select="format-number($tienThang - sum($donTrongThang/GiamGia), '#.##0', 'vn')" /> ₫
                         </td>
                       </tr>
                     </xsl:for-each>
@@ -110,6 +116,7 @@
                       <td>Cộng</td>
                       <td class="so"><xsl:value-of select="count($donXong)" /></td>
                       <td class="so"><xsl:value-of select="sum($donXong/ChiTiet/SoLuong)" /></td>
+                      <td class="so"><xsl:call-template name="so-giam"><xsl:with-param name="tien" select="$tienGiam" /></xsl:call-template></td>
                       <td class="so"><xsl:value-of select="format-number($doanhThu, '#.##0', 'vn')" /> ₫</td>
                     </tr>
                   </tfoot>
@@ -121,7 +128,7 @@
             </xsl:otherwise>
           </xsl:choose>
 
-          <h2>Sách bán chạy <span class="phu">top <xsl:value-of select="$soSachBanChay" />, theo số cuốn đã bán</span></h2>
+          <h2>Sách bán chạy <span class="phu">top <xsl:value-of select="$soSachBanChay" />, theo số cuốn đã bán · tiền hàng chưa trừ mã giảm giá (mã giảm tính trên cả đơn)</span></h2>
           <xsl:if test="$donXong">
             <div class="bang-cuon">
               <table>
@@ -130,7 +137,7 @@
                     <th>#</th>
                     <th>Tên sách</th>
                     <th class="so">Số cuốn</th>
-                    <th class="so">Doanh thu</th>
+                    <th class="so">Tiền hàng</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -167,6 +174,54 @@
             </div>
           </xsl:if>
 
+          <h2>Mã khuyến mãi <span class="phu">đơn hoàn thành có dùng mã, giảm nhiều trước</span></h2>
+          <xsl:choose>
+            <xsl:when test="$donXong/GiamGia">
+              <div class="bang-cuon">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Mã</th>
+                      <th class="so">Số đơn</th>
+                      <th class="so">Tiền hàng các đơn</th>
+                      <th class="so">Đã giảm</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <xsl:for-each select="$donXong/GiamGia[generate-id() = generate-id(key('giam-theo-ma', @MaKhuyenMai)[1])]">
+                      <xsl:sort select="sum(key('giam-theo-ma', @MaKhuyenMai))" data-type="number" order="descending" />
+                      <xsl:variable name="cacDong" select="key('giam-theo-ma', @MaKhuyenMai)" />
+                      <tr>
+                        <td><span class="ma"><xsl:value-of select="@MaKhuyenMai" /></span></td>
+                        <td class="so"><xsl:value-of select="count($cacDong)" /></td>
+                        <td class="so">
+                          <xsl:variable name="tienCacDon">
+                            <xsl:call-template name="tong-tien">
+                              <xsl:with-param name="dong" select="$cacDong/../ChiTiet" />
+                            </xsl:call-template>
+                          </xsl:variable>
+                          <xsl:value-of select="format-number($tienCacDon, '#.##0', 'vn')" /> ₫
+                        </td>
+                        <td class="so"><xsl:value-of select="format-number(sum($cacDong), '#.##0', 'vn')" /> ₫</td>
+                      </tr>
+                    </xsl:for-each>
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <td>Cộng</td>
+                      <td class="so"><xsl:value-of select="count($donXong/GiamGia)" /></td>
+                      <td></td>
+                      <td class="so"><xsl:value-of select="format-number($tienGiam, '#.##0', 'vn')" /> ₫</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </xsl:when>
+            <xsl:otherwise>
+              <p class="ghi-chu">Chưa có đơn hoàn thành nào dùng mã khuyến mãi.</p>
+            </xsl:otherwise>
+          </xsl:choose>
+
           <h2>Theo trạng thái <span class="phu">tất cả đơn</span></h2>
           <div class="bang-cuon">
             <table>
@@ -196,7 +251,7 @@
 
           <footer class="chan-bao-cao">
             <span>Sinh bằng XSLT (BaoCaoDoanhThu.xslt) từ dữ liệu XML của <xsl:value-of select="$tenWeb" /></span>
-            <span>Giá tính theo đơn giá lúc khách đặt, lưu trong từng đơn</span>
+            <span>Giá và tiền giảm tính theo lúc khách đặt, lưu trong từng đơn</span>
           </footer>
         </main>
       </body>
@@ -215,8 +270,17 @@
     <tr>
       <td><span class="nhan"><xsl:value-of select="$ten" /></span></td>
       <td class="so"><xsl:value-of select="count($don)" /></td>
-      <td class="so"><xsl:value-of select="format-number($tien, '#.##0', 'vn')" /> ₫</td>
+      <td class="so"><xsl:value-of select="format-number($tien - sum($don/GiamGia), '#.##0', 'vn')" /> ₫</td>
     </tr>
+  </xsl:template>
+
+  <!-- Ô tiền giảm: 0 thì hiện "–" cho bảng đỡ rối -->
+  <xsl:template name="so-giam">
+    <xsl:param name="tien" />
+    <xsl:choose>
+      <xsl:when test="$tien &gt; 0">−<xsl:value-of select="format-number($tien, '#.##0', 'vn')" /> ₫</xsl:when>
+      <xsl:otherwise>–</xsl:otherwise>
+    </xsl:choose>
   </xsl:template>
 
   <!-- Tổng (SoLuong × DonGia) của một tập dòng ChiTiet, đệ quy chia đôi -->

@@ -136,10 +136,19 @@
         <xsl:with-param name="dong" select="ChiTiet" />
       </xsl:call-template>
     </xsl:variable>
+    <!-- sum() của tập rỗng = 0, nên đơn không dùng mã thì $giamGia = 0, khỏi cần xsl:choose -->
+    <xsl:variable name="giamGia" select="sum(GiamGia)" />
     <div class="tong-hoa-don">
       <div><span>Số cuốn</span><span><xsl:value-of select="sum(ChiTiet/SoLuong)" /></span></div>
+      <div><span>Tiền hàng</span><span><xsl:value-of select="format-number($tongTien, '#.##0', 'vn')" /> ₫</span></div>
+      <xsl:if test="GiamGia">
+        <div class="giam">
+          <span>Giảm giá <span class="ma">(mã <xsl:value-of select="GiamGia/@MaKhuyenMai" />)</span></span>
+          <span>−<xsl:value-of select="format-number($giamGia, '#.##0', 'vn')" /> ₫</span>
+        </div>
+      </xsl:if>
       <div><span>Phí giao hàng</span><span>0 ₫</span></div>
-      <div class="tong"><span>Tổng thanh toán</span><span><xsl:value-of select="format-number($tongTien, '#.##0', 'vn')" /> ₫</span></div>
+      <div class="tong"><span>Tổng thanh toán</span><span><xsl:value-of select="format-number($tongTien - $giamGia, '#.##0', 'vn')" /> ₫</span></div>
     </div>
     <p class="ghi-chu">Hình thức thanh toán: tiền mặt khi nhận hàng (COD). Giá là giá tại thời điểm đặt hàng.</p>
 

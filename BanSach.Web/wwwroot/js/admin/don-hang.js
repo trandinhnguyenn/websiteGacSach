@@ -2,7 +2,7 @@
 // chuyển trạng thái POST /api/quantri/donhang/{ma}/trangthai. Thứ tự các bước và việc trừ / hoàn kho do server quyết định.
 (() => {
     'use strict';
-    const { api, e, tien, ngayGio, anhBia, thongBao, hienLoi, anLoi, phanTrang, doiGoXong } = BanSach;
+    const { dongGiamGia, api, e, tien, ngayGio, anhBia, thongBao, hienLoi, anLoi, phanTrang, doiGoXong } = BanSach;
 
     const MAU_TRANG_THAI = { ChoXacNhan: 'vang', DaXacNhan: 'cham', DangGiao: 'cham', HoanThanh: 'den', DaHuy: 'do' };
     // Nhãn nút cho từng bước tiến tới (bước hủy đặt nhãn riêng vì còn tùy đơn đã trừ kho hay chưa)
@@ -65,7 +65,8 @@
                     <div class="dong-phu">Nhận: ${e(don.nguoiNhan)} · ${e(don.soDienThoai)}</div>
                 </td>
                 <td class="text-end">${don.tongSoLuong}</td>
-                <td class="text-end text-nowrap">${tien(don.tongTien)}</td>
+                <td class="text-end text-nowrap">${tien(don.tongTien)}${don.giamGia
+                    ? `<div class="dong-phu">mã ${e(don.maKhuyenMai)} −${tien(don.giamGia)}</div>` : ''}</td>
                 <td>${nhan(don)}${thieu ? ' <span class="nhan nhan--do" title="Kho không đủ để xác nhận">Thiếu hàng</span>' : ''}</td>
                 <td class="cot-hanh-dong">
                     ${nutBuoc}
@@ -126,6 +127,7 @@
                             </div>
                             <span>${tien(ct.thanhTien)}</span>
                         </div>`).join('')}
+                    ${dongGiamGia(don)}
                     <div class="tom-tat__dong tom-tat__dong--tong"><span>Tổng cộng (${don.tongSoLuong} cuốn)</span><strong>${tien(don.tongTien)}</strong></div>
                 </div>
                 <div class="col-md-5">

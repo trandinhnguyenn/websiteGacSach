@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhSachKhuyenMai xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="KhuyenMai.xsd">
+  <KhuyenMai MaKhuyenMai="CHAOBANMOI">
+    <MoTa>Giảm 10% cho đơn từ 150.000 ₫, tối đa 30.000 ₫, mỗi khách dùng một lần</MoTa>
+    <GiamPhanTram>10</GiamPhanTram>
+    <GiamToiDa>30000</GiamToiDa>
+    <DonToiThieu>150000</DonToiThieu>
+    <NgayBatDau>2026-09-01</NgayBatDau>
+    <NgayKetThuc>2026-12-31</NgayKetThuc>
+    <MoiKhachMotLan>true</MoiKhachMotLan>
+    <HoatDong>true</HoatDong>
+  </KhuyenMai>
+  <KhuyenMai MaKhuyenMai="GIAM20K">
+    <MoTa>Giảm 20.000 ₫ cho đơn từ 200.000 ₫ trong tháng 11</MoTa>
+    <GiamSoTien>20000</GiamSoTien>
+    <DonToiThieu>200000</DonToiThieu>
+    <NgayBatDau>2026-11-01</NgayBatDau>
+    <NgayKetThuc>2026-11-30</NgayKetThuc>
+    <SoLuotToiDa>50</SoLuotToiDa>
+    <MoiKhachMotLan>false</MoiKhachMotLan>
+    <HoatDong>true</HoatDong>
+  </KhuyenMai>
+  <KhuyenMai MaKhuyenMai="SALE1111">
+    <MoTa>Ngày hội sách 11/11: giảm 15%, tối đa 50.000 ₫</MoTa>
+    <GiamPhanTram>15</GiamPhanTram>
+    <GiamToiDa>50000</GiamToiDa>
+    <NgayBatDau>2026-11-11</NgayBatDau>
+    <NgayKetThuc>2026-11-11</NgayKetThuc>
+    <SoLuotToiDa>100</SoLuotToiDa>
+    <MoiKhachMotLan>true</MoiKhachMotLan>
+    <HoatDong>true</HoatDong>
+  </KhuyenMai>
+  <KhuyenMai MaKhuyenMai="TET2027">
+    <MoTa>Lì xì đầu năm: giảm 50.000 ₫ cho đơn từ 400.000 ₫</MoTa>
+    <GiamSoTien>50000</GiamSoTien>
+    <DonToiThieu>400000</DonToiThieu>
+    <NgayBatDau>2027-01-20</NgayBatDau>
+    <NgayKetThuc>2027-02-10</NgayKetThuc>
+    <SoLuotToiDa>200</SoLuotToiDa>
+    <MoiKhachMotLan>true</MoiKhachMotLan>
+    <HoatDong>true</HoatDong>
+  </KhuyenMai>
+  <KhuyenMai MaKhuyenMai="SINHVIEN">
+    <MoTa>Ưu đãi sinh viên giảm 5%, tạm ngưng chờ xác minh thẻ</MoTa>
+    <GiamPhanTram>5</GiamPhanTram>
+    <NgayBatDau>2026-09-05</NgayBatDau>
+    <NgayKetThuc>2027-06-30</NgayKetThuc>
+    <MoiKhachMotLan>false</MoiKhachMotLan>
+    <HoatDong>false</HoatDong>
+  </KhuyenMai>
+</DanhSachKhuyenMai>

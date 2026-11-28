@@ -322,6 +322,10 @@ tfoot td {
     padding: .35rem 0;
 }
 
+.tong-hoa-don .giam {
+    color: var(--do);
+}
+
 .tong-hoa-don .tong {
     border-top: 2px solid var(--muc);
     margin-top: .25rem;

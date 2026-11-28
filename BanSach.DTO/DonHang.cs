@@ -11,8 +11,12 @@ namespace BanSach.DTO
         public string SoDienThoai { get; set; } = string.Empty;
         public string DiaChiGiao { get; set; } = string.Empty;
         public string? GhiChu { get; set; }
+        public string? MaKhuyenMai { get; set; }    // <GiamGia MaKhuyenMai="...">, null nếu không dùng mã
+        public decimal GiamGia { get; set; }        // số tiền giảm chốt lúc đặt, 0 nếu không dùng mã
         public List<ChiTietDonHang> ChiTiet { get; set; } = new List<ChiTietDonHang>();
 
-        public decimal TongTien => ChiTiet.Sum(ct => ct.ThanhTien); // tính ra, không lưu trong XML
+        // Tính ra, không lưu trong XML
+        public decimal TamTinh => ChiTiet.Sum(ct => ct.ThanhTien);
+        public decimal TongTien => TamTinh - GiamGia;
     }
 }

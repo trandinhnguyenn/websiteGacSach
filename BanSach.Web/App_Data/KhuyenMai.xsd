@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <!-- Mã khuyến mãi do admin đặt, khách gõ lúc đặt hàng: 4–20 chữ in hoa / chữ số (CHAOBANMOI, GIAM20K...) -->
+  <xs:simpleType name="MaKhuyenMaiType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z0-9]{4,20}" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="MoTaType">
+    <xs:restriction base="xs:token">
+      <xs:minLength value="1" />
+      <xs:maxLength value="200" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Giảm theo phần trăm: 1–90% (không cho giảm 100%) -->
+  <xs:simpleType name="PhanTramType">
+    <xs:restriction base="xs:int">
+      <xs:minInclusive value="1" />
+      <xs:maxInclusive value="90" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Số tiền (giảm cố định, giảm tối đa, đơn tối thiểu): số nguyên đồng, > 0 -->
+  <xs:simpleType name="SoTienType">
+    <xs:restriction base="xs:decimal">
+      <xs:fractionDigits value="0" />
+      <xs:minExclusive value="0" />
+      <xs:maxInclusive value="100000000" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SoLuotType">
+    <xs:restriction base="xs:int">
+      <xs:minInclusive value="1" />
+      <xs:maxInclusive value="1000000" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="DanhSachKhuyenMai">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="KhuyenMai" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="MoTa" type="MoTaType" />
+              <!-- Mỗi mã chọn MỘT kiểu giảm: phần trăm (có thể kèm mức giảm tối đa) HOẶC số tiền cố định -->
+              <xs:choice>
+                <xs:sequence>
+                  <xs:element name="GiamPhanTram" type="PhanTramType" />
+                  <xs:element name="GiamToiDa" type="SoTienType" minOccurs="0" />
+                </xs:sequence>
+                <xs:element name="GiamSoTien" type="SoTienType" />
+              </xs:choice>
+              <!-- Tiền hàng tối thiểu để dùng mã; bỏ trống = đơn nào cũng dùng được -->
+              <xs:element name="DonToiThieu" type="SoTienType" minOccurs="0" />
+              <!-- Ngày áp dụng, tính cả 2 đầu. NgayKetThuc >= NgayBatDau kiểm tra ở BLL (XSD 1.0 không so 2 phần tử được) -->
+              <xs:element name="NgayBatDau" type="xs:date" />
+              <xs:element name="NgayKetThuc" type="xs:date" />
+              <!-- Tổng số lượt dùng của mọi khách; bỏ trống = không giới hạn.
+                   Số lượt đã dùng không lưu ở đây mà đếm bằng XPath trong DonHang.xml (đơn bị hủy thì trả lại lượt). -->
+              <xs:element name="SoLuotToiDa" type="SoLuotType" minOccurs="0" />
+              <xs:element name="MoiKhachMotLan" type="xs:boolean" />
+              <!-- Admin tắt mã ngay mà không cần xóa (mã đã dùng trong đơn thì không xóa được) -->
+              <xs:element name="HoatDong" type="xs:boolean" />
+            </xs:sequence>
+            <xs:attribute name="MaKhuyenMai" type="MaKhuyenMaiType" use="required" />
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+
+    <xs:key name="KhoaMaKhuyenMai">
+      <xs:selector xpath="KhuyenMai" />
+      <xs:field xpath="@MaKhuyenMai" />
+    </xs:key>
+  </xs:element>
+
+</xs:schema>

@@ -22,13 +22,15 @@ namespace BanSach.BLL
         private readonly SachDAL _sachDal;
         private readonly KhachHangDAL _khachHangDal;
         private readonly NhatKyBLL _nhatKy;
+        private readonly KhuyenMaiBLL _khuyenMai;
 
-        public DonHangBLL(DonHangDAL donHangDal, SachDAL sachDal, KhachHangDAL khachHangDal, NhatKyBLL nhatKy)
+        public DonHangBLL(DonHangDAL donHangDal, SachDAL sachDal, KhachHangDAL khachHangDal, NhatKyBLL nhatKy, KhuyenMaiBLL khuyenMai)
         {
             _donHangDal = donHangDal;
             _sachDal = sachDal;
             _khachHangDal = khachHangDal;
             _nhatKy = nhatKy;
+            _khuyenMai = khuyenMai;
         }
 
         // Kho đã bị trừ từ lúc admin xác nhận đơn, nên đơn ở 2 trạng thái này mà hủy thì phải cộng sách lại vào kho
@@ -48,6 +50,8 @@ namespace BanSach.BLL
 
         // Khách đặt hàng từ giỏ. Kiểm tra tồn kho lúc đặt nhưng CHƯA trừ kho:
         // kho chỉ trừ khi admin xác nhận đơn. Giá lưu vào ChiTiet là giá tại thời điểm đặt.
+        // Có mã khuyến mãi thì kiểm tra lại mã ngay trong khóa ghi (giỏ có thể đã đổi, mã có thể vừa hết lượt)
+        // và chốt số tiền giảm vào <GiamGia> của đơn.
         public DonHangXem DatHang(NguoiThucHien nguoi, List<GioHangDong> gioHang, DatHangYeuCau thongTin)
         {
             if (nguoi.VaiTro != VaiTro.KhachHang || string.IsNullOrEmpty(nguoi.MaKhachHang))
@@ -115,9 +119,20 @@ namespace BanSach.BLL
                     }).ToList()
                 };
 
+                if (!string.IsNullOrWhiteSpace(thongTin.MaKhuyenMai))
+                {
+                    var (km, giam) = _khuyenMai.ApDung(thongTin.MaKhuyenMai, donHang.TamTinh, nguoi.MaKhachHang, bayGio);
+                    if (giam > 0)
+                    {
+                        donHang.MaKhuyenMai = km.MaKhuyenMai;
+                        donHang.GiamGia = giam;
+                    }
+                }
+
                 _donHangDal.Them(donHang);
+                var giamGia = donHang.GiamGia > 0 ? $" (mã {donHang.MaKhuyenMai} giảm {Tien(donHang.GiamGia)})" : string.Empty;
                 _nhatKy.Ghi(nguoi, HanhDongNhatKy.Them, DoiTuongNhatKy.DonHang, donHang.MaDonHang,
-                    $"Khách đặt đơn {donHang.MaDonHang}: {donHang.ChiTiet.Sum(ct => ct.SoLuong)} cuốn, {Tien(donHang.TongTien)}");
+                    $"Khách đặt đơn {donHang.MaDonHang}: {donHang.ChiTiet.Sum(ct => ct.SoLuong)} cuốn, {Tien(donHang.TongTien)}{giamGia}");
                 return ChuyenSangXem(donHang, sachTheoMa);
             }
         }
@@ -384,6 +399,9 @@ namespace BanSach.BLL
                 GhiChu = xem.GhiChu,
                 ChiTiet = xem.ChiTiet,
                 TongSoLuong = xem.TongSoLuong,
+                TamTinh = xem.TamTinh,
+                MaKhuyenMai = xem.MaKhuyenMai,
+                GiamGia = xem.GiamGia,
                 TongTien = xem.TongTien,
                 CoTheHuy = xem.CoTheHuy,
                 TenKhachHang = tenKhach.GetValueOrDefault(dh.MaKhachHang) ?? $"Khách {dh.MaKhachHang} (đã xóa)",
@@ -420,6 +438,9 @@ namespace BanSach.BLL
                     };
                 }).ToList(),
                 TongSoLuong = dh.ChiTiet.Sum(ct => ct.SoLuong),
+                TamTinh = dh.TamTinh,
+                MaKhuyenMai = dh.MaKhuyenMai,
+                GiamGia = dh.GiamGia,
                 TongTien = dh.TongTien,
                 CoTheHuy = dh.TrangThai == TrangThaiDonHang.ChoXacNhan
             };

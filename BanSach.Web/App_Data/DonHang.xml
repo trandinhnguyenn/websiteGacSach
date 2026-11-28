@@ -83,6 +83,7 @@
     <NguoiNhan>Trần Thị Bích Ngọc</NguoiNhan>
     <SoDienThoai>0935234567</SoDienThoai>
     <DiaChiGiao>45 Lê Duẩn, P. Thanh Khê, TP. Đà Nẵng</DiaChiGiao>
+    <GiamGia MaKhuyenMai="CHAOBANMOI">30000</GiamGia>
     <ChiTiet MaSach="S009">
       <SoLuong>2</SoLuong>
       <DonGia>86000</DonGia>
@@ -103,6 +104,7 @@
     <SoDienThoai>0914345678</SoDienThoai>
     <DiaChiGiao>78 Tôn Đức Thắng, P. Liên Chiểu, TP. Đà Nẵng</DiaChiGiao>
     <GhiChu>Gọi trước khi giao</GhiChu>
+    <GiamGia MaKhuyenMai="CHAOBANMOI">30000</GiamGia>
     <ChiTiet MaSach="S020">
       <SoLuong>1</SoLuong>
       <DonGia>99000</DonGia>

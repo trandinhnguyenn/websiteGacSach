@@ -20,6 +20,7 @@ namespace BanSach.BLL
             ["KhachHang.xml"] = new MoTaFile("DanhSachKhachHang", "KhachHang", "MaKhachHang", "Hồ sơ khách hàng", true, true, null),
             ["DonHang.xml"] = new MoTaFile("DanhSachDonHang", "DonHang", "MaDonHang", "Đơn hàng và chi tiết đơn", true, false,
                 "Đơn hàng gắn với tồn kho nên chỉ tạo / đổi qua quy trình đặt hàng"),
+            ["KhuyenMai.xml"] = new MoTaFile("DanhSachKhuyenMai", "KhuyenMai", "MaKhuyenMai", "Mã khuyến mãi", true, true, null),
             ["DanhGia.xml"] = new MoTaFile("DanhSachDanhGia", "DanhGia", "MaDanhGia", "Đánh giá sách của khách", true, false,
                 "Đánh giá do khách tự viết sau khi nhận sách, không nhập từ file"),
             ["NhatKy.xml"] = new MoTaFile("DanhSachNhatKy", "NhatKy", "MaNhatKy", "Nhật ký thao tác", true, false,
@@ -227,6 +228,7 @@ namespace BanSach.BLL
         //  - DonHang/ChiTiet/@MaSach phải có trong Sach.xml (đơn cũ vẫn cần biết sách nào)
         //  - DonHang/@MaKhachHang, TaiKhoan/@MaKhachHang phải có trong KhachHang.xml
         //  - DanhGia/@MaSach, DanhGia/@MaKhachHang phải có trong Sach.xml, KhachHang.xml
+        //  - DonHang/GiamGia/@MaKhuyenMai phải có trong KhuyenMai.xml
         private List<string> KiemTraKhoaNgoai(string tenFile, XDocument sauKhiNhap)
         {
             var loi = new List<string>();
@@ -272,14 +274,37 @@ namespace BanSach.BLL
                         ma => $"Khách {ma} đã viết đánh giá nên không bỏ đi được");
                     break;
                 }
+                case "KhuyenMai.xml":
+                {
+                    var maKm = LayGiaTri(sauKhiNhap, "/DanhSachKhuyenMai/KhuyenMai/@MaKhuyenMai");
+                    KiemTra(LayGiaTri(_store.Doc("DonHang.xml"), "/DanhSachDonHang/DonHang/GiamGia/@MaKhuyenMai"), maKm,
+                        ma => $"Mã {ma} đã dùng trong đơn hàng nên không bỏ đi được (tắt mã bằng HoatDong = false)");
+                    break;
+                }
             }
             return loi;
         }
 
-        // Quy tắc trong cùng một bản ghi mà XSD 1.0 không viết được: số kiểm tra ISBN, giá gốc > giá bán
+        // Quy tắc trong cùng một bản ghi mà XSD 1.0 không viết được: số kiểm tra ISBN, giá gốc > giá bán,
+        // ngày kết thúc khuyến mãi >= ngày bắt đầu...
         private static List<string> KiemTraQuyTac(string tenFile, XDocument sauKhiNhap)
         {
             var loi = new List<string>();
+            if (tenFile == "KhuyenMai.xml")
+            {
+                foreach (var e in sauKhiNhap.Root!.Elements("KhuyenMai"))
+                {
+                    var km = new KhuyenMai
+                    {
+                        NgayBatDau = (DateTime)e.Element("NgayBatDau")!,
+                        NgayKetThuc = (DateTime)e.Element("NgayKetThuc")!,
+                        GiamSoTien = (decimal?)e.Element("GiamSoTien"),
+                        DonToiThieu = (decimal?)e.Element("DonToiThieu")
+                    };
+                    loi.AddRange(KhuyenMaiBLL.LoiQuyTac(km).Select(l => $"Mã {(string?)e.Attribute("MaKhuyenMai")}: {l}"));
+                }
+                return loi;
+            }
             if (tenFile != "Sach.xml")
             {
                 return loi;
