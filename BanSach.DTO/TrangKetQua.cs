@@ -18,6 +18,7 @@ namespace BanSach.DTO
         public decimal? GiaTu { get; set; }
         public decimal? GiaDen { get; set; }
         public string? SapXep { get; set; }         // ten | gia-tang | gia-giam | moi | danh-gia | ton-it | ma
+        public string? TrangThai { get; set; }      // rỗng = chỉ sách đang bán; admin mới được xem "tat-ca" | "NgungBan"
         public int Trang { get; set; } = 1;
         public int KichThuoc { get; set; } = 10;
     }

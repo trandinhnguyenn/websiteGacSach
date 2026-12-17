@@ -32,7 +32,8 @@ namespace BanSach.BLL
                     continue;
                 }
 
-                if (sach.SoLuongTon > 0 && d.SoLuong > sach.SoLuongTon)
+                var ngungBan = sach.TrangThai == TrangThaiSach.NgungBan;
+                if (!ngungBan && sach.SoLuongTon > 0 && d.SoLuong > sach.SoLuongTon)
                 {
                     d.SoLuong = sach.SoLuongTon;
                     gioHang.ThongBao.Add($"\"{sach.TenSach}\" chỉ còn {sach.SoLuongTon} cuốn, số lượng trong giỏ đã giảm theo.");
@@ -47,7 +48,9 @@ namespace BanSach.BLL
                     DonGia = sach.GiaBan,
                     SoLuong = d.SoLuong,
                     SoLuongTon = sach.SoLuongTon,
-                    HetHang = sach.SoLuongTon == 0
+                    // Sách ngừng bán vẫn để trong giỏ cho khách thấy rồi tự bỏ, tính như hết hàng (không đặt được)
+                    HetHang = sach.SoLuongTon == 0 || ngungBan,
+                    NgungBan = ngungBan
                 });
             }
 
@@ -112,6 +115,11 @@ namespace BanSach.BLL
 
         private static void KiemTraTon(Sach sach, int soLuongCan, int daCoTrongGio)
         {
+            if (sach.TrangThai == TrangThaiSach.NgungBan)
+            {
+                throw LoiNghiepVuException.XungDot($"\"{sach.TenSach}\" đã ngừng kinh doanh");
+            }
+
             if (sach.SoLuongTon == 0)
             {
                 throw LoiNghiepVuException.XungDot($"\"{sach.TenSach}\" đã hết hàng");

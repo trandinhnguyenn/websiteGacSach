@@ -7,7 +7,7 @@ namespace BanSach.Web
         public const string KhauHieu = "Đọc chậm lại. Nghĩ sâu hơn.";
         public const string EmailTruong = "2415053122225@sv.ute.udn.vn";
         public const string EmailRieng = "dinhnguyen.it06@gmail.com";
-        public const string SoDienThoai = "0917224914";
-        public const string SoDienThoaiHienThi = "0917 224 914";
+        public const string SoDienThoai = "0376007465";
+        public const string SoDienThoaiHienThi = "0376 007 465";
     }
 }

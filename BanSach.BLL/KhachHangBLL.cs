@@ -27,7 +27,7 @@ namespace BanSach.BLL
         {
             var taiKhoanTheoKhach = _taiKhoanDal.LayTatCa()
                 .Where(tk => tk.MaKhachHang != null)
-                .ToDictionary(tk => tk.MaKhachHang!, tk => tk.TenDangNhap);
+                .ToDictionary(tk => tk.MaKhachHang!);
             var soDonTheoKhach = _donHangDal.DemTheoTungKhachHang();
 
             var truyVan = _khachHangDal.LayTatCa().AsEnumerable();
@@ -51,7 +51,8 @@ namespace BanSach.BLL
                     SoDienThoai = kh.SoDienThoai,
                     Email = kh.Email,
                     DiaChi = kh.DiaChi,
-                    TenDangNhap = taiKhoanTheoKhach.GetValueOrDefault(kh.MaKhachHang),
+                    TenDangNhap = taiKhoanTheoKhach.GetValueOrDefault(kh.MaKhachHang)?.TenDangNhap,
+                    TaiKhoanBiKhoa = taiKhoanTheoKhach.GetValueOrDefault(kh.MaKhachHang)?.TrangThai == TrangThaiTaiKhoan.BiKhoa,
                     SoDonHang = soDonTheoKhach.GetValueOrDefault(kh.MaKhachHang)
                 })
                 .ToList();

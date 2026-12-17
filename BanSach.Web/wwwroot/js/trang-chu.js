@@ -78,9 +78,9 @@
         dsTheLoai.innerHTML = theLoai.map(tl => `
             <li class="the-loai">
                 <button type="button" class="the-loai__nut" aria-expanded="false" aria-controls="ngan-${e(tl.maTheLoai)}"
-                        data-ma="${e(tl.maTheLoai)}" ${tl.soLuongSach === 0 ? 'disabled' : ''}>
+                        data-ma="${e(tl.maTheLoai)}" ${tl.soSachDangBan === 0 ? 'disabled' : ''}>
                     <span class="the-loai__ten">${e(tl.tenTheLoai)}</span>
-                    <span class="the-loai__so">${tl.soLuongSach === 0 ? 'Chưa có sách' : `${tl.soLuongSach} cuốn`}</span>
+                    <span class="the-loai__so">${tl.soSachDangBan === 0 ? 'Chưa có sách' : `${tl.soSachDangBan} cuốn`}</span>
                 </button>
                 <div class="the-loai__ngan" id="ngan-${e(tl.maTheLoai)}" role="region">
                     <div class="the-loai__ngan-trong">

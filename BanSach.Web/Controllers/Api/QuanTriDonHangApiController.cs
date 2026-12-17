@@ -32,12 +32,12 @@ namespace BanSach.Web.Controllers.Api
             return _donHangBll.LayChiTietQuanTri(ma);
         }
 
-        // POST /api/quantri/donhang/DH001/trangthai  { "trangThai": "DaXacNhan" }
-        // 409 khi chuyển sai thứ tự hoặc kho không đủ (kèm danh sách sách thiếu)
+        // POST /api/quantri/donhang/DH001/trangthai  { "trangThai": "DaXacNhan", "ghiChu": "..." }
+        // Hủy đơn bắt buộc ghiChu (lý do, khách sẽ thấy). 409 khi chuyển sai thứ tự hoặc kho không đủ (kèm danh sách sách thiếu)
         [HttpPost("{ma}/trangthai")]
         public ActionResult<DonHangQuanTri> DoiTrangThai(string ma, [FromBody] DoiTrangThaiYeuCau yeuCau)
         {
-            return _donHangBll.DoiTrangThai(ma, yeuCau.TrangThai, NguoiHienTai);
+            return _donHangBll.DoiTrangThai(ma, yeuCau.TrangThai, yeuCau.GhiChu, NguoiHienTai);
         }
     }
 }

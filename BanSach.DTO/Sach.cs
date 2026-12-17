@@ -5,6 +5,7 @@ namespace BanSach.DTO
     {
         public string MaSach { get; set; } = string.Empty;      // attribute (khóa)
         public string MaTheLoai { get; set; } = string.Empty;   // attribute (khóa ngoại -> TheLoai.xml)
+        public string TrangThai { get; set; } = TrangThaiSach.DangBan;  // attribute, không có trong XML = DangBan
         public string TenSach { get; set; } = string.Empty;
         public string TacGia { get; set; } = string.Empty;
         public string NhaXuatBan { get; set; } = string.Empty;
@@ -21,5 +22,18 @@ namespace BanSach.DTO
         // Không lưu trong Sach.xml: BLL tính từ DanhGia.xml rồi gắn vào để hiện số sao trên thẻ sách
         public double? DiemDanhGia { get; set; }
         public int SoDanhGia { get; set; }
+    }
+
+    // Giá trị hợp lệ của attribute TrangThai (khớp xs:enumeration trong Sach.xsd)
+    public static class TrangThaiSach
+    {
+        public const string DangBan = "DangBan";
+        public const string NgungBan = "NgungBan";
+    }
+
+    // Admin chuyển sách giữa Đang bán / Ngừng bán
+    public class DoiTrangThaiSachYeuCau
+    {
+        public string? TrangThai { get; set; }
     }
 }

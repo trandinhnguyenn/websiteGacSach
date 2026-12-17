@@ -79,7 +79,7 @@
 
     // ---------- Thể loại ----------
     function veTheLoai(theLoai) {
-        const muc = [{ maTheLoai: '', tenTheLoai: 'Tất cả' }, ...theLoai.filter(tl => tl.soLuongSach > 0)];
+        const muc = [{ maTheLoai: '', tenTheLoai: 'Tất cả' }, ...theLoai.filter(tl => tl.soSachDangBan > 0)];
         locTheLoai.innerHTML = muc.map(tl => `
             <button type="button" data-ma="${e(tl.maTheLoai)}" aria-pressed="${tl.maTheLoai === trangThai.maTheLoai}">
                 ${e(tl.tenTheLoai)}
@@ -131,9 +131,12 @@
         }
     });
 
-    // Bảng translate() rất dài, rút gọn chuỗi trong nháy dài hơn 24 ký tự để biểu thức dễ đọc
+    // Bảng translate() rất dài, rút gọn chuỗi trong nháy dài hơn 24 ký tự để biểu thức dễ đọc.
+    // Bắt lần lượt từng chuỗi '...' hoặc "..." từ trái sang (concat() có thể dùng nháy kép), để chuỗi ngắn
+    // đứng trước như 'NgungBan' không làm lệch cặp nháy
     function rutGonBieuThuc(bieuThuc) {
-        return bieuThuc.replace(/'([^']{24,})'/g, (_, chuoi) => `'${chuoi.slice(0, 8)}…'`);
+        return bieuThuc.replace(/'[^']*'|"[^"]*"/g, (chuoi) =>
+            chuoi.length - 2 >= 24 ? `${chuoi[0]}${chuoi.slice(1, 9)}…${chuoi[0]}` : chuoi);
     }
 
     document.getElementById('formTimNangCao').addEventListener('submit', async (su) => {

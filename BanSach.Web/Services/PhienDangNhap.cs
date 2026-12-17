@@ -14,6 +14,18 @@ namespace BanSach.Web.Services
     {
         public const string ClaimTemBaoMat = "TemBaoMat";
         public const string ClaimMatKhauYeu = "MatKhauYeu";     // "1": mật khẩu đặt trước khi có quy tắc mới, nhắc đổi
+        public const string ClaimPhaiDoiMatKhau = "PhaiDoiMatKhau";  // "1": đang dùng mật khẩu tạm admin cấp, bắt đổi trước khi làm gì khác
+
+        // Trang đổi mật khẩu bắt buộc (chỉ mở được khi đang dùng mật khẩu tạm)
+        public const string TrangDoiMatKhau = "/TaiKhoan/DoiMatKhau";
+
+        // Đang dùng mật khẩu tạm thì chỉ được đi những đường này: trang đổi mật khẩu, API đổi mật khẩu,
+        // đăng xuất / đăng nhập tài khoản khác và trang lỗi. Mọi trang khác chuyển về trang đổi mật khẩu, API khác trả 403
+        private static readonly string[] DuongDuocDiKhiPhaiDoi =
+        {
+            TrangDoiMatKhau, "/api/taikhoan/doimatkhau", "/api/auth/dangxuat", "/api/auth/dangnhap",
+            "/api/auth/toi", "/TaiKhoan/DangNhap", "/Home/Error"
+        };
 
         // Đánh dấu trong HttpContext.Items để OnRedirectToLogin báo đúng lý do bị đăng xuất
         public const string KhoaHetPhien = "BanSach.HetPhien";
@@ -34,6 +46,10 @@ namespace BanSach.Web.Services
             if (matKhauYeu)
             {
                 claims.Add(new Claim(ClaimMatKhauYeu, "1"));
+            }
+            if (taiKhoan.PhaiDoiMatKhau)
+            {
+                claims.Add(new Claim(ClaimPhaiDoiMatKhau, "1"));
             }
 
             var danhTinh = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
@@ -67,6 +83,16 @@ namespace BanSach.Web.Services
         public static bool VuaHetPhien(HttpContext http)
         {
             return http.Items.ContainsKey(KhoaHetPhien);
+        }
+
+        public static bool PhaiDoiMatKhau(ClaimsPrincipal nguoi)
+        {
+            return nguoi.HasClaim(ClaimPhaiDoiMatKhau, "1");
+        }
+
+        public static bool DuocDiKhiPhaiDoiMatKhau(PathString duongDan)
+        {
+            return DuongDuocDiKhiPhaiDoi.Any(d => duongDan.Equals(d, StringComparison.OrdinalIgnoreCase));
         }
     }
 }

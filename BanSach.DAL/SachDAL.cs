@@ -94,11 +94,13 @@ namespace BanSach.DAL
             return Convert.ToInt32(doc.XPathEvaluate(bieuThuc));
         }
 
-        // LINQ GroupBy: đếm số sách của từng thể loại trong một lần đọc file
-        public Dictionary<string, int> DemTheoTungTheLoai()
+        // LINQ GroupBy: đếm số sách của từng thể loại trong một lần đọc file.
+        // chiDangBan = true: bỏ sách có TrangThai="NgungBan" (thuộc tính không có mặt nghĩa là đang bán)
+        public Dictionary<string, int> DemTheoTungTheLoai(bool chiDangBan = false)
         {
             var doc = _store.Doc(TenFile);
             return doc.Root!.Elements("Sach")
+                .Where(e => !chiDangBan || (string?)e.Attribute("TrangThai") != TrangThaiSach.NgungBan)
                 .GroupBy(e => (string)e.Attribute("MaTheLoai")!)
                 .ToDictionary(nhom => nhom.Key, nhom => nhom.Count());
         }
@@ -112,7 +114,9 @@ namespace BanSach.DAL
         // Mọi chuỗi người dùng nhập đều đi qua XPathHelper.Literal; số được ghi theo InvariantCulture.
         public (List<Sach> KetQua, string BieuThuc) TimKiemXPath(DieuKienTimSach dk)
         {
-            var dieuKien = new List<string>();
+            // Trang tìm kiếm là của khách: luôn bỏ sách ngừng bán. Thuộc tính TrangThai không có mặt cũng là đang bán,
+            // nên viết not(@TrangThai = 'NgungBan') chứ không viết @TrangThai = 'DangBan'
+            var dieuKien = new List<string> { $"not(@TrangThai = '{TrangThaiSach.NgungBan}')" };
 
             void ChuaChuoi(string truong, string? giaTri)
             {
@@ -152,7 +156,7 @@ namespace BanSach.DAL
                 dieuKien.Add("number(SoLuongTon) > 0");
             }
 
-            var bieuThuc = "/DanhSachSach/Sach" + (dieuKien.Count > 0 ? "[" + string.Join(" and ", dieuKien) + "]" : string.Empty);
+            var bieuThuc = "/DanhSachSach/Sach[" + string.Join(" and ", dieuKien) + "]";
             var doc = _store.Doc(TenFile);
             var ketQua = doc.XPathSelectElements(bieuThuc).Select(ChuyenSangDTO).ToList();
             return (ketQua, bieuThuc);
@@ -243,6 +247,7 @@ namespace BanSach.DAL
             {
                 MaSach = (string)e.Attribute("MaSach")!,
                 MaTheLoai = (string)e.Attribute("MaTheLoai")!,
+                TrangThai = (string?)e.Attribute("TrangThai") ?? TrangThaiSach.DangBan,     // không có = default của XSD
                 TenSach = (string)e.Element("TenSach")!,
                 TacGia = (string)e.Element("TacGia")!,
                 NhaXuatBan = (string)e.Element("NhaXuatBan")!,
@@ -264,6 +269,7 @@ namespace BanSach.DAL
             return new XElement("Sach",
                 new XAttribute("MaSach", s.MaSach),
                 new XAttribute("MaTheLoai", s.MaTheLoai),
+                s.TrangThai == TrangThaiSach.NgungBan ? new XAttribute("TrangThai", TrangThaiSach.NgungBan) : null,
                 new XElement("TenSach", s.TenSach),
                 new XElement("TacGia", s.TacGia),
                 new XElement("NhaXuatBan", s.NhaXuatBan),

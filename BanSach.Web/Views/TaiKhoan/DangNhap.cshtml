@@ -14,7 +14,7 @@
         @if (ViewData["HetPhien"] is true)
         {
             <div class="alert alert-het-phien" role="status">
-                Phiên đăng nhập trước đã hết hiệu lực, có thể do mật khẩu tài khoản vừa được đổi ở nơi khác. Hãy đăng nhập lại.
+                Phiên đăng nhập trước đã hết hiệu lực, do mật khẩu vừa được đổi hoặc tài khoản đã bị cửa hàng tạm khóa. Hãy đăng nhập lại.
             </div>
         }
         <div class="alert alert-danger d-none" id="loiDangNhap"></div>
@@ -39,6 +39,14 @@
             Chưa có tài khoản?
             <a asp-controller="TaiKhoan" asp-action="DangKy" asp-route-returnUrl="@ViewData["QuayLai"]">Đăng ký</a>
         </p>
+        <!-- Web không gửi email: quên mật khẩu thì gọi cửa hàng, admin đối chiếu rồi cấp mật khẩu tạm (Quản trị > Tài khoản) -->
+        <details class="quen-mat-khau">
+            <summary>Quên mật khẩu?</summary>
+            <p>
+                Gọi cửa hàng số <a href="tel:@ThongTinWeb.SoDienThoai">@ThongTinWeb.SoDienThoaiHienThi</a>, đọc tên đăng nhập,
+                họ tên và số điện thoại đã đăng ký. Cửa hàng sẽ cấp mật khẩu tạm, bạn đăng nhập bằng mật khẩu đó rồi đặt mật khẩu mới.
+            </p>
+        </details>
     </div>
 </div>
 

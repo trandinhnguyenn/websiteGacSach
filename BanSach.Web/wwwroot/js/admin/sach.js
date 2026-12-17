@@ -10,6 +10,7 @@
     const locTuKhoa = document.getElementById('locTuKhoa');
     const locTheLoai = document.getElementById('locTheLoai');
     const locSapXep = document.getElementById('locSapXep');
+    const locTrangThai = document.getElementById('locTrangThaiSach');
 
     const modalEl = document.getElementById('modalSach');
     const modal = new bootstrap.Modal(modalEl);
@@ -38,6 +39,7 @@
             tuKhoa: locTuKhoa.value,
             maTheLoai: locTheLoai.value,
             sapXep: locSapXep.value,
+            trangThai: locTrangThai.value,
             trang,
             kichThuoc: 10
         });
@@ -52,12 +54,14 @@
                 bang.innerHTML = '<tr><td colspan="7" class="text-muted">Không có sách phù hợp</td></tr>';
                 return;
             }
-            bang.innerHTML = ketQua.duLieu.map(s => `
-                <tr>
+            bang.innerHTML = ketQua.duLieu.map(s => {
+                const ngungBan = s.trangThai === 'NgungBan';
+                return `
+                <tr class="${ngungBan ? 'dong-ngung-ban' : ''}">
                     <td><img src="${anhBia(s.hinhAnh, phienBanAnh)}" class="anh-bia-nho" alt="" loading="lazy"></td>
                     <td><span class="ma">${e(s.maSach)}</span></td>
                     <td>
-                        <div class="ten-chinh">${e(s.tenSach)}</div>
+                        <div class="ten-chinh">${e(s.tenSach)}${ngungBan ? ' <span class="nhan nhan--do">Ngừng bán</span>' : ''}</div>
                         <div class="dong-phu">${e(s.tacGia)}, ${e(s.nhaXuatBan)}, ${s.namXuatBan}</div>
                     </td>
                     <td class="dong-phu">${e(tenTheLoai[s.maTheLoai] || s.maTheLoai)}</td>
@@ -66,9 +70,11 @@
                     <td class="text-end">${veTonKho(s.soLuongTon)}</td>
                     <td class="cot-hanh-dong">
                         <button type="button" class="btn btn-sm btn-outline-secondary" data-sua="${e(s.maSach)}">Sửa</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" data-doi-trang-thai="${e(s.maSach)}">${ngungBan ? 'Bán lại' : 'Ngừng bán'}</button>
                         <button type="button" class="btn btn-sm btn-outline-danger" data-xoa="${e(s.maSach)}">Xóa</button>
                     </td>
-                </tr>`).join('');
+                </tr>`;
+            }).join('');
         } catch (loi) {
             bang.innerHTML = `<tr><td colspan="7" class="text-danger">${e(loi.message)}</td></tr>`;
         }
@@ -185,6 +191,31 @@
     bang.addEventListener('click', async (su) => {
         const nutSua = su.target.closest('[data-sua]');
         const nutXoa = su.target.closest('[data-xoa]');
+        const nutTrangThai = su.target.closest('[data-doi-trang-thai]');
+
+        if (nutTrangThai) {
+            const sach = danhSachTrang.find(s => s.maSach === nutTrangThai.dataset.doiTrangThai);
+            const ngungBan = sach.trangThai !== 'NgungBan';
+            const hoi = ngungBan
+                ? `Ngừng bán "${sach.tenSach}"? Khách sẽ không thấy và không đặt được sách này nữa. Đơn cũ và tồn kho giữ nguyên.`
+                : `Bán lại "${sach.tenSach}"? Sách sẽ hiện lại trên cửa hàng.`;
+            if (!confirm(hoi)) {
+                return;
+            }
+            nutTrangThai.disabled = true;
+            try {
+                await api(`/api/sach/${encodeURIComponent(sach.maSach)}/trangthai`, {
+                    method: 'PUT',
+                    body: { trangThai: ngungBan ? 'NgungBan' : 'DangBan' }
+                });
+                thongBao(ngungBan ? `Đã ngừng bán sách ${sach.maSach}` : `Đã bán lại sách ${sach.maSach}`);
+                await taiDanhSach();
+            } catch (loi) {
+                thongBao(loi.message, 'danger');
+                nutTrangThai.disabled = false;
+            }
+            return;
+        }
 
         if (nutSua) {
             moForm(danhSachTrang.find(s => s.maSach === nutSua.dataset.sua));
@@ -209,6 +240,7 @@
     locTuKhoa.addEventListener('input', doiGoXong(() => taiDanhSach(1)));
     locTheLoai.addEventListener('change', () => taiDanhSach(1));
     locSapXep.addEventListener('change', () => taiDanhSach(1));
+    locTrangThai.addEventListener('change', () => taiDanhSach(1));
 
     // /Admin/Sach?sua=S001 (nút "Sửa sách này" ở trang chi tiết sách khi đăng nhập admin): mở luôn form sửa cuốn đó
     async function moSuaTuDuongDan() {

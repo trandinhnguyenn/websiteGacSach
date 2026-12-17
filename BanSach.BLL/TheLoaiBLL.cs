@@ -20,6 +20,7 @@ namespace BanSach.BLL
         public List<TheLoaiTomTat> LayDanhSach()
         {
             var soSach = _sachDal.DemTheoTungTheLoai();
+            var soDangBan = _sachDal.DemTheoTungTheLoai(chiDangBan: true);
             return _theLoaiDal.LayTatCa()
                 .OrderBy(tl => tl.MaTheLoai)
                 .Select(tl => new TheLoaiTomTat
@@ -27,7 +28,8 @@ namespace BanSach.BLL
                     MaTheLoai = tl.MaTheLoai,
                     TenTheLoai = tl.TenTheLoai,
                     MoTa = tl.MoTa,
-                    SoLuongSach = soSach.GetValueOrDefault(tl.MaTheLoai)
+                    SoLuongSach = soSach.GetValueOrDefault(tl.MaTheLoai),
+                    SoSachDangBan = soDangBan.GetValueOrDefault(tl.MaTheLoai)
                 })
                 .ToList();
         }

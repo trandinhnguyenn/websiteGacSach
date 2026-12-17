@@ -1,3 +1,4 @@
+using BanSach.Web.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -23,6 +24,18 @@ namespace BanSach.Web.Controllers
         [Authorize]
         public IActionResult HoSo()
         {
+            return View();
+        }
+
+        // Trang bắt buộc đặt mật khẩu mới khi đang dùng mật khẩu tạm cửa hàng cấp.
+        // Không dùng mật khẩu tạm thì đổi mật khẩu ở trang Tài khoản như thường
+        [Authorize]
+        public IActionResult DoiMatKhau()
+        {
+            if (!PhienDangNhap.PhaiDoiMatKhau(User))
+            {
+                return Redirect(Url.Action("HoSo") + "#doi-mat-khau");
+            }
             return View();
         }
 

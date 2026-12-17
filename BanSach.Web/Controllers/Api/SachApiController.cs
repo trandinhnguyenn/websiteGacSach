@@ -22,8 +22,13 @@ namespace BanSach.Web.Controllers.Api
         // GET /api/sach?tuKhoa=&maTheLoai=&giaTu=&giaDen=&sapXep=&trang=&kichThuoc=
         [HttpGet]
         [AllowAnonymous]
+        // &trangThai=tat-ca | NgungBan chỉ có tác dụng với admin; người khác luôn chỉ thấy sách đang bán
         public ActionResult<TrangKetQua<Sach>> Loc([FromQuery] BoLocSach boLoc)
         {
+            if (!User.IsInRole(VaiTro.Admin))
+            {
+                boLoc.TrangThai = null;
+            }
             return _sachBll.Loc(boLoc);
         }
 
@@ -65,6 +70,14 @@ namespace BanSach.Web.Controllers.Api
         public ActionResult<Sach> CapNhat(string ma, [FromBody] Sach dauVao)
         {
             return _sachBll.CapNhat(ma, dauVao, NguoiHienTai);
+        }
+
+        // PUT /api/sach/S001/trangthai  { "trangThai": "NgungBan" } - ngừng bán / bán lại
+        [HttpPut("{ma}/trangthai")]
+        [Authorize(Roles = VaiTro.Admin)]
+        public ActionResult<Sach> DoiTrangThai(string ma, [FromBody] DoiTrangThaiSachYeuCau yeuCau)
+        {
+            return _sachBll.DoiTrangThai(ma, yeuCau.TrangThai, NguoiHienTai);
         }
 
         // DELETE /api/sach/S001 - đã có trong đơn thì BLL trả 409; xóa được thì xóa luôn file ảnh

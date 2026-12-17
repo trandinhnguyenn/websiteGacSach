@@ -71,10 +71,13 @@ namespace BanSach.Web.Controllers.Api
             var matKhauYeu = !ChinhSachMatKhau.DatYeuCau(yeuCau.MatKhau, taiKhoan.TenDangNhap);
             await PhienDangNhap.GhiAsync(HttpContext, taiKhoan, yeuCau.GhiNho, matKhauYeu);
 
-            // Chỉ cho quay lại đường dẫn nội bộ, chặn kiểu ?QuayLai=https://trang-lua-dao.com (open redirect)
-            var chuyenHuong = !string.IsNullOrEmpty(yeuCau.QuayLai) && Url.IsLocalUrl(yeuCau.QuayLai)
-                ? yeuCau.QuayLai
-                : (taiKhoan.VaiTro == VaiTro.Admin ? "/Admin" : "/");
+            // Chỉ cho quay lại đường dẫn nội bộ, chặn kiểu ?QuayLai=https://trang-lua-dao.com (open redirect).
+            // Đang dùng mật khẩu tạm thì vào thẳng trang đặt mật khẩu mới
+            var chuyenHuong = taiKhoan.PhaiDoiMatKhau
+                ? PhienDangNhap.TrangDoiMatKhau
+                : !string.IsNullOrEmpty(yeuCau.QuayLai) && Url.IsLocalUrl(yeuCau.QuayLai)
+                    ? yeuCau.QuayLai
+                    : (taiKhoan.VaiTro == VaiTro.Admin ? "/Admin" : "/");
 
             return Ok(TaoThongTin(taiKhoan, chuyenHuong));
         }

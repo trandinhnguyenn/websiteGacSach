@@ -22,6 +22,18 @@ namespace BanSach.DTO
         public decimal PhiGiao { get; set; }
         public decimal TongTien { get; set; }       // khách phải trả = TamTinh - GiamGia + PhiGiao
         public bool CoTheHuy { get; set; }      // khách chỉ hủy được khi đơn còn Chờ xác nhận
+        public List<BuocDonHangXem> LichSu { get; set; } = new List<BuocDonHangXem>();
+        public string? LyDoHuy { get; set; }    // ghi chú của bước Đã hủy
+    }
+
+    // Một bước trong lịch sử để hiển thị: thêm tên trạng thái có dấu và người làm
+    public class BuocDonHangXem
+    {
+        public string TrangThai { get; set; } = string.Empty;
+        public string TenTrangThai { get; set; } = string.Empty;
+        public DateTime ThoiGian { get; set; }
+        public string? GhiChu { get; set; }
+        public string NguoiThucHien { get; set; } = string.Empty;   // khách xem: "Bạn" / "Cửa hàng"; admin xem: tên đăng nhập
     }
 
     public class ChiTietDonHangXem : ChiTietDonHang

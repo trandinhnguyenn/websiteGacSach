@@ -80,6 +80,8 @@ namespace BanSach.DAL
             }
         }
 
+        // TrangThai, PhaiDoiMatKhau không có trong XML thì lấy giá trị default khai báo trong TaiKhoan.xsd.
+        // (bool?) trên XAttribute dùng XmlConvert nên đọc được cả "true" lẫn "1" như xs:boolean
         private static TaiKhoan ChuyenSangDTO(XElement e)
         {
             return new TaiKhoan
@@ -87,21 +89,29 @@ namespace BanSach.DAL
                 MaTaiKhoan = (string)e.Attribute("MaTaiKhoan")!,
                 VaiTro = (string)e.Attribute("VaiTro")!,
                 MaKhachHang = (string?)e.Attribute("MaKhachHang"),
+                TrangThai = (string?)e.Attribute("TrangThai") ?? TrangThaiTaiKhoan.HoatDong,
+                PhaiDoiMatKhau = (bool?)e.Attribute("PhaiDoiMatKhau") ?? false,
                 TenDangNhap = (string)e.Element("TenDangNhap")!,
                 MatKhauHash = (string)e.Element("MatKhauHash")!,
-                Salt = (string)e.Element("Salt")!
+                Salt = (string)e.Element("Salt")!,
+                LyDoKhoa = (string?)e.Element("LyDoKhoa")
             };
         }
 
+        // Chỉ ghi TrangThai / PhaiDoiMatKhau khi khác giá trị default, tài khoản bình thường giữ nguyên dạng cũ
         private static XElement ChuyenSangXml(TaiKhoan tk)
         {
+            var biKhoa = tk.TrangThai == TrangThaiTaiKhoan.BiKhoa;
             return new XElement("TaiKhoan",
                 new XAttribute("MaTaiKhoan", tk.MaTaiKhoan),
                 new XAttribute("VaiTro", tk.VaiTro),
                 string.IsNullOrEmpty(tk.MaKhachHang) ? null : new XAttribute("MaKhachHang", tk.MaKhachHang),
+                biKhoa ? new XAttribute("TrangThai", TrangThaiTaiKhoan.BiKhoa) : null,
+                tk.PhaiDoiMatKhau ? new XAttribute("PhaiDoiMatKhau", true) : null,
                 new XElement("TenDangNhap", tk.TenDangNhap),
                 new XElement("MatKhauHash", tk.MatKhauHash),
-                new XElement("Salt", tk.Salt));
+                new XElement("Salt", tk.Salt),
+                biKhoa && !string.IsNullOrEmpty(tk.LyDoKhoa) ? new XElement("LyDoKhoa", tk.LyDoKhoa) : null);
         }
     }
 }

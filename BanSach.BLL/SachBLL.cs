@@ -32,6 +32,23 @@ namespace BanSach.BLL
 
             var truyVan = GanDanhGia(_sachDal.LayTatCa()).AsEnumerable();
 
+            // Mặc định chỉ sách đang bán (trang khách). Admin xem thêm được sách ngừng bán: tầng Web chỉ chuyển
+            // tham số TrangThai xuống khi người gọi là admin
+            switch (string.IsNullOrWhiteSpace(boLoc.TrangThai) ? null : boLoc.TrangThai.Trim())
+            {
+                case null:
+                case TrangThaiSach.DangBan:
+                    truyVan = truyVan.Where(s => s.TrangThai == TrangThaiSach.DangBan);
+                    break;
+                case TrangThaiSach.NgungBan:
+                    truyVan = truyVan.Where(s => s.TrangThai == TrangThaiSach.NgungBan);
+                    break;
+                case "tat-ca":
+                    break;
+                default:
+                    throw new LoiNghiepVuException(LoaiLoi.KhongHopLe, $"Trạng thái \"{boLoc.TrangThai}\" không hợp lệ");
+            }
+
             // Tìm không dấu, không phân biệt hoa thường bằng XPath translate():
             // gõ "nguyen nhat anh" vẫn ra "Nguyễn Nhật Ánh"
             var tuKhoa = ChuanHoa.BoDau(ChuanHoa.MotDong(boLoc.TuKhoa));
@@ -143,12 +160,12 @@ namespace BanSach.BLL
             };
         }
 
-        // Sách cùng thể loại (trừ chính nó), còn hàng xếp trước
+        // Sách cùng thể loại (trừ chính nó, bỏ sách ngừng bán), còn hàng xếp trước
         public List<Sach> LayLienQuan(string ma, int soLuong)
         {
             var sach = LayTheoMa(ma);
             return GanDanhGia(_sachDal.LayTatCa())
-                .Where(s => s.MaTheLoai == sach.MaTheLoai && s.MaSach != ma)
+                .Where(s => s.MaTheLoai == sach.MaTheLoai && s.MaSach != ma && s.TrangThai == TrangThaiSach.DangBan)
                 .OrderByDescending(s => s.SoLuongTon > 0)
                 .ThenByDescending(s => s.NamXuatBan)
                 .Take(Math.Clamp(soLuong, 1, 12))
@@ -184,6 +201,7 @@ namespace BanSach.BLL
                 KiemTraTheLoai(sach.MaTheLoai);
                 KiemTraTrung(sach, ma);
                 sach.HinhAnh = cu.HinhAnh;  // giữ ảnh cũ, đổi ảnh đi qua API upload
+                sach.TrangThai = cu.TrangThai;  // đổi trạng thái đi qua API riêng (DoiTrangThai), form sửa không động tới
                 _sachDal.CapNhat(sach);
 
                 var thayDoi = ThayDoi.MoTa(
@@ -222,6 +240,36 @@ namespace BanSach.BLL
             }
         }
 
+        // Ngừng bán / bán lại. Sách ngừng bán: khách không thấy trong danh sách, tìm kiếm, kệ liên quan, không thêm giỏ
+        // và không đặt được; trang chi tiết vẫn mở được (đơn cũ có link tới) nhưng báo đã ngừng kinh doanh.
+        // Đơn cũ, phiếu nhập, đánh giá, tồn kho giữ nguyên
+        public Sach DoiTrangThai(string ma, string? trangThaiMoi, NguoiThucHien nguoi)
+        {
+            trangThaiMoi = trangThaiMoi?.Trim() ?? string.Empty;
+            if (trangThaiMoi != TrangThaiSach.DangBan && trangThaiMoi != TrangThaiSach.NgungBan)
+            {
+                throw new LoiNghiepVuException(LoaiLoi.KhongHopLe, "Trạng thái sách phải là DangBan hoặc NgungBan");
+            }
+
+            lock (XmlStore.Khoa)
+            {
+                var sach = LayTheoMa(ma);
+                if (sach.TrangThai == trangThaiMoi)
+                {
+                    throw LoiNghiepVuException.XungDot(trangThaiMoi == TrangThaiSach.NgungBan
+                        ? $"Sách \"{sach.TenSach}\" đã ngừng bán rồi"
+                        : $"Sách \"{sach.TenSach}\" đang bán rồi");
+                }
+
+                sach.TrangThai = trangThaiMoi;
+                _sachDal.CapNhat(sach);
+                _nhatKy.Ghi(nguoi, HanhDongNhatKy.DoiTrangThai, DoiTuongNhatKy.Sach, ma, trangThaiMoi == TrangThaiSach.NgungBan
+                    ? $"Ngừng bán sách \"{sach.TenSach}\" (tồn kho {sach.SoLuongTon} giữ nguyên)"
+                    : $"Bán lại sách \"{sach.TenSach}\"");
+                return sach;
+            }
+        }
+
         // Chặn xóa sách đã có trong đơn hàng hoặc phiếu nhập (kiểm tra chéo DonHang.xml, PhieuNhap.xml bằng XPath)
         public Sach Xoa(string ma, NguoiThucHien nguoi)
         {
@@ -232,14 +280,14 @@ namespace BanSach.BLL
                 if (soDon > 0)
                 {
                     throw LoiNghiepVuException.XungDot(
-                        $"Sách \"{sach.TenSach}\" đã có trong {soDon} đơn hàng, không xóa được (cần giữ lại để đối chiếu đơn cũ).");
+                        $"Sách \"{sach.TenSach}\" đã có trong {soDon} đơn hàng, không xóa được (cần giữ lại để đối chiếu đơn cũ). Muốn gỡ khỏi cửa hàng thì bấm Ngừng bán.");
                 }
 
                 var soPhieu = _phieuNhapDal.DemPhieuChuaSach(ma);
                 if (soPhieu > 0)
                 {
                     throw LoiNghiepVuException.XungDot(
-                        $"Sách \"{sach.TenSach}\" đã có trong {soPhieu} phiếu nhập kho, không xóa được (cần giữ lại để đối chiếu phiếu nhập).");
+                        $"Sách \"{sach.TenSach}\" đã có trong {soPhieu} phiếu nhập kho, không xóa được (cần giữ lại để đối chiếu phiếu nhập). Muốn gỡ khỏi cửa hàng thì bấm Ngừng bán.");
                 }
 
                 _sachDal.Xoa(ma);

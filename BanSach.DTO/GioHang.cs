@@ -17,7 +17,8 @@ namespace BanSach.DTO
         public decimal DonGia { get; set; }
         public int SoLuong { get; set; }
         public int SoLuongTon { get; set; }
-        public bool HetHang { get; set; }
+        public bool HetHang { get; set; }           // hết hàng hoặc đã ngừng bán: không đặt được dòng này
+        public bool NgungBan { get; set; }
 
         public decimal ThanhTien => SoLuong * DonGia;
     }

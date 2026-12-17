@@ -209,25 +209,29 @@ const BanSach = (() => {
     // Thẻ một cuốn sách kiểu Mendo: bìa đặt trên nền "studio" xám, bấm vào để xem chi tiết,
     // bên dưới là tên, tác giả, giá và nút Thêm vào giỏ (tuyChon.nutThem = false để ẩn nút)
     // Admin không mua hàng: thẻ sách hiện số tồn kho thay cho nút Thêm vào giỏ
+    // Giá bán, giá gốc và nút là con trực tiếp của .the-sach__chan để CSS xếp vào lưới cố định (nút luôn thẳng hàng)
     const laQuanTri = () => document.body.dataset.vaiTro === 'Admin';
 
     function theSach(s, tuyChon = {}) {
-        const hetHang = s.soLuongTon === 0;
+        // Sách ngừng bán không có trong danh sách phía khách; phòng khi lọt vào (vd giỏ, link cũ) thì khóa nút như hết hàng
+        const ngungBan = s.trangThai === 'NgungBan';
+        const hetHang = s.soLuongTon === 0 || ngungBan;
+        const giam = phanTramGiam(s);
         let nut = '';
         if (laQuanTri()) {
             const lop = hetHang ? 'the-sach__kho--het' : (s.soLuongTon <= 5 ? 'the-sach__kho--it' : '');
-            nut = `<span class="the-sach__kho ${lop}">Kho: ${s.soLuongTon}</span>`;
+            nut = `<span class="the-sach__kho ${lop}">${ngungBan ? 'Ngừng bán' : `Kho: ${s.soLuongTon}`}</span>`;
         } else if (tuyChon.nutThem !== false) {
             nut = `
                     <button type="button" class="nut-them" data-them="${e(s.maSach)}" ${hetHang ? 'disabled' : ''}>
-                        ${hetHang ? 'Hết hàng' : 'Thêm vào giỏ'}
+                        ${ngungBan ? 'Ngừng bán' : hetHang ? 'Hết hàng' : 'Thêm vào giỏ'}
                     </button>`;
         }
         return `
             <article class="the-sach ${hetHang ? 'het-hang' : ''}">
                 <a class="the-sach__lien-ket" href="${duongDanSach(s.maSach)}">
                     <div class="the-sach__san">
-                        ${phanTramGiam(s) > 0 ? `<span class="nhan-giam">−${phanTramGiam(s)}%</span>` : ''}
+                        ${giam > 0 ? `<span class="nhan-giam">−${giam}%</span>` : ''}
                         <div class="the-sach__bia">
                             <img src="${anhBia(s.hinhAnh)}" alt="Bìa sách ${e(s.tenSach)}" loading="lazy" decoding="async">
                         </div>
@@ -239,7 +243,9 @@ const BanSach = (() => {
                     ? `<p class="the-sach__danh-gia">${sao(s.diemDanhGia)}<span>${diemDanhGia(s.diemDanhGia)} · ${s.soDanhGia} đánh giá</span></p>`
                     : ''}
                 <div class="the-sach__chan">
-                    <span class="the-sach__gia">${giaBan(s)}</span>${nut}
+                    <span class="the-sach__gia">${tien(s.giaBan)}</span>
+                    ${giam > 0 ? `<s class="gia-goc"><span class="visually-hidden">Giá gốc </span>${tien(s.giaGoc)}</s>` : ''}
+                    ${nut}
                 </div>
             </article>`;
     }
@@ -283,7 +289,7 @@ const BanSach = (() => {
 
     // Sách hết hàng vẫn nằm trong giỏ (để khách thấy và tự bỏ) nhưng không tính vào số cuốn / tổng tiền,
     // và chặn nút Đặt hàng cho đến khi bỏ hết các dòng đó
-    const LOI_HET_HANG = 'Bỏ các sách đã hết hàng khỏi giỏ để đặt hàng.';
+    const LOI_HET_HANG = 'Bỏ các sách đã hết hàng hoặc ngừng kinh doanh khỏi giỏ để đặt hàng.';
 
     function coSachHetHang(gio) {
         return gio.dong.some(d => d.hetHang);
@@ -302,7 +308,7 @@ const BanSach = (() => {
                     <a class="dong-gio__ten" href="${duongDanSach(d.maSach)}">${e(d.tenSach)}</a>
                     <p class="dong-gio__tac-gia">${e(d.tacGia)}</p>
                     ${d.hetHang
-                        ? '<p class="dong-gio__het">Sách này đã hết hàng, hãy bỏ khỏi giỏ để đặt hàng.</p>'
+                        ? `<p class="dong-gio__het">${d.ngungBan ? 'Sách này đã ngừng kinh doanh' : 'Sách này đã hết hàng'}, hãy bỏ khỏi giỏ để đặt hàng.</p>`
                         : `<div class="o-so-luong" role="group" aria-label="Số lượng">
                             <button type="button" data-doi="-1" aria-label="Bớt một cuốn" ${d.soLuong <= 1 ? 'disabled' : ''}>−</button>
                             <span>${d.soLuong}</span>
@@ -466,9 +472,30 @@ const BanSach = (() => {
         });
     }
 
+    // Thông báo cần hiện ở trang kế tiếp (làm xong rồi chuyển trang, vd đặt mật khẩu mới):
+    // lưu tạm trong sessionStorage, trang sau đọc, hiện rồi xóa. Trình duyệt chặn sessionStorage thì bỏ qua
+    const KHOA_THONG_BAO_CHO = 'BanSach.thongBaoCho';
+    function thongBaoTrangSau(noiDung) {
+        try {
+            sessionStorage.setItem(KHOA_THONG_BAO_CHO, noiDung);
+        } catch { /* không lưu được thì thôi */ }
+    }
+
+    function hienThongBaoCho() {
+        let noiDung = null;
+        try {
+            noiDung = sessionStorage.getItem(KHOA_THONG_BAO_CHO);
+            sessionStorage.removeItem(KHOA_THONG_BAO_CHO);
+        } catch { /* không đọc được thì thôi */ }
+        if (noiDung) {
+            thongBao(noiDung);
+        }
+    }
+
     // Nút đăng xuất trên thanh menu
     document.addEventListener('DOMContentLoaded', () => {
         ganNhacMatKhau();
+        hienThongBaoCho();
 
         if (document.getElementById('soLuongGio')) {
             taiGio().catch(() => { });
@@ -488,5 +515,5 @@ const BanSach = (() => {
 
     return { api, e, tien, ngayGio, sao, diemDanhGia, giaBan, phanTramGiam, dongTienDon, thoiGianGiao, thongBao, hienLoi, anLoi, phanTrang, doiGoXong, anhBia, theSach, theChoTai, duongDanSach,
         coSachHetHang, soCuonDatDuoc, LOI_HET_HANG,
-        taiGio, themVaoGio, dongGio, LoiApi, quyTacMatKhau, theoDoiMatKhau, laQuanTri };
+        taiGio, themVaoGio, dongGio, LoiApi, quyTacMatKhau, theoDoiMatKhau, laQuanTri, thongBaoTrangSau };
 })();

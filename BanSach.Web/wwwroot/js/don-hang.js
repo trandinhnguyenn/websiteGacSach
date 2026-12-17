@@ -10,6 +10,12 @@
         ['HoanThanh', 'Hoàn thành']
     ];
 
+    // Giờ ngắn cho thanh các bước: 14:05 18/12
+    function gioNgan(chuoi) {
+        const d = new Date(chuoi);
+        return isNaN(d) ? '' : d.toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', hour12: false });
+    }
+
     function nhanTrangThai(don) {
         const mau = { ChoXacNhan: 'vang', DaXacNhan: 'cham', DangGiao: 'cham', HoanThanh: 'den', DaHuy: 'do' }[don.trangThai] || '';
         return `<span class="nhan nhan--${mau}">${e(don.tenTrangThai)}</span>`;
@@ -52,16 +58,30 @@
         document.getElementById('thongBaoDatXong').classList.remove('d-none');
     }
 
+    // Mỗi bước hiện thêm thời điểm (lấy từ lịch sử đơn) và ghi chú của cửa hàng nếu có.
+    // Đơn cũ đặt trước khi có lịch sử chỉ biết giờ đặt, các bước sau hiện không kèm giờ
     function veTienTrinh(don) {
         const tt = document.getElementById('tienTrinh');
+        const buocCuoi = (maBuoc) => don.lichSu.filter(b => b.trangThai === maBuoc).pop();
+
         if (don.trangThai === 'DaHuy') {
-            tt.innerHTML = '<li class="tien-trinh__huy">Đơn này đã hủy.</li>';
+            const huy = buocCuoi('DaHuy');
+            const ai = huy && huy.nguoiThucHien ? ` ${huy.nguoiThucHien === 'Bạn' ? 'bạn' : 'cửa hàng'} đã hủy` : ' đã hủy';
+            tt.innerHTML = `<li class="tien-trinh__huy">
+                <strong>Đơn này${ai}${huy ? ` lúc ${e(gioNgan(huy.thoiGian))}` : ''}.</strong>
+                ${don.lyDoHuy ? `<span class="tien-trinh__ghi-chu">Lý do: ${e(don.lyDoHuy)}</span>` : ''}
+            </li>`;
             return;
         }
         const viTri = BUOC.findIndex(([maBuoc]) => maBuoc === don.trangThai);
-        tt.innerHTML = BUOC.map(([, ten], i) =>
-            `<li class="${i < viTri ? 'xong' : ''} ${i === viTri ? 'hien-tai' : ''}" ${i === viTri ? 'aria-current="step"' : ''}>${ten}</li>`
-        ).join('');
+        tt.innerHTML = BUOC.map(([maBuoc, ten], i) => {
+            const buoc = i <= viTri ? buocCuoi(maBuoc) : null;
+            return `<li class="${i < viTri ? 'xong' : ''} ${i === viTri ? 'hien-tai' : ''}" ${i === viTri ? 'aria-current="step"' : ''}>
+                ${ten}
+                ${buoc ? `<span class="tien-trinh__gio">${e(gioNgan(buoc.thoiGian))}</span>` : ''}
+                ${buoc && buoc.ghiChu ? `<span class="tien-trinh__ghi-chu">${e(buoc.ghiChu)}</span>` : ''}
+            </li>`;
+        }).join('');
     }
 
     function ve(don) {

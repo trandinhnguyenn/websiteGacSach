@@ -1,0 +1,125 @@
+@{
+    ViewData["Title"] = "Quản lý tài khoản";
+}
+
+<div class="tieu-de-trang">
+    <h1>Tài khoản</h1>
+    <button type="button" class="btn btn-primary" id="nutThemQuanTri">+ Thêm quản trị</button>
+</div>
+
+<div class="row g-2 mb-3">
+    <div class="col-md-5">
+        <input type="search" class="form-control" id="locTuKhoa" placeholder="Tìm tên đăng nhập, họ tên, số điện thoại" aria-label="Tìm tài khoản">
+    </div>
+    <div class="col-6 col-md-3">
+        <select class="form-select" id="locVaiTro" aria-label="Lọc theo vai trò">
+            <option value="">Mọi vai trò</option>
+            <option value="Admin">Quản trị</option>
+            <option value="KhachHang">Khách hàng</option>
+        </select>
+    </div>
+    <div class="col-6 col-md-3">
+        <select class="form-select" id="locTrangThai" aria-label="Lọc theo trạng thái">
+            <option value="">Mọi trạng thái</option>
+            <option value="HoatDong">Đang hoạt động</option>
+            <option value="BiKhoa">Bị khóa</option>
+        </select>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover bang-quan-tri">
+        <thead>
+            <tr>
+                <th>Mã</th>
+                <th>Tên đăng nhập</th>
+                <th>Chủ tài khoản</th>
+                <th class="text-end text-nowrap">Số đơn</th>
+                <th>Trạng thái</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody id="bangTaiKhoan">
+            <tr><td colspan="6" class="text-muted">Đang tải...</td></tr>
+        </tbody>
+    </table>
+</div>
+<div class="small text-muted mt-2" id="tongSoTaiKhoan"></div>
+<div class="small text-muted mt-2">
+    Khóa tài khoản: khách không đăng nhập được nữa, nơi đang đăng nhập bị đăng xuất ngay; đơn hàng và đánh giá vẫn giữ nguyên.
+    Khách quên mật khẩu thì gọi cửa hàng: đối chiếu họ tên, số điện thoại rồi cấp mật khẩu tạm, khách phải đặt mật khẩu mới ở lần đăng nhập tới.
+</div>
+
+<!-- Khóa tài khoản: bắt buộc nhập lý do, khách thấy lý do này khi đăng nhập -->
+<div class="modal fade" id="modalKhoa" tabindex="-1" aria-labelledby="tieuDeModalKhoa">
+    <div class="modal-dialog">
+        <form class="modal-content" id="formKhoa" novalidate>
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="tieuDeModalKhoa">Khóa tài khoản</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-danger d-none" data-khung-loi></div>
+                <p id="moTaKhoa" class="mb-3"></p>
+                <label for="lyDoKhoa" class="form-label">Lý do khóa <span class="text-danger">*</span></label>
+                <textarea class="form-control" id="lyDoKhoa" rows="3" maxlength="200" required aria-describedby="goiYLyDoKhoa"></textarea>
+                <div class="form-text" id="goiYLyDoKhoa">Từ 5 đến 200 ký tự. Khách sẽ thấy lý do này khi đăng nhập.</div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Thôi</button>
+                <button type="submit" class="btn btn-danger" id="nutXacNhanKhoa">Khóa tài khoản</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Thêm tài khoản quản trị: chỉ nhập tên, mật khẩu tạm do hệ thống cấp -->
+<div class="modal fade" id="modalThemQuanTri" tabindex="-1" aria-labelledby="tieuDeModalThem">
+    <div class="modal-dialog">
+        <form class="modal-content" id="formThemQuanTri" novalidate>
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="tieuDeModalThem">Thêm tài khoản quản trị</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-danger d-none" data-khung-loi></div>
+                <label for="tenQuanTriMoi" class="form-label">Tên đăng nhập <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="tenQuanTriMoi" maxlength="30" autocomplete="off" required aria-describedby="goiYTenQuanTri">
+                <div class="form-text" id="goiYTenQuanTri">3-30 ký tự: chữ không dấu, số, dấu chấm, gạch dưới. Hệ thống cấp mật khẩu tạm, người dùng phải đổi ở lần đăng nhập đầu.</div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Thôi</button>
+                <button type="submit" class="btn btn-primary" id="nutTaoQuanTri">Tạo tài khoản</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Mật khẩu tạm vừa cấp: chỉ hiện một lần, đóng là mất -->
+<div class="modal fade" id="modalMatKhauTam" tabindex="-1" aria-labelledby="tieuDeModalMatKhauTam" data-bs-backdrop="static">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="tieuDeModalMatKhauTam">Mật khẩu tạm</h2>
+            </div>
+            <div class="modal-body">
+                <p class="mb-2">Tài khoản <strong id="tenMatKhauTam"></strong></p>
+                <div class="mat-khau-tam">
+                    <span class="mat-khau-tam__chu" id="chuMatKhauTam"></span>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="nutChepMatKhauTam">Chép</button>
+                </div>
+                <p class="small text-muted mb-0">
+                    Mật khẩu này chỉ hiện một lần. Báo cho chủ tài khoản qua điện thoại hoặc gặp trực tiếp,
+                    không gửi qua tin nhắn công khai. Đăng nhập bằng mật khẩu tạm xong sẽ phải đặt mật khẩu mới.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Đã ghi lại</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/admin/tai-khoan.js" asp-append-version="true"></script>
+}

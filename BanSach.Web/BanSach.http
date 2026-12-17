@@ -40,3 +40,12 @@ GET {{host}}/api/nhatky
 
 ### 10. Tham số sai kiểu -> 400 + thông báo tiếng Việt
 GET {{host}}/api/sach?giaTu=abc
+
+### 11. Khách gửi trangThai=tat-ca vẫn chỉ thấy sách đang bán (tham số này chỉ có tác dụng với admin)
+GET {{host}}/api/sach?trangThai=tat-ca&kichThuoc=50
+
+### 12. Tìm XPath: biểu thức trả về luôn có not(@TrangThai = 'NgungBan')
+GET {{host}}/api/sach/timkiem-xpath?tacGia=nguyen
+
+### 13. Quản lý tài khoản khi chưa đăng nhập -> 401
+GET {{host}}/api/quantri/taikhoan

@@ -14,6 +14,15 @@
     </xs:restriction>
   </xs:simpleType>
 
+  <!-- Sách đã bán thì không xóa được (đơn cũ cần đối chiếu), muốn gỡ khỏi cửa hàng thì chuyển NgungBan.
+       Thuộc tính không có mặt = DangBan (default), chỉ ghi ra khi ngừng bán -->
+  <xs:simpleType name="TrangThaiSachType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="DangBan" />
+      <xs:enumeration value="NgungBan" />
+    </xs:restriction>
+  </xs:simpleType>
+
   <!-- Chuỗi bắt buộc: không rỗng, không toàn khoảng trắng -->
   <xs:simpleType name="ChuoiBatBuoc200">
     <xs:restriction base="xs:token">
@@ -112,6 +121,7 @@
             </xs:sequence>
             <xs:attribute name="MaSach" type="MaSachType" use="required" />
             <xs:attribute name="MaTheLoai" type="MaTheLoaiType" use="required" />
+            <xs:attribute name="TrangThai" type="TrangThaiSachType" use="optional" default="DangBan" />
           </xs:complexType>
         </xs:element>
       </xs:sequence>

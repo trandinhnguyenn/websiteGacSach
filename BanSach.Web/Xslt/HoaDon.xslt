@@ -65,6 +65,11 @@
           · Ngày đặt <xsl:call-template name="ngay-gio"><xsl:with-param name="giaTri" select="NgayDat" /></xsl:call-template>
         </p>
         <p class="phu">Trạng thái: <xsl:call-template name="ten-trang-thai"><xsl:with-param name="ma" select="TrangThai" /></xsl:call-template></p>
+        <!-- Lý do hủy = nội dung bước Đã hủy cuối cùng trong <LichSu> (đơn cũ không có lịch sử thì bỏ qua) -->
+        <xsl:variable name="buocHuy" select="LichSu/Buoc[@TrangThai = 'DaHuy'][last()]" />
+        <xsl:if test="TrangThai = 'DaHuy' and normalize-space($buocHuy) != ''">
+          <p class="phu">Lý do hủy: <xsl:value-of select="$buocHuy" /></p>
+        </xsl:if>
       </div>
     </header>
 

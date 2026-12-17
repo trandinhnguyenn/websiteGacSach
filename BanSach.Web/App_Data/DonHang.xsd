@@ -111,6 +111,38 @@
     </xs:simpleContent>
   </xs:complexType>
 
+  <xs:simpleType name="MaTaiKhoanType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="TK[0-9]{3,}" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Ghi chú của một bước: lý do hủy, mã vận đơn... Được để trống -->
+  <xs:simpleType name="GhiChuBuocType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="200" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Một lần đổi trạng thái: nội dung là ghi chú, thuộc tính là trạng thái mới, thời điểm và tài khoản thực hiện
+       (MaTaiKhoan là khóa ngoại sang TaiKhoan.xml) -->
+  <xs:complexType name="BuocType">
+    <xs:simpleContent>
+      <xs:extension base="GhiChuBuocType">
+        <xs:attribute name="TrangThai" type="TrangThaiType" use="required" />
+        <xs:attribute name="ThoiGian" type="xs:dateTime" use="required" />
+        <xs:attribute name="MaTaiKhoan" type="MaTaiKhoanType" use="required" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <!-- Lịch sử trạng thái của đơn, bước cũ trước, bước mới sau -->
+  <xs:complexType name="LichSuType">
+    <xs:sequence>
+      <xs:element name="Buoc" type="BuocType" minOccurs="1" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+
   <!-- Chi tiết đơn: MaSach là khóa ngoại nên để attribute, số lượng/đơn giá là dữ liệu nên để element -->
   <xs:complexType name="ChiTietType">
     <xs:sequence>
@@ -139,6 +171,8 @@
               <xs:element name="PhiGiao" type="PhiGiaoType" minOccurs="0" />
               <!-- Chi tiết lồng bên trong đơn, mỗi đơn ít nhất 1 dòng -->
               <xs:element name="ChiTiet" type="ChiTietType" minOccurs="1" maxOccurs="unbounded" />
+              <!-- Đơn đặt từ khi có lịch sử đều có phần tử này; đơn cũ không có thì chỉ biết NgayDat -->
+              <xs:element name="LichSu" type="LichSuType" minOccurs="0" />
             </xs:sequence>
             <xs:attribute name="MaDonHang" type="MaDonHangType" use="required" />
             <xs:attribute name="MaKhachHang" type="MaKhachHangType" use="required" />

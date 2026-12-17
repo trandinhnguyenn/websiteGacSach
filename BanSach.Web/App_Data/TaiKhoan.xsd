@@ -28,6 +28,22 @@
     </xs:restriction>
   </xs:simpleType>
 
+  <!-- Trạng thái tài khoản. Thuộc tính không có mặt = HoatDong (default), chỉ ghi ra khi bị khóa -->
+  <xs:simpleType name="TrangThaiTaiKhoanType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="HoatDong" />
+      <xs:enumeration value="BiKhoa" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Lý do khóa: admin nhập, khách thấy khi đăng nhập -->
+  <xs:simpleType name="LyDoKhoaType">
+    <xs:restriction base="xs:token">
+      <xs:minLength value="1" />
+      <xs:maxLength value="200" />
+    </xs:restriction>
+  </xs:simpleType>
+
   <!-- Hash và salt lưu dạng base64; xs:base64Binary kiểm tra đúng định dạng base64 -->
   <xs:simpleType name="ChuoiBase64">
     <xs:restriction base="xs:base64Binary">
@@ -44,11 +60,16 @@
               <xs:element name="TenDangNhap" type="TenDangNhapType" />
               <xs:element name="MatKhauHash" type="ChuoiBase64" />
               <xs:element name="Salt" type="ChuoiBase64" />
+              <!-- Chỉ có khi TrangThai = BiKhoa. XSD 1.0 không ràng buộc có điều kiện được nên BLL bảo đảm -->
+              <xs:element name="LyDoKhoa" type="LyDoKhoaType" minOccurs="0" />
             </xs:sequence>
             <xs:attribute name="MaTaiKhoan" type="MaTaiKhoanType" use="required" />
             <xs:attribute name="VaiTro" type="VaiTroType" use="required" />
             <!-- Chỉ tài khoản khách hàng mới có MaKhachHang; XSD 1.0 không ràng buộc có điều kiện được nên BLL kiểm tra -->
             <xs:attribute name="MaKhachHang" type="MaKhachHangType" use="optional" />
+            <xs:attribute name="TrangThai" type="TrangThaiTaiKhoanType" use="optional" default="HoatDong" />
+            <!-- true: đang dùng mật khẩu tạm do admin cấp, phải đổi ngay ở lần đăng nhập tới -->
+            <xs:attribute name="PhaiDoiMatKhau" type="xs:boolean" use="optional" default="false" />
           </xs:complexType>
         </xs:element>
       </xs:sequence>

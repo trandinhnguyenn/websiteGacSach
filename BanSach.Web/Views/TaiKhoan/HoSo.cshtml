@@ -37,6 +37,7 @@
     <form class="ho-so__khoi" id="formDoiMatKhau" novalidate data-ten-dang-nhap="@User.Identity?.Name">
         <h2 class="tieu-de-nho" id="doi-mat-khau">Đổi mật khẩu</h2>
         <div class="alert alert-danger d-none" data-khung-loi></div>
+        <div class="alert alert-dat-thanh-cong d-none" data-khung-xong role="status"></div>
         <div class="mb-3">
             <label for="matKhauCu" class="form-label">Mật khẩu hiện tại</label>
             <input class="form-control" id="matKhauCu" type="password" maxlength="100" autocomplete="current-password" required>

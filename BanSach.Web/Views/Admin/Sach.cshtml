@@ -8,15 +8,22 @@
 </div>
 
 <div class="row g-2 mb-3">
-    <div class="col-md-5">
+    <div class="col-md-4">
         <input type="search" class="form-control" id="locTuKhoa" placeholder="Tìm tên sách, tác giả (gõ không dấu cũng được)">
     </div>
-    <div class="col-6 col-md-4">
+    <div class="col-6 col-md-3">
         <select class="form-select" id="locTheLoai">
             <option value="">Tất cả thể loại</option>
         </select>
     </div>
-    <div class="col-6 col-md-3">
+    <div class="col-6 col-md-2">
+        <select class="form-select" id="locTrangThaiSach" aria-label="Lọc theo trạng thái bán">
+            <option value="tat-ca">Mọi trạng thái</option>
+            <option value="DangBan">Đang bán</option>
+            <option value="NgungBan">Ngừng bán</option>
+        </select>
+    </div>
+    <div class="col-12 col-md-3">
         <select class="form-select" id="locSapXep">
             <option value="ma">Theo mã sách</option>
             <option value="ten">Tên A → Z</option>
@@ -50,6 +57,10 @@
 <div class="d-flex justify-content-between align-items-center">
     <div class="small text-muted" id="tongSoSach"></div>
     <nav id="phanTrangSach"></nav>
+</div>
+<div class="small text-muted mt-2">
+    Sách đã có trong đơn hàng hoặc phiếu nhập thì không xóa được. Muốn gỡ khỏi cửa hàng thì bấm Ngừng bán:
+    khách không thấy và không đặt được nữa, đơn cũ và tồn kho giữ nguyên, bán lại lúc nào cũng được.
 </div>
 
 <div class="modal fade" id="modalSach" tabindex="-1">

@@ -181,6 +181,16 @@ namespace BanSach.DAL
                         SoLuong = (int)ct.Element("SoLuong")!,
                         DonGia = (decimal)ct.Element("DonGia")!
                     })
+                    .ToList(),
+                // Đơn cũ không có <LichSu>: Elements() trên null-conditional trả rỗng
+                LichSu = (e.Element("LichSu")?.Elements("Buoc") ?? Enumerable.Empty<XElement>())
+                    .Select(b => new BuocDonHang
+                    {
+                        TrangThai = (string)b.Attribute("TrangThai")!,
+                        ThoiGian = (DateTime)b.Attribute("ThoiGian")!,
+                        MaTaiKhoan = (string)b.Attribute("MaTaiKhoan")!,
+                        GhiChu = string.IsNullOrEmpty(b.Value) ? null : b.Value
+                    })
                     .ToList()
             };
         }
@@ -206,7 +216,14 @@ namespace BanSach.DAL
                 dh.ChiTiet.Select(ct => new XElement("ChiTiet",
                     new XAttribute("MaSach", ct.MaSach),
                     new XElement("SoLuong", ct.SoLuong),
-                    new XElement("DonGia", ct.DonGia))));
+                    new XElement("DonGia", ct.DonGia))),
+                dh.LichSu.Count == 0
+                    ? null
+                    : new XElement("LichSu", dh.LichSu.Select(b => new XElement("Buoc",
+                        new XAttribute("TrangThai", b.TrangThai),
+                        new XAttribute("ThoiGian", b.ThoiGian.ToString("yyyy-MM-dd'T'HH:mm:ss")),
+                        new XAttribute("MaTaiKhoan", b.MaTaiKhoan),
+                        b.GhiChu ?? string.Empty))));
         }
     }
 }

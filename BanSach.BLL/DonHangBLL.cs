@@ -21,13 +21,15 @@ namespace BanSach.BLL
         private readonly DonHangDAL _donHangDal;
         private readonly SachDAL _sachDal;
         private readonly KhachHangDAL _khachHangDal;
+        private readonly TaiKhoanDAL _taiKhoanDal;
         private readonly NhatKyBLL _nhatKy;
         private readonly KhuyenMaiBLL _khuyenMai;
         private readonly PhiGiaoHangBLL _phiGiao;
 
-        public DonHangBLL(DonHangDAL donHangDal, SachDAL sachDal, KhachHangDAL khachHangDal, NhatKyBLL nhatKy,
+        public DonHangBLL(DonHangDAL donHangDal, SachDAL sachDal, KhachHangDAL khachHangDal, TaiKhoanDAL taiKhoanDal, NhatKyBLL nhatKy,
             KhuyenMaiBLL khuyenMai, PhiGiaoHangBLL phiGiao)
         {
+            _taiKhoanDal = taiKhoanDal;
             _phiGiao = phiGiao;
             _donHangDal = donHangDal;
             _sachDal = sachDal;
@@ -91,6 +93,10 @@ namespace BanSach.BLL
                     {
                         thieuHang.Add($"Sách {dong.MaSach} đã ngừng bán");
                     }
+                    else if (sach.TrangThai == TrangThaiSach.NgungBan)
+                    {
+                        thieuHang.Add($"\"{sach.TenSach}\" đã ngừng kinh doanh");
+                    }
                     else if (sach.SoLuongTon < dong.SoLuong)
                     {
                         thieuHang.Add(sach.SoLuongTon == 0
@@ -101,7 +107,7 @@ namespace BanSach.BLL
 
                 if (thieuHang.Count > 0)
                 {
-                    throw new LoiNghiepVuException(LoaiLoi.XungDot, "Một số sách trong giỏ không đủ hàng", thieuHang);
+                    throw new LoiNghiepVuException(LoaiLoi.XungDot, "Một số sách trong giỏ không đặt được", thieuHang);
                 }
 
                 var bayGio = DateTime.Now;
@@ -122,6 +128,13 @@ namespace BanSach.BLL
                         DonGia = sachTheoMa[dong.MaSach].GiaBan
                     }).ToList()
                 };
+                // Bước đầu của lịch sử: khách đặt, cùng thời điểm với NgayDat
+                donHang.LichSu.Add(new BuocDonHang
+                {
+                    TrangThai = TrangThaiDonHang.ChoXacNhan,
+                    ThoiGian = donHang.NgayDat,
+                    MaTaiKhoan = nguoi.MaTaiKhoan
+                });
 
                 if (!string.IsNullOrWhiteSpace(thongTin.MaKhuyenMai))
                 {
@@ -160,9 +173,10 @@ namespace BanSach.BLL
             }
 
             var sachTheoMa = LaySachTheoMa();
+            var taiKhoanTheoMa = LayTaiKhoanTheoMa();
             return _donHangDal.LayTheoKhachHang(nguoi.MaKhachHang)
                 .OrderByDescending(dh => dh.NgayDat)
-                .Select(dh => ChuyenSangXem(dh, sachTheoMa))
+                .Select(dh => ChuyenSangXem(dh, sachTheoMa, false, taiKhoanTheoMa))
                 .ToList();
         }
 
@@ -170,7 +184,7 @@ namespace BanSach.BLL
         public DonHangXem LayChiTiet(string ma, NguoiThucHien nguoi)
         {
             var donHang = LayDonDuocPhep(ma, nguoi);
-            return ChuyenSangXem(donHang, LaySachTheoMa());
+            return ChuyenSangXem(donHang, LaySachTheoMa(), nguoi.VaiTro == VaiTro.Admin);
         }
 
         // Khách chỉ hủy được đơn của mình khi còn Chờ xác nhận. Đơn chưa trừ kho nên không cần hoàn kho.
@@ -191,6 +205,7 @@ namespace BanSach.BLL
                 }
 
                 donHang.TrangThai = TrangThaiDonHang.DaHuy;
+                donHang.LichSu.Add(TaoBuoc(TrangThaiDonHang.DaHuy, nguoi, "Khách tự hủy khi đơn còn chờ xác nhận"));
                 _donHangDal.CapNhat(donHang);
                 _nhatKy.Ghi(nguoi, HanhDongNhatKy.HuyDon, DoiTuongNhatKy.DonHang, ma, $"Khách tự hủy đơn {ma} khi đơn còn Chờ xác nhận");
                 return ChuyenSangXem(donHang, LaySachTheoMa());
@@ -226,6 +241,7 @@ namespace BanSach.BLL
 
             var sachTheoMa = LaySachTheoMa();
             var tenKhach = LayTenKhachHang();
+            var taiKhoanTheoMa = LayTaiKhoanTheoMa();
             var tatCa = _donHangDal.LayTatCa();
 
             var truyVan = tatCa.AsEnumerable();
@@ -249,7 +265,7 @@ namespace BanSach.BLL
                 .Where(dh => trangThai == null || dh.TrangThai == trangThai)
                 .OrderByDescending(dh => dh.NgayDat)
                 .ThenByDescending(dh => dh.MaDonHang)
-                .Select(dh => ChuyenSangQuanTri(dh, sachTheoMa, tenKhach))
+                .Select(dh => ChuyenSangQuanTri(dh, sachTheoMa, tenKhach, taiKhoanTheoMa))
                 .ToList();
 
             var trang = PhanTrang.Tao(danhSach, boLoc.Trang, boLoc.KichThuoc, 100);
@@ -277,7 +293,8 @@ namespace BanSach.BLL
         //  - Đã xác nhận / Đang giao -> Đã hủy: HOÀN KHO số sách đã trừ
         //  - Chờ xác nhận -> Đã hủy: chưa trừ kho nên không đụng tới kho
         // Sách.xml và DonHang.xml ghi trong cùng một khóa; nếu ghi đơn lỗi thì trả kho về như cũ.
-        public DonHangQuanTri DoiTrangThai(string ma, string? trangThaiMoi, NguoiThucHien nguoi)
+        // Mỗi lần chuyển đều thêm một <Buoc> vào <LichSu> (ai, lúc nào, ghi chú). Hủy đơn bắt buộc có lý do vì khách sẽ thấy
+        public DonHangQuanTri DoiTrangThai(string ma, string? trangThaiMoi, string? ghiChu, NguoiThucHien nguoi)
         {
             if (nguoi.VaiTro != VaiTro.Admin)
             {
@@ -289,6 +306,13 @@ namespace BanSach.BLL
             {
                 throw new LoiNghiepVuException(LoaiLoi.KhongHopLe, "Trạng thái mới không hợp lệ");
             }
+
+            var ghiChuChuan = ChuanHoa.MotDong(ghiChu);
+            var kiemTra = new BoKiemTra();
+            kiemTra.Them(trangThaiMoi == TrangThaiDonHang.DaHuy && ghiChuChuan.Length < 5,
+                "Nhập lý do hủy đơn (ít nhất 5 ký tự), khách sẽ thấy lý do này trong đơn của họ");
+            kiemTra.ToiDa(ghiChuChuan, "Ghi chú", 200);
+            kiemTra.NemNeuCoLoi();
 
             lock (XmlStore.Khoa)
             {
@@ -331,6 +355,7 @@ namespace BanSach.BLL
                     : new Dictionary<string, (int Cu, int Moi)>();
 
                 donHang.TrangThai = trangThaiMoi;
+                donHang.LichSu.Add(TaoBuoc(trangThaiMoi, nguoi, ghiChuChuan));
                 try
                 {
                     _donHangDal.CapNhat(donHang);
@@ -345,6 +370,10 @@ namespace BanSach.BLL
                 }
 
                 var noiDung = $"Đơn {ma}: {tenCu} → {tenMoi}";
+                if (ghiChuChuan.Length > 0)
+                {
+                    noiDung += trangThaiMoi == TrangThaiDonHang.DaHuy ? $". Lý do: {ghiChuChuan}" : $". Ghi chú: {ghiChuChuan}";
+                }
                 if (ketQuaKho.Count > 0)
                 {
                     var chiTietKho = string.Join(", ", ketQuaKho.Select(kv => $"{kv.Key} {kv.Value.Cu} → {kv.Value.Moi}"));
@@ -374,6 +403,65 @@ namespace BanSach.BLL
             return _khachHangDal.LayTatCa().ToDictionary(kh => kh.MaKhachHang, kh => kh.HoTen);
         }
 
+        // Thời điểm làm tròn tới giây, khớp định dạng ghi trong XML
+        private static BuocDonHang TaoBuoc(string trangThai, NguoiThucHien nguoi, string? ghiChu)
+        {
+            var bayGio = DateTime.Now;
+            return new BuocDonHang
+            {
+                TrangThai = trangThai,
+                ThoiGian = new DateTime(bayGio.Year, bayGio.Month, bayGio.Day, bayGio.Hour, bayGio.Minute, bayGio.Second),
+                MaTaiKhoan = nguoi.MaTaiKhoan,
+                GhiChu = string.IsNullOrWhiteSpace(ghiChu) ? null : ghiChu
+            };
+        }
+
+        // Lịch sử để hiển thị. Khách xem: bước do chính khách làm ghi "Bạn", còn lại "Cửa hàng" (không lộ tên admin).
+        // Admin xem: tên đăng nhập người làm. Đơn cũ chưa có <LichSu> thì dựng bước đặt hàng từ NgayDat
+        private List<BuocDonHangXem> ChuyenLichSu(DonHang dh, bool choQuanTri, Dictionary<string, TaiKhoan> taiKhoanTheoMa)
+        {
+            if (dh.LichSu.Count == 0)
+            {
+                return new List<BuocDonHangXem>
+                {
+                    new BuocDonHangXem
+                    {
+                        TrangThai = TrangThaiDonHang.ChoXacNhan,
+                        TenTrangThai = TrangThaiDonHang.TenHienThi(TrangThaiDonHang.ChoXacNhan),
+                        ThoiGian = dh.NgayDat
+                    }
+                };
+            }
+
+            return dh.LichSu.Select(b =>
+            {
+                taiKhoanTheoMa.TryGetValue(b.MaTaiKhoan, out var tk);
+                var laKhach = tk?.VaiTro == VaiTro.KhachHang;
+                string nguoiLam;
+                if (choQuanTri)
+                {
+                    nguoiLam = (tk?.TenDangNhap ?? b.MaTaiKhoan) + (laKhach ? " (khách)" : string.Empty);
+                }
+                else
+                {
+                    nguoiLam = laKhach ? "Bạn" : "Cửa hàng";
+                }
+                return new BuocDonHangXem
+                {
+                    TrangThai = b.TrangThai,
+                    TenTrangThai = TrangThaiDonHang.TenHienThi(b.TrangThai),
+                    ThoiGian = b.ThoiGian,
+                    GhiChu = b.GhiChu,
+                    NguoiThucHien = nguoiLam
+                };
+            }).ToList();
+        }
+
+        private Dictionary<string, TaiKhoan> LayTaiKhoanTheoMa()
+        {
+            return _taiKhoanDal.LayTatCa().ToDictionary(tk => tk.MaTaiKhoan);
+        }
+
         // Các dòng trong đơn mà kho hiện tại không đáp ứng đủ (để admin biết trước khi bấm xác nhận)
         private static List<string> TimSachThieu(DonHang donHang, Dictionary<string, Sach> sachTheoMa)
         {
@@ -397,9 +485,10 @@ namespace BanSach.BLL
             return so.ToString("#,0", TiengViet) + " ₫";
         }
 
-        private DonHangQuanTri ChuyenSangQuanTri(DonHang dh, Dictionary<string, Sach> sachTheoMa, Dictionary<string, string> tenKhach)
+        private DonHangQuanTri ChuyenSangQuanTri(DonHang dh, Dictionary<string, Sach> sachTheoMa, Dictionary<string, string> tenKhach,
+            Dictionary<string, TaiKhoan>? taiKhoanTheoMa = null)
         {
-            var xem = ChuyenSangXem(dh, sachTheoMa);
+            var xem = ChuyenSangXem(dh, sachTheoMa, choQuanTri: true, taiKhoanTheoMa);
             return new DonHangQuanTri
             {
                 MaDonHang = xem.MaDonHang,
@@ -421,6 +510,8 @@ namespace BanSach.BLL
                 PhiGiao = xem.PhiGiao,
                 TongTien = xem.TongTien,
                 CoTheHuy = xem.CoTheHuy,
+                LichSu = xem.LichSu,
+                LyDoHuy = xem.LyDoHuy,
                 TenKhachHang = tenKhach.GetValueOrDefault(dh.MaKhachHang) ?? $"Khách {dh.MaKhachHang} (đã xóa)",
                 BuocTiep = LayBuocTiep(dh.TrangThai).ToList(),
                 DaTruKho = DaTruKho(dh.TrangThai),
@@ -428,8 +519,10 @@ namespace BanSach.BLL
             };
         }
 
-        private DonHangXem ChuyenSangXem(DonHang dh, Dictionary<string, Sach> sachTheoMa)
+        private DonHangXem ChuyenSangXem(DonHang dh, Dictionary<string, Sach> sachTheoMa, bool choQuanTri = false,
+            Dictionary<string, TaiKhoan>? taiKhoanTheoMa = null)
         {
+            var lichSu = ChuyenLichSu(dh, choQuanTri, taiKhoanTheoMa ?? LayTaiKhoanTheoMa());
             return new DonHangXem
             {
                 MaDonHang = dh.MaDonHang,
@@ -462,7 +555,11 @@ namespace BanSach.BLL
                 TenKhuVuc = _phiGiao.TenKhuVuc(dh.MaKhuVuc),
                 PhiGiao = dh.PhiGiao,
                 TongTien = dh.TongTien,
-                CoTheHuy = dh.TrangThai == TrangThaiDonHang.ChoXacNhan
+                CoTheHuy = dh.TrangThai == TrangThaiDonHang.ChoXacNhan,
+                LichSu = lichSu,
+                LyDoHuy = dh.TrangThai == TrangThaiDonHang.DaHuy
+                    ? lichSu.LastOrDefault(b => b.TrangThai == TrangThaiDonHang.DaHuy)?.GhiChu
+                    : null
             };
         }
     }

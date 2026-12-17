@@ -28,8 +28,8 @@
                     <td class="text-nowrap">${e(kh.soDienThoai)}</td>
                     <td class="dong-phu">${e(kh.email)}</td>
                     <td class="dong-phu">${e(kh.diaChi)}</td>
-                    <td>${kh.tenDangNhap
-                        ? `<span class="nhan nhan--den">${e(kh.tenDangNhap)}</span>`
+                    <td class="text-nowrap">${kh.tenDangNhap
+                        ? `<a class="nhan nhan--den" href="/Admin/TaiKhoan?tuKhoa=${encodeURIComponent(kh.tenDangNhap)}" title="Xem ở trang Tài khoản">${e(kh.tenDangNhap)}</a>${kh.taiKhoanBiKhoa ? ' <span class="nhan nhan--do">Bị khóa</span>' : ''}`
                         : '<span class="nhan">Chưa có</span>'}</td>
                     <td class="text-end">${kh.soDonHang > 0
                         ? `<a href="/Admin/DonHang?tuKhoa=${encodeURIComponent(kh.maKhachHang)}" title="Xem đơn của khách này">${kh.soDonHang}</a>`

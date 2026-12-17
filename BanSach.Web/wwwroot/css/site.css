@@ -1481,13 +1481,64 @@ a:hover {
     outline-offset: 3px;
 }
 
+/* Chân thẻ khóa cứng vị trí:
+   - Thẻ là cột flex, lưới/kệ kéo các thẻ cùng hàng cao bằng nhau; margin-top: auto đẩy chân xuống đáy,
+     nên tên sách 1 hay 2 dòng, có hay không có đánh giá thì giá và nút vẫn nằm trên cùng một đường.
+   - Lưới 2 cột cố định: giá gốc (nếu có) ở dòng trên, giá bán + nút ở dòng dưới. Không dùng flex-wrap
+     nữa vì giá dài (có giá gốc) sẽ đẩy nút xuống dòng mới ở thẻ này mà không ở thẻ kia.
+   - container-type để biết bề rộng của chính thẻ (kệ cuộn ngang và lưới đổi số cột theo màn hình). */
+.the-sach {
+    container-type: inline-size;
+}
+
 .the-sach__chan {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "goc ."
+        "gia nut";
     align-items: center;
-    justify-content: space-between;
-    gap: .5rem;
-    margin-top: .25rem;
+    column-gap: .5rem;
+    margin-top: auto;
+    padding-top: .35rem;
+}
+
+.the-sach__chan .gia-goc {
+    grid-area: goc;
+    margin-left: 0;
+    line-height: 1.2;
+}
+
+.the-sach__chan .the-sach__gia {
+    grid-area: gia;
+    white-space: nowrap;
+}
+
+.the-sach__chan .nut-them,
+.the-sach__chan .the-sach__kho {
+    grid-area: nut;
+    justify-self: end;
+}
+
+/* Thẻ hẹp (dưới 200px: điện thoại 2 cột, kệ ở màn nhỏ) không đủ chỗ cho giá + nút trên một dòng:
+   xếp chồng, nút kéo hết bề ngang để các thẻ vẫn đều nhau */
+@container (max-width: 199.98px) {
+    .the-sach__chan {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "goc"
+            "gia"
+            "nut";
+        row-gap: .5rem;
+    }
+
+    .the-sach__chan .nut-them {
+        justify-self: stretch;
+    }
+
+    .the-sach__chan .the-sach__kho {
+        justify-self: start;
+    }
 }
 
 .the-sach--cho .the-sach__san {
@@ -1681,9 +1732,20 @@ a:hover {
     margin-top: 1.5rem;
 }
 
+/* Dòng bấm để mở / thu biểu thức XPath (thẻ details, mặc định thu gọn) */
 .bieu-thuc-xpath__nhan {
+    width: fit-content;
+    font-size: .875rem;
     font-weight: 600;
+    color: var(--chu-phu);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.bieu-thuc-xpath[open] .bieu-thuc-xpath__nhan {
     margin-bottom: .5rem;
+    color: var(--muc);
 }
 
 .bieu-thuc-xpath pre {
@@ -2851,6 +2913,129 @@ a:hover {
     content: none;
 }
 
+/* Giờ và ghi chú của từng bước (lấy từ <LichSu> của đơn) */
+.tien-trinh__gio,
+.tien-trinh__ghi-chu {
+    display: block;
+    font-weight: 400;
+    font-size: .8125rem;
+    color: var(--chu-phu);
+    font-variant-numeric: tabular-nums;
+    margin-top: .15rem;
+}
+
+.tien-trinh__ghi-chu {
+    color: var(--muc);
+}
+
+.tien-trinh__huy .tien-trinh__ghi-chu {
+    font-size: .9375rem;
+    margin-top: .35rem;
+}
+
+/* ---------- Lịch sử trạng thái đơn (modal quản trị) ---------- */
+.lich-su-don {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    border-left: 2px solid var(--ke);
+}
+
+.lich-su-don__buoc {
+    position: relative;
+    padding: 0 0 .75rem 1rem;
+    font-size: .875rem;
+}
+
+/* Chấm tròn trên đường dọc: mốc của từng bước */
+.lich-su-don__buoc::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: .35rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--den);
+}
+
+.lich-su-don__buoc--huy::before {
+    background: var(--do);
+}
+
+.lich-su-don__ten {
+    display: block;
+    font-weight: 600;
+}
+
+.lich-su-don__phu {
+    display: block;
+    color: var(--chu-phu);
+    font-size: .8125rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.lich-su-don__ghi-chu {
+    display: block;
+    margin-top: .15rem;
+}
+
+/* Form nhập lý do hủy, mở ngay trong modal chi tiết đơn */
+.khung-huy-don {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border-radius: var(--bo-goc);
+    background: #F7E3E1;
+}
+
+/* ---------- Tài khoản: quên mật khẩu, mật khẩu tạm ---------- */
+.quen-mat-khau {
+    margin-top: .75rem;
+    color: var(--chu-phu);
+    font-size: .9375rem;
+}
+
+.quen-mat-khau summary {
+    width: fit-content;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.quen-mat-khau p {
+    margin: .5rem 0 0;
+}
+
+.mat-khau-tam {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .85rem 1rem;
+    margin-bottom: .85rem;
+    border-radius: var(--bo-goc);
+    background: var(--giay);
+}
+
+/* Chữ to, giãn ký tự cho dễ đọc qua điện thoại (mật khẩu tạm đã bỏ các ký tự dễ nhầm 0/O, 1/l) */
+.mat-khau-tam__chu {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    font-variant-numeric: tabular-nums;
+    user-select: all;
+}
+
+/* Sách ngừng bán trong bảng quản trị: bìa xám, tên chữ phụ để phân biệt (nhãn đỏ vẫn giữ màu) */
+.dong-ngung-ban .anh-bia-nho {
+    filter: grayscale(1);
+    opacity: .55;
+}
+
+.dong-ngung-ban .ten-chinh {
+    color: var(--chu-phu);
+}
+
 /* ---------- Hồ sơ ---------- */
 .ho-so {
     display: grid;
@@ -2862,6 +3047,11 @@ a:hover {
 .ho-so__khoi {
     border-top: 2px solid var(--muc);
     padding-top: 1.25rem;
+}
+
+/* Trang chỉ có một form (đặt mật khẩu mới): không kéo hết bề ngang */
+.ho-so--mot {
+    max-width: 520px;
 }
 
 .dang-nhap__chuyen {

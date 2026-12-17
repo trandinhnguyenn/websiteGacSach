@@ -23,5 +23,6 @@ namespace BanSach.DTO
     public class DoiTrangThaiYeuCau
     {
         public string? TrangThai { get; set; }
+        public string? GhiChu { get; set; }         // bắt buộc khi hủy (lý do, khách sẽ thấy); các bước khác không bắt buộc
     }
 }

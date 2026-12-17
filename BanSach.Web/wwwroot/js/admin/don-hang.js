@@ -138,9 +138,28 @@
                     <p class="mb-1"><a href="tel:${e(don.soDienThoai)}">${e(don.soDienThoai)}</a></p>
                     <p class="mb-3">${e(don.diaChiGiao)}</p>
                     ${don.ghiChu ? `<p class="small mb-3"><strong>Ghi chú của khách:</strong> ${e(don.ghiChu)}</p>` : ''}
-                    <p class="small text-muted mb-0">Đặt lúc ${e(ngayGio(don.ngayDat))}</p>
+                    <h3 class="tieu-de-nho">Lịch sử</h3>
+                    <ol class="lich-su-don">
+                        ${don.lichSu.map(b => `
+                            <li class="lich-su-don__buoc ${b.trangThai === 'DaHuy' ? 'lich-su-don__buoc--huy' : ''}">
+                                <span class="lich-su-don__ten">${e(b.tenTrangThai)}</span>
+                                <span class="lich-su-don__phu">${e(ngayGio(b.thoiGian))}${b.nguoiThucHien ? `, ${e(b.nguoiThucHien)}` : ''}</span>
+                                ${b.ghiChu ? `<span class="lich-su-don__ghi-chu">${e(b.ghiChu)}</span>` : ''}
+                            </li>`).join('')}
+                    </ol>
+                    ${don.lichSu.length === 1 && don.trangThai !== 'ChoXacNhan'
+                        ? '<p class="small text-muted mb-0">Đơn đặt trước khi có lịch sử trạng thái nên chỉ biết giờ đặt.</p>' : ''}
                 </div>
-            </div>`;
+            </div>
+            <form class="khung-huy-don d-none" id="khungHuyDon" novalidate>
+                <label for="lyDoHuyDon" class="form-label fw-semibold">Lý do hủy đơn <span class="text-danger">*</span></label>
+                <textarea class="form-control" id="lyDoHuyDon" rows="2" maxlength="200" required aria-describedby="goiYLyDoHuy"></textarea>
+                <div class="form-text" id="goiYLyDoHuy">Từ 5 đến 200 ký tự. Khách sẽ thấy lý do này trong trang đơn hàng của họ.${don.daTruKho ? ` Hủy xong, ${don.tongSoLuong} cuốn được cộng lại vào kho.` : ''}</div>
+                <div class="d-flex gap-2 justify-content-end mt-2">
+                    <button type="button" class="btn btn-outline-secondary btn-sm" data-thoi-huy>Thôi</button>
+                    <button type="submit" class="btn btn-danger btn-sm">Xác nhận hủy đơn</button>
+                </div>
+            </form>`;
 
         veChanModal(don);
     }
@@ -162,7 +181,7 @@
         chan.innerHTML = `
             <p class="chan-modal-don__ghi-chu">${e(ghiChu)}</p>
             <a class="btn btn-outline-secondary" href="/BaoCao/HoaDon/${encodeURIComponent(don.maDonHang)}" target="_blank" rel="noopener">In hóa đơn</a>
-            ${coTheHuy(don) ? `<button type="button" class="btn btn-outline-danger" data-buoc-modal="DaHuy">${don.daTruKho ? 'Hủy đơn và hoàn kho' : 'Hủy đơn'}</button>` : ''}
+            ${coTheHuy(don) ? `<button type="button" class="btn btn-outline-danger" data-mo-huy>${don.daTruKho ? 'Hủy đơn và hoàn kho' : 'Hủy đơn'}</button>` : ''}
             <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
             ${buoc ? `<button type="button" class="btn btn-primary" data-buoc-modal="${buoc}" ${thieu ? 'disabled' : ''}>${NUT_BUOC[buoc]}</button>` : ''}`;
     }
@@ -177,22 +196,14 @@
         }
     }
 
-    // Gửi yêu cầu chuyển trạng thái; hủy đơn thì hỏi lại trước vì không hoàn tác được
-    async function chuyenTrangThai(ma, trangThaiMoi, nut, tuModal) {
-        const don = (donDangMo && donDangMo.maDonHang === ma) ? donDangMo : danhSach.find(d => d.maDonHang === ma);
-        if (trangThaiMoi === 'DaHuy') {
-            const hoanKho = don && don.daTruKho ? ` ${don.tongSoLuong} cuốn sẽ được cộng lại vào kho.` : '';
-            if (!confirm(`Hủy đơn ${ma}?${hoanKho} Thao tác này không hoàn tác được.`)) {
-                return;
-            }
-        }
-
+    // Gửi yêu cầu chuyển trạng thái. Hủy đơn đi qua form lý do trong modal (server bắt buộc lý do, khách sẽ thấy)
+    async function chuyenTrangThai(ma, trangThaiMoi, nut, tuModal, ghiChu) {
         anLoi(khungLoi);
         nut.disabled = true;
         try {
             const capNhat = await api(`/api/quantri/donhang/${encodeURIComponent(ma)}/trangthai`, {
                 method: 'POST',
-                body: { trangThai: trangThaiMoi }
+                body: { trangThai: trangThaiMoi, ghiChu: ghiChu || null }
             });
             thongBao(`Đơn ${ma}: ${capNhat.tenTrangThai}`);
             if (tuModal) {
@@ -248,7 +259,30 @@
         const nut = su.target.closest('[data-buoc-modal]');
         if (nut && donDangMo) {
             chuyenTrangThai(donDangMo.maDonHang, nut.dataset.buocModal, nut, true);
+            return;
         }
+        // Mở form nhập lý do hủy ngay trong modal
+        if (su.target.closest('[data-mo-huy]') && donDangMo) {
+            const khung = document.getElementById('khungHuyDon');
+            khung.classList.remove('d-none');
+            khung.scrollIntoView({ block: 'nearest' });
+            document.getElementById('lyDoHuyDon').focus();
+        }
+    });
+
+    document.getElementById('noiDungModalDon').addEventListener('click', (su) => {
+        if (su.target.closest('[data-thoi-huy]')) {
+            document.getElementById('khungHuyDon').classList.add('d-none');
+        }
+    });
+
+    document.getElementById('noiDungModalDon').addEventListener('submit', (su) => {
+        if (su.target.id !== 'khungHuyDon' || !donDangMo) {
+            return;
+        }
+        su.preventDefault();
+        const nut = su.target.querySelector('[type="submit"]');
+        chuyenTrangThai(donDangMo.maDonHang, 'DaHuy', nut, true, document.getElementById('lyDoHuyDon').value);
     });
 
     modalEl.addEventListener('hidden.bs.modal', () => { donDangMo = null; });

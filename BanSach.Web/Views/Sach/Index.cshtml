@@ -73,11 +73,12 @@
         </div>
     </form>
     <div class="alert alert-danger d-none mt-3" id="loiTimNangCao"></div>
-    <div class="bieu-thuc-xpath" id="bieuThucXPath" hidden>
-        <p class="bieu-thuc-xpath__nhan">Biểu thức XPath đã chạy trên Sach.xml <span id="soKetQuaXPath"></span></p>
+    <!-- Biểu thức XPath thu gọn sẵn: khách chỉ cần kết quả, khi vấn đáp bấm mở ra để trình bày cách tìm trên Sach.xml -->
+    <details class="bieu-thuc-xpath" id="bieuThucXPath" hidden>
+        <summary class="bieu-thuc-xpath__nhan">Xem biểu thức XPath đã chạy trên Sach.xml <span id="soKetQuaXPath"></span></summary>
         <pre><code id="maXPath"></code></pre>
         <p class="bieu-thuc-xpath__ghi-chu">Bảng chữ trong translate() được rút gọn khi hiển thị. translate() đổi chữ có dấu thành không dấu nên gõ "nha nam" vẫn tìm ra "Nhã Nam".</p>
-    </div>
+    </details>
 </section>
 
 <div class="luoi-sach" id="luoiSach" aria-live="polite"></div>

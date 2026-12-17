@@ -189,6 +189,25 @@ app.UseRouting();
 app.UseRateLimiter();
 app.UseSession();
 app.UseAuthentication();
+
+// Đang dùng mật khẩu tạm do cửa hàng cấp: phải đổi mật khẩu trước khi làm việc khác.
+// Chặn ở server (không chỉ ẩn nút): trang khác chuyển về trang đổi mật khẩu, API khác trả 403
+app.Use(async (context, next) =>
+{
+    if (PhienDangNhap.PhaiDoiMatKhau(context.User) && !PhienDangNhap.DuocDiKhiPhaiDoiMatKhau(context.Request.Path))
+    {
+        if (LaApi(context.Request))
+        {
+            await LoiApi.GhiAsync(context.Response, StatusCodes.Status403Forbidden,
+                "Bạn đang dùng mật khẩu tạm do cửa hàng cấp. Hãy đặt mật khẩu mới trước khi tiếp tục.");
+            return;
+        }
+        context.Response.Redirect(PhienDangNhap.TrangDoiMatKhau);
+        return;
+    }
+    await next();
+});
+
 app.UseAuthorization();
 
 app.MapControllerRoute(

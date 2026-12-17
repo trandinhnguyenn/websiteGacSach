@@ -136,7 +136,11 @@
             <xsl:sort select="TenSach" />
             <tr>
               <td class="ma"><xsl:value-of select="@MaSach" /></td>
-              <td class="ten-sach"><xsl:value-of select="TenSach" /></td>
+              <td class="ten-sach">
+                <xsl:value-of select="TenSach" />
+                <!-- Thuộc tính TrangThai chỉ có mặt khi sách ngừng bán (không có = DangBan theo default trong Sach.xsd) -->
+                <xsl:if test="@TrangThai = 'NgungBan'"> <span class="phu">(ngừng bán)</span></xsl:if>
+              </td>
               <td><xsl:value-of select="TacGia" /></td>
               <td class="so"><xsl:value-of select="format-number(GiaBan, '#.##0', 'vn')" /></td>
               <td class="so">

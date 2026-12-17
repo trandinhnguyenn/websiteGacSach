@@ -11,10 +11,13 @@
     const nutThem = document.getElementById('nutThemGio');
     let sach = null;
 
-    function veTon(soLuongTon) {
+    function veTon(soLuongTon, ngungBan) {
         const o = document.getElementById('tonSach');
         o.className = 'chi-tiet__ton';
-        if (soLuongTon === 0) {
+        if (ngungBan) {
+            o.textContent = 'Cửa hàng đã ngừng kinh doanh sách này';
+            o.classList.add('het');
+        } else if (soLuongTon === 0) {
             o.textContent = 'Hết hàng';
             o.classList.add('het');
         } else if (soLuongTon <= 5) {
@@ -60,7 +63,8 @@
             const giam = phanTramGiam(s);
             document.getElementById('giaSach').innerHTML = giaBan(s)
                 + (giam > 0 ? ` <span class="nhan-giam nhan-giam--dong">−${giam}%</span>` : '');
-            veTon(s.soLuongTon);
+            const ngungBan = s.trangThai === 'NgungBan';
+            veTon(s.soLuongTon, ngungBan);
             veGioiThieu(s.moTa);
 
             document.getElementById('thongSoSach').innerHTML = `
@@ -74,11 +78,11 @@
                 <dt>Mã sách</dt><dd>${e(s.maSach)}</dd>`;
 
             if (formMua) {
-                const hetHang = s.soLuongTon === 0;
+                const hetHang = s.soLuongTon === 0 || ngungBan;
                 oSoLuong.max = Math.max(1, Math.min(99, s.soLuongTon));
                 oSoLuong.disabled = hetHang;
                 nutThem.disabled = hetHang;
-                nutThem.textContent = hetHang ? 'Hết hàng' : 'Thêm vào giỏ';
+                nutThem.textContent = ngungBan ? 'Ngừng kinh doanh' : hetHang ? 'Hết hàng' : 'Thêm vào giỏ';
                 document.querySelectorAll('[data-buoc]').forEach(b => { b.disabled = hetHang; });
             }
             document.getElementById('chiTietSach').setAttribute('aria-busy', 'false');

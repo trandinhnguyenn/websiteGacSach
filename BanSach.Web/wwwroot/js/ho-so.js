@@ -1,7 +1,9 @@
-// Hồ sơ: GET/PUT /api/taikhoan/hoso (chỉ khách), POST /api/taikhoan/doimatkhau (mọi tài khoản)
+// Hồ sơ: GET/PUT /api/taikhoan/hoso (chỉ khách), POST /api/taikhoan/doimatkhau (mọi tài khoản).
+// Trang /TaiKhoan/DoiMatKhau (đặt mật khẩu mới thay mật khẩu tạm) dùng chung phần đổi mật khẩu, đổi xong thì chuyển trang
+// theo data-sau-khi-doi của form
 (() => {
     'use strict';
-    const { api, thongBao, hienLoi, anLoi, theoDoiMatKhau } = BanSach;
+    const { api, thongBao, hienLoi, anLoi, theoDoiMatKhau, thongBaoTrangSau } = BanSach;
     const giaTri = id => document.getElementById(id).value;
 
     const formHoSo = document.getElementById('formHoSo');
@@ -34,6 +36,7 @@
 
     const formMatKhau = document.getElementById('formDoiMatKhau');
     const loiMatKhau = formMatKhau.querySelector('[data-khung-loi]');
+    const xongMatKhau = formMatKhau.querySelector('[data-khung-xong]');
     const oMatKhauMoi = document.getElementById('matKhauMoi');
     const kiemTraMatKhauMoi = theoDoiMatKhau(oMatKhauMoi, document.getElementById('quyTacMatKhau'), {
         layTenDangNhap: () => formMatKhau.dataset.tenDangNhap,
@@ -44,6 +47,7 @@
     formMatKhau.addEventListener('submit', async (su) => {
         su.preventDefault();
         anLoi(loiMatKhau);
+        xongMatKhau?.classList.add('d-none');
         const chuaDat = kiemTraMatKhauMoi();
         if (chuaDat.length) {
             hienLoi(loiMatKhau, { message: 'Mật khẩu mới chưa đạt yêu cầu', chiTiet: chuaDat });
@@ -58,11 +62,22 @@
                 method: 'POST',
                 body: { matKhauCu: giaTri('matKhauCu'), matKhauMoi: giaTri('matKhauMoi') }
             });
+            // Trang đặt mật khẩu mới (thay mật khẩu tạm): chuyển trang, thông báo hiện ở trang kế tiếp
+            if (formMatKhau.dataset.sauKhiDoi) {
+                thongBaoTrangSau('Đã đặt mật khẩu mới. Lần sau đăng nhập bằng mật khẩu này.');
+                location.href = formMatKhau.dataset.sauKhiDoi;
+                return;
+            }
             formMatKhau.reset();
             kiemTraMatKhauMoi();
             // Cookie mới không còn đánh dấu mật khẩu yếu: bỏ luôn thanh nhắc, khỏi chờ tải lại trang
             document.getElementById('nhacMatKhau')?.remove();
-            thongBao('Đã đổi mật khẩu. Các nơi khác đang đăng nhập tài khoản này đã bị đăng xuất.');
+            // Báo ngay trong form (không tự mất như toast) để chắc chắn người dùng thấy đã đổi xong
+            const gio = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', hour12: false });
+            xongMatKhau.innerHTML = `<strong>Đã đổi mật khẩu lúc ${gio}.</strong> Lần sau đăng nhập bằng mật khẩu mới. `
+                + 'Các máy và trình duyệt khác đang đăng nhập tài khoản này đã bị đăng xuất.';
+            xongMatKhau.classList.remove('d-none');
+            thongBao('Đã đổi mật khẩu');
         } catch (loi) {
             hienLoi(loiMatKhau, loi);
         }

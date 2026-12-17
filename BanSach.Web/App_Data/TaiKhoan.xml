@@ -7,8 +7,8 @@
   </TaiKhoan>
   <TaiKhoan MaTaiKhoan="TK002" VaiTro="KhachHang" MaKhachHang="KH001">
     <TenDangNhap>vanan</TenDangNhap>
-    <MatKhauHash>NvUJs3cQLuZKFubJpnNWDCPrxRQGGizyhHCaaufa33w=</MatKhauHash>
-    <Salt>+9RMR59HdW2C4zrAwzP44A==</Salt>
+    <MatKhauHash>UQNJ9LqS10dhXR7aMisJn6DciBSjffMiZo/xSUi0wJ8=</MatKhauHash>
+    <Salt>ylEkVXYkHfatOVw9aux88Q==</Salt>
   </TaiKhoan>
   <TaiKhoan MaTaiKhoan="TK003" VaiTro="KhachHang" MaKhachHang="KH002">
     <TenDangNhap>bichngoc</TenDangNhap>

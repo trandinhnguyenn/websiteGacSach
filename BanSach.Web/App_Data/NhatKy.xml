@@ -28,4 +28,46 @@
     <DoiTuong>DonHang</DoiTuong>
     <NoiDung>Đơn DH011: Chờ xác nhận → Đã xác nhận. Trừ kho: S013 35 → 34</NoiDung>
   </NhatKy>
+  <NhatKy MaNhatKy="NK005" MaTaiKhoan="TK002" MaDoiTuong="TK002">
+    <ThoiGian>2026-12-18T00:42:20</ThoiGian>
+    <TenDangNhap>vanan</TenDangNhap>
+    <HanhDong>DoiMatKhau</HanhDong>
+    <DoiTuong>TaiKhoan</DoiTuong>
+    <NoiDung>Đổi mật khẩu. Các phiên đăng nhập khác của tài khoản này bị đăng xuất</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK006" MaTaiKhoan="TK002" MaDoiTuong="DH012">
+    <ThoiGian>2026-12-18T00:46:34</ThoiGian>
+    <TenDangNhap>vanan</TenDangNhap>
+    <HanhDong>Them</HanhDong>
+    <DoiTuong>DonHang</DoiTuong>
+    <NoiDung>Khách đặt đơn DH012: 1 cuốn, 45.000 ₫, giao KV001 20.000 ₫</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK007" MaTaiKhoan="TK002" MaDoiTuong="DH012">
+    <ThoiGian>2026-12-18T00:46:42</ThoiGian>
+    <TenDangNhap>vanan</TenDangNhap>
+    <HanhDong>HuyDon</HanhDong>
+    <DoiTuong>DonHang</DoiTuong>
+    <NoiDung>Khách tự hủy đơn DH012 khi đơn còn Chờ xác nhận</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK008" MaTaiKhoan="TK001" MaDoiTuong="DH010">
+    <ThoiGian>2026-12-18T00:50:06</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>DoiTrangThai</HanhDong>
+    <DoiTuong>DonHang</DoiTuong>
+    <NoiDung>Đơn DH010: Chờ xác nhận → Đã xác nhận. Trừ kho: S016 1 → 0, S010 2 → 1</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK009" MaTaiKhoan="TK001" MaDoiTuong="TK002">
+    <ThoiGian>2026-12-18T00:53:45</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>DoiTrangThai</HanhDong>
+    <DoiTuong>TaiKhoan</DoiTuong>
+    <NoiDung>Khóa tài khoản vanan (khách KH001 Nguyễn Văn An). Lý do: test thử</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK010" MaTaiKhoan="TK001" MaDoiTuong="TK002">
+    <ThoiGian>2026-12-18T00:55:03</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>DoiTrangThai</HanhDong>
+    <DoiTuong>TaiKhoan</DoiTuong>
+    <NoiDung>Mở khóa tài khoản vanan (khách KH001 Nguyễn Văn An) (lý do khóa trước đó: test thử)</NoiDung>
+  </NhatKy>
 </DanhSachNhatKy>
