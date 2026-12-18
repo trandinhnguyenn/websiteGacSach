@@ -68,5 +68,10 @@ namespace BanSach.Web.Controllers
         {
             return View();
         }
+
+        public IActionResult ChuyenDoiSql()
+        {
+            return View();
+        }
     }
 }

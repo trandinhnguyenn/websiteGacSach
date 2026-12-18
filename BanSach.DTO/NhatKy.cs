@@ -8,7 +8,7 @@ namespace BanSach.DTO
         public string? MaDoiTuong { get; set; }                 // attribute, mã bản ghi bị tác động
         public DateTime ThoiGian { get; set; }
         public string TenDangNhap { get; set; } = string.Empty;
-        public string HanhDong { get; set; } = string.Empty;    // Them | Sua | Xoa | DoiTrangThai | HuyDon | NhapXml | DangKy | DoiMatKhau | HuyPhieu
+        public string HanhDong { get; set; } = string.Empty;    // Them | Sua | Xoa | DoiTrangThai | HuyDon | NhapXml | DangKy | DoiMatKhau | HuyPhieu | DongBoSql
         public string DoiTuong { get; set; } = string.Empty;    // TheLoai | Sach | KhachHang | DonHang | DuLieu | TaiKhoan | DanhGia | KhuyenMai | PhiGiaoHang | PhieuNhap
         public string NoiDung { get; set; } = string.Empty;
     }
@@ -25,6 +25,7 @@ namespace BanSach.DTO
         public const string DangKy = "DangKy";
         public const string DoiMatKhau = "DoiMatKhau";
         public const string HuyPhieu = "HuyPhieu";
+        public const string DongBoSql = "DongBoSql";       // chuyển dữ liệu XML <-> SQL Server (ghi đè một phía)
     }
 
     public static class DoiTuongNhatKy

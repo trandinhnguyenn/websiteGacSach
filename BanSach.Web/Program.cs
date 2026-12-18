@@ -39,6 +39,11 @@ builder.Services.AddSingleton<PhieuNhapBLL>();
 builder.Services.AddSingleton<DonHangBLL>();
 builder.Services.AddSingleton<DuLieuBLL>();
 builder.Services.AddSingleton<DanhGiaBLL>();
+// Chuyển dữ liệu XML <-> SQL Server: chuỗi kết nối trong appsettings.json (ConnectionStrings:SqlServer)
+builder.Services.AddSingleton(new SqlServerDAL(
+    builder.Configuration.GetConnectionString("SqlServer")
+    ?? @"Server=.\DNGUYEN;Database=GacSach;Trusted_Connection=True;TrustServerCertificate=True"));
+builder.Services.AddSingleton<ChuyenDoiSqlBLL>();
 // Báo cáo XSLT: file .xslt để trong thư mục Xslt cạnh App_Data
 builder.Services.AddSingleton(sp => new BaoCaoBLL(
     sp.GetRequiredService<XmlStore>(),

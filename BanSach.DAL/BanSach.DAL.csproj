@@ -11,4 +11,9 @@
     <ProjectReference Include="..\BanSach.DTO\BanSach.DTO.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Kết nối SQL Server cho phần chuyển đổi XML <-> SQL -->
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="5.2.2" />
+  </ItemGroup>
+
 </Project>

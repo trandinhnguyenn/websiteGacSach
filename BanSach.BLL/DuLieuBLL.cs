@@ -303,7 +303,7 @@ namespace BanSach.BLL
 
         // Quy tắc trong cùng một bản ghi mà XSD 1.0 không viết được: số kiểm tra ISBN, giá gốc > giá bán,
         // ngày kết thúc khuyến mãi >= ngày bắt đầu...
-        private static List<string> KiemTraQuyTac(string tenFile, XDocument sauKhiNhap)
+        internal static List<string> KiemTraQuyTac(string tenFile, XDocument sauKhiNhap)
         {
             var loi = new List<string>();
             if (tenFile == "KhuyenMai.xml")

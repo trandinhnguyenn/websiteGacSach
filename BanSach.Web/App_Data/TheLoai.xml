@@ -20,4 +20,8 @@
     <TenTheLoai>Công nghệ thông tin</TenTheLoai>
     <MoTa>Sách lập trình và khoa học máy tính</MoTa>
   </TheLoai>
+  <TheLoai MaTheLoai="TL006">
+    <TenTheLoai>Test thêm thể loại</TenTheLoai>
+    <MoTa>test</MoTa>
+  </TheLoai>
 </DanhSachTheLoai>

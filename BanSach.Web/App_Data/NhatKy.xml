@@ -70,4 +70,326 @@
     <DoiTuong>TaiKhoan</DoiTuong>
     <NoiDung>Mở khóa tài khoản vanan (khách KH001 Nguyễn Văn An) (lý do khóa trước đó: test thử)</NoiDung>
   </NhatKy>
+  <NhatKy MaNhatKy="NK011" MaTaiKhoan="TK002" MaDoiTuong="DH013">
+    <ThoiGian>2026-12-18T06:53:33</ThoiGian>
+    <TenDangNhap>vanan</TenDangNhap>
+    <HanhDong>Them</HanhDong>
+    <DoiTuong>DonHang</DoiTuong>
+    <NoiDung>Khách đặt đơn DH013: 2 cuốn, 191.000 ₫ (mã CHAOBANMOI giảm 19.000 ₫), giao KV001 20.000 ₫</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK012" MaTaiKhoan="TK001" MaDoiTuong="TL006">
+    <ThoiGian>2026-12-18T06:54:45</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>Them</HanhDong>
+    <DoiTuong>TheLoai</DoiTuong>
+    <NoiDung>Thêm thể loại "Truyện tranh"</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK013" MaTaiKhoan="TK001" MaDoiTuong="TL006">
+    <ThoiGian>2026-12-18T06:55:05</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>Sua</HanhDong>
+    <DoiTuong>TheLoai</DoiTuong>
+    <NoiDung>Sửa thể loại TL006: TenTheLoai: Truyện tranh → Truyện tranh - Manga</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK014" MaTaiKhoan="TK001" MaDoiTuong="TL006">
+    <ThoiGian>2026-12-18T06:55:22</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>Xoa</HanhDong>
+    <DoiTuong>TheLoai</DoiTuong>
+    <NoiDung>Xóa thể loại "Truyện tranh - Manga"</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK015" MaTaiKhoan="TK001" MaDoiTuong="DH013">
+    <ThoiGian>2026-12-18T06:55:45</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>DoiTrangThai</HanhDong>
+    <DoiTuong>DonHang</DoiTuong>
+    <NoiDung>Đơn DH013: Chờ xác nhận → Đã xác nhận. Trừ kho: S002 18 → 17, S012 30 → 29</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK016" MaTaiKhoan="TK001" MaDoiTuong="DH013">
+    <ThoiGian>2026-12-18T06:55:54</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>DoiTrangThai</HanhDong>
+    <DoiTuong>DonHang</DoiTuong>
+    <NoiDung>Đơn DH013: Đã xác nhận → Đang giao</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK017" MaTaiKhoan="TK001" MaDoiTuong="DH013">
+    <ThoiGian>2026-12-18T06:56:04</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>DoiTrangThai</HanhDong>
+    <DoiTuong>DonHang</DoiTuong>
+    <NoiDung>Đơn DH013: Đang giao → Hoàn thành</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK018" MaTaiKhoan="TK001" MaDoiTuong="DH011">
+    <ThoiGian>2026-12-18T06:56:36</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>HuyDon</HanhDong>
+    <DoiTuong>DonHang</DoiTuong>
+    <NoiDung>Đơn DH011: Đã xác nhận → Đã hủy. Lý do: Khách gọi điện báo không cần nữa. Hoàn kho: S013 34 → 35</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK019" MaTaiKhoan="TK001" MaDoiTuong="PN006">
+    <ThoiGian>2026-12-18T06:57:48</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>Them</HanhDong>
+    <DoiTuong>PhieuNhap</DoiTuong>
+    <NoiDung>Nhập kho PN006 từ Tổng kho sách thiếu nhi Hòa Bình, 500.000 ₫. Kho: S016 0 → 10</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK020" MaTaiKhoan="TK001" MaDoiTuong="TK004">
+    <ThoiGian>2026-12-18T06:58:18</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>DoiTrangThai</HanhDong>
+    <DoiTuong>TaiKhoan</DoiTuong>
+    <NoiDung>Khóa tài khoản hoangminh (khách KH003 Lê Hoàng Minh). Lý do: Nhiều lần đặt hàng nhưng không nhận hàng</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK021" MaTaiKhoan="TK001" MaDoiTuong="TK004">
+    <ThoiGian>2026-12-18T06:58:30</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>DoiTrangThai</HanhDong>
+    <DoiTuong>TaiKhoan</DoiTuong>
+    <NoiDung>Mở khóa tài khoản hoangminh (khách KH003 Lê Hoàng Minh) (lý do khóa trước đó: Nhiều lần đặt hàng nhưng không nhận hàng)</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK022" MaTaiKhoan="TK002" MaDoiTuong="DH014">
+    <ThoiGian>2026-12-18T07:12:45</ThoiGian>
+    <TenDangNhap>vanan</TenDangNhap>
+    <HanhDong>Them</HanhDong>
+    <DoiTuong>DonHang</DoiTuong>
+    <NoiDung>Khách đặt đơn DH014: 2 cuốn, 210.000 ₫, giao KV001 20.000 ₫</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK023" MaTaiKhoan="TK001" MaDoiTuong="TL006">
+    <ThoiGian>2026-12-18T07:14:16</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>Them</HanhDong>
+    <DoiTuong>TheLoai</DoiTuong>
+    <NoiDung>Thêm thể loại "Truyện tranh"</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK024" MaTaiKhoan="TK001" MaDoiTuong="TL006">
+    <ThoiGian>2026-12-18T07:14:43</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>Sua</HanhDong>
+    <DoiTuong>TheLoai</DoiTuong>
+    <NoiDung>Sửa thể loại TL006: TenTheLoai: Truyện tranh → Truyện tranh - Manga</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK025" MaTaiKhoan="TK001" MaDoiTuong="TL006">
+    <ThoiGian>2026-12-18T07:17:18</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>Xoa</HanhDong>
+    <DoiTuong>TheLoai</DoiTuong>
+    <NoiDung>Xóa thể loại "Truyện tranh - Manga"</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK026" MaTaiKhoan="TK002" MaDoiTuong="DH015">
+    <ThoiGian>2026-12-18T07:37:24</ThoiGian>
+    <TenDangNhap>vanan</TenDangNhap>
+    <HanhDong>Them</HanhDong>
+    <DoiTuong>DonHang</DoiTuong>
+    <NoiDung>Khách đặt đơn DH015: 2 cuốn, 210.000 ₫, giao KV001 20.000 ₫</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK027" MaTaiKhoan="TK001" MaDoiTuong="TL006">
+    <ThoiGian>2026-12-18T07:38:27</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>Them</HanhDong>
+    <DoiTuong>TheLoai</DoiTuong>
+    <NoiDung>Thêm thể loại "Truyện tranh"</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK028" MaTaiKhoan="TK001" MaDoiTuong="TL006">
+    <ThoiGian>2026-12-18T07:38:51</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>Sua</HanhDong>
+    <DoiTuong>TheLoai</DoiTuong>
+    <NoiDung>Sửa thể loại TL006: TenTheLoai: Truyện tranh → Truyện tranh - Manga</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK029" MaTaiKhoan="TK001" MaDoiTuong="TL006">
+    <ThoiGian>2026-12-18T07:39:00</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>Xoa</HanhDong>
+    <DoiTuong>TheLoai</DoiTuong>
+    <NoiDung>Xóa thể loại "Truyện tranh - Manga"</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK030" MaTaiKhoan="TK001" MaDoiTuong="DH015">
+    <ThoiGian>2026-12-18T07:39:20</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>DoiTrangThai</HanhDong>
+    <DoiTuong>DonHang</DoiTuong>
+    <NoiDung>Đơn DH015: Chờ xác nhận → Đã xác nhận. Trừ kho: S002 17 → 16, S012 29 → 28</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK031" MaTaiKhoan="TK001" MaDoiTuong="DH015">
+    <ThoiGian>2026-12-18T07:39:30</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>DoiTrangThai</HanhDong>
+    <DoiTuong>DonHang</DoiTuong>
+    <NoiDung>Đơn DH015: Đã xác nhận → Đang giao</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK032" MaTaiKhoan="TK001" MaDoiTuong="DH015">
+    <ThoiGian>2026-12-18T07:39:39</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>DoiTrangThai</HanhDong>
+    <DoiTuong>DonHang</DoiTuong>
+    <NoiDung>Đơn DH015: Đang giao → Hoàn thành</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK033" MaTaiKhoan="TK001" MaDoiTuong="DH014">
+    <ThoiGian>2026-12-18T07:40:10</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>HuyDon</HanhDong>
+    <DoiTuong>DonHang</DoiTuong>
+    <NoiDung>Đơn DH014: Chờ xác nhận → Đã hủy. Lý do: Khách gọi điện báo đặt trùng đơn</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK034" MaTaiKhoan="TK001" MaDoiTuong="PN007">
+    <ThoiGian>2026-12-18T07:41:01</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>Them</HanhDong>
+    <DoiTuong>PhieuNhap</DoiTuong>
+    <NoiDung>Nhập kho PN007 từ Công ty Phát hành sách Miền Trung, 650.000 ₫. Kho: S010 1 → 11</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK035" MaTaiKhoan="TK001" MaDoiTuong="TK004">
+    <ThoiGian>2026-12-18T07:41:28</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>DoiTrangThai</HanhDong>
+    <DoiTuong>TaiKhoan</DoiTuong>
+    <NoiDung>Khóa tài khoản hoangminh (khách KH003 Lê Hoàng Minh). Lý do: Nhiều lần đặt hàng nhưng không nhận hàng</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK036" MaTaiKhoan="TK001" MaDoiTuong="TK004">
+    <ThoiGian>2026-12-18T07:41:40</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>DoiTrangThai</HanhDong>
+    <DoiTuong>TaiKhoan</DoiTuong>
+    <NoiDung>Mở khóa tài khoản hoangminh (khách KH003 Lê Hoàng Minh) (lý do khóa trước đó: Nhiều lần đặt hàng nhưng không nhận hàng)</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK037" MaTaiKhoan="TK002" MaDoiTuong="DH016">
+    <ThoiGian>2026-12-18T07:51:03</ThoiGian>
+    <TenDangNhap>vanan</TenDangNhap>
+    <HanhDong>Them</HanhDong>
+    <DoiTuong>DonHang</DoiTuong>
+    <NoiDung>Khách đặt đơn DH016: 2 cuốn, 210.000 ₫, giao KV001 20.000 ₫</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK038" MaTaiKhoan="TK001" MaDoiTuong="TL006">
+    <ThoiGian>2026-12-18T07:52:08</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>Them</HanhDong>
+    <DoiTuong>TheLoai</DoiTuong>
+    <NoiDung>Thêm thể loại "Truyện tranh"</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK039" MaTaiKhoan="TK001" MaDoiTuong="TL006">
+    <ThoiGian>2026-12-18T07:52:28</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>Sua</HanhDong>
+    <DoiTuong>TheLoai</DoiTuong>
+    <NoiDung>Sửa thể loại TL006: TenTheLoai: Truyện tranh → Truyện tranh - Manga</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK040" MaTaiKhoan="TK001" MaDoiTuong="TL006">
+    <ThoiGian>2026-12-18T07:52:38</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>Xoa</HanhDong>
+    <DoiTuong>TheLoai</DoiTuong>
+    <NoiDung>Xóa thể loại "Truyện tranh - Manga"</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK041" MaTaiKhoan="TK001" MaDoiTuong="DH016">
+    <ThoiGian>2026-12-18T07:52:58</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>DoiTrangThai</HanhDong>
+    <DoiTuong>DonHang</DoiTuong>
+    <NoiDung>Đơn DH016: Chờ xác nhận → Đã xác nhận. Trừ kho: S002 16 → 15, S012 28 → 27</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK042" MaTaiKhoan="TK001" MaDoiTuong="DH016">
+    <ThoiGian>2026-12-18T07:53:08</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>DoiTrangThai</HanhDong>
+    <DoiTuong>DonHang</DoiTuong>
+    <NoiDung>Đơn DH016: Đã xác nhận → Đang giao</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK043" MaTaiKhoan="TK001" MaDoiTuong="DH016">
+    <ThoiGian>2026-12-18T07:53:17</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>DoiTrangThai</HanhDong>
+    <DoiTuong>DonHang</DoiTuong>
+    <NoiDung>Đơn DH016: Đang giao → Hoàn thành</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK044" MaTaiKhoan="TK001" MaDoiTuong="DH010">
+    <ThoiGian>2026-12-18T07:53:53</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>HuyDon</HanhDong>
+    <DoiTuong>DonHang</DoiTuong>
+    <NoiDung>Đơn DH010: Đã xác nhận → Đã hủy. Lý do: Khách gọi điện báo không cần nữa. Hoàn kho: S016 10 → 11, S010 11 → 12</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK045" MaTaiKhoan="TK001" MaDoiTuong="PN008">
+    <ThoiGian>2026-12-18T07:54:40</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>Them</HanhDong>
+    <DoiTuong>PhieuNhap</DoiTuong>
+    <NoiDung>Nhập kho PN008 từ Công ty Sách Công nghệ Bách Khoa, 1.390.000 ₫. Kho: S018 5 → 15</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK046" MaTaiKhoan="TK001" MaDoiTuong="TK004">
+    <ThoiGian>2026-12-18T07:55:01</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>DoiTrangThai</HanhDong>
+    <DoiTuong>TaiKhoan</DoiTuong>
+    <NoiDung>Khóa tài khoản hoangminh (khách KH003 Lê Hoàng Minh). Lý do: Nhiều lần đặt hàng nhưng không nhận hàng</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK047" MaTaiKhoan="TK001" MaDoiTuong="TK004">
+    <ThoiGian>2026-12-18T07:55:14</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>DoiTrangThai</HanhDong>
+    <DoiTuong>TaiKhoan</DoiTuong>
+    <NoiDung>Mở khóa tài khoản hoangminh (khách KH003 Lê Hoàng Minh) (lý do khóa trước đó: Nhiều lần đặt hàng nhưng không nhận hàng)</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK048" MaTaiKhoan="TK002" MaDoiTuong="DH017">
+    <ThoiGian>2026-12-18T08:11:34</ThoiGian>
+    <TenDangNhap>vanan</TenDangNhap>
+    <HanhDong>Them</HanhDong>
+    <DoiTuong>DonHang</DoiTuong>
+    <NoiDung>Khách đặt đơn DH017: 1 cuốn, 269.000 ₫, giao KV003 30.000 ₫</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK049" MaTaiKhoan="TK001" MaDoiTuong="DH017">
+    <ThoiGian>2026-12-18T08:12:24</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>DoiTrangThai</HanhDong>
+    <DoiTuong>DonHang</DoiTuong>
+    <NoiDung>Đơn DH017: Chờ xác nhận → Đã xác nhận. Trừ kho: S017 8 → 7</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK050" MaTaiKhoan="TK001" MaDoiTuong="DH017">
+    <ThoiGian>2026-12-18T08:12:26</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>DoiTrangThai</HanhDong>
+    <DoiTuong>DonHang</DoiTuong>
+    <NoiDung>Đơn DH017: Đã xác nhận → Đang giao</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK051" MaTaiKhoan="TK001" MaDoiTuong="TL006">
+    <ThoiGian>2026-12-18T08:12:51</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>Them</HanhDong>
+    <DoiTuong>TheLoai</DoiTuong>
+    <NoiDung>Thêm thể loại "Test thêm thể loại"</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK052" MaTaiKhoan="TK001" MaDoiTuong="S021">
+    <ThoiGian>2026-12-18T08:13:53</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>Them</HanhDong>
+    <DoiTuong>Sach</DoiTuong>
+    <NoiDung>Thêm sách "Test thêm sách" - giá 120000, tồn 15</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK053" MaTaiKhoan="TK001" MaDoiTuong="S021">
+    <ThoiGian>2026-12-18T08:14:07</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>DoiTrangThai</HanhDong>
+    <DoiTuong>Sach</DoiTuong>
+    <NoiDung>Ngừng bán sách "Test thêm sách" (tồn kho 15 giữ nguyên)</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK054" MaTaiKhoan="TK001" MaDoiTuong="PN009">
+    <ThoiGian>2026-12-18T08:14:37</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>Them</HanhDong>
+    <DoiTuong>PhieuNhap</DoiTuong>
+    <NoiDung>Nhập kho PN009 từ Công ty Sách Công nghệ Bách Khoa, 329.000 ₫. Kho: S002 15 → 16, S013 35 → 41</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK055" MaTaiKhoan="TK001">
+    <ThoiGian>2026-12-18T11:08:16</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>DongBoSql</HanhDong>
+    <DoiTuong>DuLieu</DoiTuong>
+    <NoiDung>Ghi XML vào SQL Server (.\DNGUYEN/GacSach): xóa và nạp lại 16 bảng, 286 dòng</NoiDung>
+  </NhatKy>
+  <NhatKy MaNhatKy="NK056" MaTaiKhoan="TK001">
+    <ThoiGian>2026-12-18T11:17:37</ThoiGian>
+    <TenDangNhap>admin</TenDangNhap>
+    <HanhDong>DongBoSql</HanhDong>
+    <DoiTuong>DuLieu</DoiTuong>
+    <NoiDung>Ghi XML vào SQL Server (.\DNGUYEN/GacSach): xóa và nạp lại 16 bảng, 287 dòng</NoiDung>
+  </NhatKy>
 </DanhSachNhatKy>

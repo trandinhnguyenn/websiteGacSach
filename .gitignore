@@ -12,6 +12,10 @@ obj/
 # File tạm và bản sao lưu XmlStore tự sinh khi ghi dữ liệu
 **/App_Data/*.tmp
 **/App_Data/*.bak
+
+# Bản xuất từ SQL Server để đối chiếu và bản sao lưu trước khi khởi tạo XML từ SQL (trang XML <-> SQL)
+**/App_Data/KiemTra/
+**/App_Data/SaoLuu/
 *.tmp
 
 # Cấu hình công cụ Claude Code (chỉ dùng trên máy này)

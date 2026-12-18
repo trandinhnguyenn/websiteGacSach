@@ -1204,6 +1204,75 @@ a:hover {
     color: #6B4A00;
 }
 
+/* ---------- XML <-> SQL Server ---------- */
+.trang-thai-sql {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem 1.25rem;
+    padding: .6rem .9rem;
+    border: 1px solid var(--ke);
+    border-radius: var(--bo-goc);
+    font-size: .875rem;
+}
+
+.the-sql {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    height: 100%;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--ke);
+    border-radius: var(--bo-goc);
+}
+
+/* Thẻ ghi đè dữ liệu: viền trái đỏ để phân biệt với thẻ chỉ đọc */
+.the-sql--ghi-de {
+    border-left: 3px solid var(--do);
+}
+
+.the-sql__ten {
+    font-weight: 700;
+}
+
+.the-sql__mo-ta {
+    font-size: .8125rem;
+    color: var(--chu-phu);
+    line-height: 1.45;
+}
+
+.the-sql .btn {
+    margin-top: .15rem;
+}
+
+.ket-qua-sql {
+    padding: .85rem 1rem;
+    border-radius: var(--bo-goc);
+    background: var(--giay);
+}
+
+.ket-qua-sql__tieu-de {
+    margin-bottom: .6rem;
+    font-weight: 700;
+}
+
+.ket-qua-sql .table {
+    background: transparent;
+}
+
+.ds-lech {
+    margin: .3rem 0 0;
+    padding-left: 1rem;
+    font-size: .75rem;
+    color: var(--chu-phu);
+}
+
+.ma-xpath {
+    font-size: .75rem;
+    color: var(--chu-phu);
+    word-break: break-all;
+}
+
 /* Ảnh bìa trong bảng / form */
 .anh-bia-nho {
     width: 40px;

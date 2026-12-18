@@ -102,4 +102,51 @@
       <GiaNhap>56000</GiaNhap>
     </ChiTiet>
   </PhieuNhap>
+  <PhieuNhap MaPhieuNhap="PN006">
+    <NgayNhap>2026-12-18T06:57:48</NgayNhap>
+    <NhaCungCap>Tổng kho sách thiếu nhi Hòa Bình</NhaCungCap>
+    <NguoiLap>admin</NguoiLap>
+    <GhiChu>Nhập bổ sung sách đang hết hàng</GhiChu>
+    <TrangThai>DaNhap</TrangThai>
+    <ChiTiet MaSach="S016">
+      <SoLuong>10</SoLuong>
+      <GiaNhap>50000</GiaNhap>
+    </ChiTiet>
+  </PhieuNhap>
+  <PhieuNhap MaPhieuNhap="PN007">
+    <NgayNhap>2026-12-18T07:41:01</NgayNhap>
+    <NhaCungCap>Công ty Phát hành sách Miền Trung</NhaCungCap>
+    <NguoiLap>admin</NguoiLap>
+    <GhiChu>Nhập bổ sung sách sắp hết</GhiChu>
+    <TrangThai>DaNhap</TrangThai>
+    <ChiTiet MaSach="S010">
+      <SoLuong>10</SoLuong>
+      <GiaNhap>65000</GiaNhap>
+    </ChiTiet>
+  </PhieuNhap>
+  <PhieuNhap MaPhieuNhap="PN008">
+    <NgayNhap>2026-12-18T07:54:40</NgayNhap>
+    <NhaCungCap>Công ty Sách Công nghệ Bách Khoa</NhaCungCap>
+    <NguoiLap>admin</NguoiLap>
+    <GhiChu>Nhập bổ sung sách sắp hết</GhiChu>
+    <TrangThai>DaNhap</TrangThai>
+    <ChiTiet MaSach="S018">
+      <SoLuong>10</SoLuong>
+      <GiaNhap>139000</GiaNhap>
+    </ChiTiet>
+  </PhieuNhap>
+  <PhieuNhap MaPhieuNhap="PN009">
+    <NgayNhap>2026-12-18T08:14:37</NgayNhap>
+    <NhaCungCap>Công ty Sách Công nghệ Bách Khoa</NhaCungCap>
+    <NguoiLap>admin</NguoiLap>
+    <TrangThai>DaNhap</TrangThai>
+    <ChiTiet MaSach="S002">
+      <SoLuong>1</SoLuong>
+      <GiaNhap>77000</GiaNhap>
+    </ChiTiet>
+    <ChiTiet MaSach="S013">
+      <SoLuong>6</SoLuong>
+      <GiaNhap>42000</GiaNhap>
+    </ChiTiet>
+  </PhieuNhap>
 </DanhSachPhieuNhap>

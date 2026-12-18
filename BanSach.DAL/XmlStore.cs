@@ -160,6 +160,94 @@ namespace BanSach.DAL
             }
         }
 
+        // ===== Bản sao trong thư mục con của App_Data (KiemTra/<thời điểm>, SaoLuu/<thời điểm>) =====
+        // Dùng cho phần chuyển đổi XML <-> SQL Server. Không đụng tới file XML đang chạy.
+
+        private string DuongDanCon(string thuMucCon, string? tenFile = null)
+        {
+            var duongDan = Path.GetFullPath(tenFile == null
+                ? Path.Combine(_thuMuc, thuMucCon)
+                : Path.Combine(_thuMuc, thuMucCon, tenFile));
+            var goc = Path.GetFullPath(_thuMuc) + Path.DirectorySeparatorChar;
+            if (!duongDan.StartsWith(goc, StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException("Đường dẫn nằm ngoài App_Data");
+            }
+            return duongDan;
+        }
+
+        // Ghi một file vào thư mục con (không kiểm tra XSD, không đè file đang chạy)
+        public void GhiBanSao(XDocument doc, string thuMucCon, string tenFile)
+        {
+            var duongDan = DuongDanCon(thuMucCon, tenFile);
+            Directory.CreateDirectory(Path.GetDirectoryName(duongDan)!);
+            var caiDatGhi = new XmlWriterSettings
+            {
+                Indent = true,
+                IndentChars = "  ",
+                Encoding = new UTF8Encoding(false)
+            };
+            using (var writer = XmlWriter.Create(duongDan, caiDatGhi))
+            {
+                doc.Save(writer);
+            }
+        }
+
+        public XDocument DocBanSao(string thuMucCon, string tenFile)
+        {
+            using (var reader = XmlReader.Create(DuongDanCon(thuMucCon, tenFile), CaiDatDocAnToan()))
+            {
+                return XDocument.Load(reader);
+            }
+        }
+
+        public bool CoBanSao(string thuMucCon, string tenFile) => File.Exists(DuongDanCon(thuMucCon, tenFile));
+
+        // Các thư mục con trực tiếp của App_Data/<thuMucCha> (tên thư mục + số file .xml bên trong)
+        public List<(string Ten, int SoFile)> LietKeThuMucCon(string thuMucCha)
+        {
+            var thuMuc = DuongDanCon(thuMucCha);
+            if (!Directory.Exists(thuMuc))
+            {
+                return new List<(string, int)>();
+            }
+            return Directory.GetDirectories(thuMuc)
+                .Select(d => (Path.GetFileName(d), Directory.GetFiles(d, "*.xml").Length))
+                .ToList();
+        }
+
+        // Chép các file đang chạy sang App_Data/<thuMucCon> (sao lưu trước khi ghi đè)
+        public void SaoLuu(IEnumerable<string> tenFiles, string thuMucCon)
+        {
+            lock (Khoa)
+            {
+                Directory.CreateDirectory(DuongDanCon(thuMucCon));
+                foreach (var tenFile in tenFiles)
+                {
+                    if (File.Exists(DuongDan(tenFile)))
+                    {
+                        File.Copy(DuongDan(tenFile), DuongDanCon(thuMucCon, tenFile), true);
+                    }
+                }
+            }
+        }
+
+        // Chép ngược bản sao lưu về chỗ file đang chạy (dùng khi ghi đè hỏng giữa chừng)
+        public void KhoiPhuc(IEnumerable<string> tenFiles, string thuMucCon)
+        {
+            lock (Khoa)
+            {
+                foreach (var tenFile in tenFiles)
+                {
+                    var banSao = DuongDanCon(thuMucCon, tenFile);
+                    if (File.Exists(banSao))
+                    {
+                        File.Copy(banSao, DuongDan(tenFile), true);
+                    }
+                }
+            }
+        }
+
         // Sinh mã mới: lấy số lớn nhất hiện có + 1 (TL005 -> TL006). Gọi bên trong lock để không trùng mã.
         public static string TaoMaMoi(XDocument doc, string tenPhanTu, string tenThuocTinh, string tienTo)
         {

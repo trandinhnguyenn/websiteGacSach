@@ -32,6 +32,7 @@
       <xs:enumeration value="DangKy" />
       <xs:enumeration value="DoiMatKhau" />
       <xs:enumeration value="HuyPhieu" />
+      <xs:enumeration value="DongBoSql" />
     </xs:restriction>
   </xs:simpleType>
 

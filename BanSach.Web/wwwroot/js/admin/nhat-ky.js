@@ -12,7 +12,8 @@
         NhapXml: ['Nhập XML', 'den'],
         DangKy: ['Đăng ký', 'cham'],
         DoiMatKhau: ['Đổi mật khẩu', 'vang'],
-        HuyPhieu: ['Hủy phiếu', 'vang']
+        HuyPhieu: ['Hủy phiếu', 'vang'],
+        DongBoSql: ['Đồng bộ SQL', 'den']
     };
     const TEN_DOI_TUONG = {
         TheLoai: 'Thể loại', Sach: 'Sách', KhachHang: 'Khách hàng', DonHang: 'Đơn hàng', DuLieu: 'Dữ liệu', TaiKhoan: 'Tài khoản', DanhGia: 'Đánh giá', KhuyenMai: 'Khuyến mãi', PhiGiaoHang: 'Phí giao hàng', PhieuNhap: 'Nhập hàng'

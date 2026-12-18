@@ -152,7 +152,7 @@
   </DonHang>
   <DonHang MaDonHang="DH010" MaKhachHang="KH002">
     <NgayDat>2026-10-24T15:50:00</NgayDat>
-    <TrangThai>DaXacNhan</TrangThai>
+    <TrangThai>DaHuy</TrangThai>
     <NguoiNhan>Trần Thị Bích Ngọc</NguoiNhan>
     <SoDienThoai>0935234567</SoDienThoai>
     <DiaChiGiao>45 Lê Duẩn, P. Thanh Khê, TP. Đà Nẵng</DiaChiGiao>
@@ -167,11 +167,12 @@
     </ChiTiet>
     <LichSu>
       <Buoc TrangThai="DaXacNhan" ThoiGian="2026-12-18T00:50:06" MaTaiKhoan="TK001"></Buoc>
+      <Buoc TrangThai="DaHuy" ThoiGian="2026-12-18T07:53:53" MaTaiKhoan="TK001">Khách gọi điện báo không cần nữa</Buoc>
     </LichSu>
   </DonHang>
   <DonHang MaDonHang="DH011" MaKhachHang="KH001">
     <NgayDat>2026-11-10T23:57:20</NgayDat>
-    <TrangThai>DaXacNhan</TrangThai>
+    <TrangThai>DaHuy</TrangThai>
     <NguoiNhan>Nguyễn Văn An</NguoiNhan>
     <SoDienThoai>0905123456</SoDienThoai>
     <DiaChiGiao>12 Nguyễn Văn Linh, P. Hải Châu, TP. Đà Nẵng</DiaChiGiao>
@@ -180,6 +181,9 @@
       <SoLuong>1</SoLuong>
       <DonGia>60000</DonGia>
     </ChiTiet>
+    <LichSu>
+      <Buoc TrangThai="DaHuy" ThoiGian="2026-12-18T06:56:36" MaTaiKhoan="TK001">Khách gọi điện báo không cần nữa</Buoc>
+    </LichSu>
   </DonHang>
   <DonHang MaDonHang="DH012" MaKhachHang="KH001">
     <NgayDat>2026-12-18T00:46:33</NgayDat>
@@ -195,6 +199,114 @@
     <LichSu>
       <Buoc TrangThai="ChoXacNhan" ThoiGian="2026-12-18T00:46:33" MaTaiKhoan="TK002"></Buoc>
       <Buoc TrangThai="DaHuy" ThoiGian="2026-12-18T00:46:42" MaTaiKhoan="TK002">Khách tự hủy khi đơn còn chờ xác nhận</Buoc>
+    </LichSu>
+  </DonHang>
+  <DonHang MaDonHang="DH013" MaKhachHang="KH001">
+    <NgayDat>2026-12-18T06:53:33</NgayDat>
+    <TrangThai>HoanThanh</TrangThai>
+    <NguoiNhan>Nguyễn Văn An</NguoiNhan>
+    <SoDienThoai>0905123456</SoDienThoai>
+    <DiaChiGiao>12 Nguyễn Văn Linh, P. Hải Châu, Đà Nẵng</DiaChiGiao>
+    <GhiChu>Giao giờ hành chính, gọi trước khi giao</GhiChu>
+    <GiamGia MaKhuyenMai="CHAOBANMOI">19000</GiamGia>
+    <PhiGiao MaKhuVuc="KV001">20000</PhiGiao>
+    <ChiTiet MaSach="S002">
+      <SoLuong>1</SoLuong>
+      <DonGia>110000</DonGia>
+    </ChiTiet>
+    <ChiTiet MaSach="S012">
+      <SoLuong>1</SoLuong>
+      <DonGia>80000</DonGia>
+    </ChiTiet>
+    <LichSu>
+      <Buoc TrangThai="ChoXacNhan" ThoiGian="2026-12-18T06:53:33" MaTaiKhoan="TK002"></Buoc>
+      <Buoc TrangThai="DaXacNhan" ThoiGian="2026-12-18T06:55:45" MaTaiKhoan="TK001"></Buoc>
+      <Buoc TrangThai="DangGiao" ThoiGian="2026-12-18T06:55:54" MaTaiKhoan="TK001"></Buoc>
+      <Buoc TrangThai="HoanThanh" ThoiGian="2026-12-18T06:56:04" MaTaiKhoan="TK001"></Buoc>
+    </LichSu>
+  </DonHang>
+  <DonHang MaDonHang="DH014" MaKhachHang="KH001">
+    <NgayDat>2026-12-18T07:12:45</NgayDat>
+    <TrangThai>DaHuy</TrangThai>
+    <NguoiNhan>Nguyễn Văn An</NguoiNhan>
+    <SoDienThoai>0905123456</SoDienThoai>
+    <DiaChiGiao>12 Nguyễn Văn Linh, P. Hải Châu, Đà Nẵng</DiaChiGiao>
+    <GhiChu>Giao giờ hành chính, gọi trước khi giao</GhiChu>
+    <PhiGiao MaKhuVuc="KV001">20000</PhiGiao>
+    <ChiTiet MaSach="S002">
+      <SoLuong>1</SoLuong>
+      <DonGia>110000</DonGia>
+    </ChiTiet>
+    <ChiTiet MaSach="S012">
+      <SoLuong>1</SoLuong>
+      <DonGia>80000</DonGia>
+    </ChiTiet>
+    <LichSu>
+      <Buoc TrangThai="ChoXacNhan" ThoiGian="2026-12-18T07:12:45" MaTaiKhoan="TK002"></Buoc>
+      <Buoc TrangThai="DaHuy" ThoiGian="2026-12-18T07:40:10" MaTaiKhoan="TK001">Khách gọi điện báo đặt trùng đơn</Buoc>
+    </LichSu>
+  </DonHang>
+  <DonHang MaDonHang="DH015" MaKhachHang="KH001">
+    <NgayDat>2026-12-18T07:37:24</NgayDat>
+    <TrangThai>HoanThanh</TrangThai>
+    <NguoiNhan>Nguyễn Văn An</NguoiNhan>
+    <SoDienThoai>0905123456</SoDienThoai>
+    <DiaChiGiao>12 Nguyễn Văn Linh, P. Hải Châu, Đà Nẵng</DiaChiGiao>
+    <GhiChu>Giao giờ hành chính, gọi trước khi giao</GhiChu>
+    <PhiGiao MaKhuVuc="KV001">20000</PhiGiao>
+    <ChiTiet MaSach="S002">
+      <SoLuong>1</SoLuong>
+      <DonGia>110000</DonGia>
+    </ChiTiet>
+    <ChiTiet MaSach="S012">
+      <SoLuong>1</SoLuong>
+      <DonGia>80000</DonGia>
+    </ChiTiet>
+    <LichSu>
+      <Buoc TrangThai="ChoXacNhan" ThoiGian="2026-12-18T07:37:24" MaTaiKhoan="TK002"></Buoc>
+      <Buoc TrangThai="DaXacNhan" ThoiGian="2026-12-18T07:39:20" MaTaiKhoan="TK001"></Buoc>
+      <Buoc TrangThai="DangGiao" ThoiGian="2026-12-18T07:39:30" MaTaiKhoan="TK001"></Buoc>
+      <Buoc TrangThai="HoanThanh" ThoiGian="2026-12-18T07:39:39" MaTaiKhoan="TK001"></Buoc>
+    </LichSu>
+  </DonHang>
+  <DonHang MaDonHang="DH016" MaKhachHang="KH001">
+    <NgayDat>2026-12-18T07:51:03</NgayDat>
+    <TrangThai>HoanThanh</TrangThai>
+    <NguoiNhan>Nguyễn Văn An</NguoiNhan>
+    <SoDienThoai>0905123456</SoDienThoai>
+    <DiaChiGiao>12 Nguyễn Văn Linh, P. Hải Châu, Đà Nẵng</DiaChiGiao>
+    <GhiChu>Giao giờ hành chính, gọi trước khi giao</GhiChu>
+    <PhiGiao MaKhuVuc="KV001">20000</PhiGiao>
+    <ChiTiet MaSach="S002">
+      <SoLuong>1</SoLuong>
+      <DonGia>110000</DonGia>
+    </ChiTiet>
+    <ChiTiet MaSach="S012">
+      <SoLuong>1</SoLuong>
+      <DonGia>80000</DonGia>
+    </ChiTiet>
+    <LichSu>
+      <Buoc TrangThai="ChoXacNhan" ThoiGian="2026-12-18T07:51:03" MaTaiKhoan="TK002"></Buoc>
+      <Buoc TrangThai="DaXacNhan" ThoiGian="2026-12-18T07:52:58" MaTaiKhoan="TK001"></Buoc>
+      <Buoc TrangThai="DangGiao" ThoiGian="2026-12-18T07:53:08" MaTaiKhoan="TK001"></Buoc>
+      <Buoc TrangThai="HoanThanh" ThoiGian="2026-12-18T07:53:17" MaTaiKhoan="TK001"></Buoc>
+    </LichSu>
+  </DonHang>
+  <DonHang MaDonHang="DH017" MaKhachHang="KH001">
+    <NgayDat>2026-12-18T08:11:34</NgayDat>
+    <TrangThai>DangGiao</TrangThai>
+    <NguoiNhan>Nguyễn Văn An</NguoiNhan>
+    <SoDienThoai>0905123456</SoDienThoai>
+    <DiaChiGiao>12 Nguyễn Văn Linh, P. Hải Châu, Hà Tĩnh</DiaChiGiao>
+    <PhiGiao MaKhuVuc="KV003">30000</PhiGiao>
+    <ChiTiet MaSach="S017">
+      <SoLuong>1</SoLuong>
+      <DonGia>239000</DonGia>
+    </ChiTiet>
+    <LichSu>
+      <Buoc TrangThai="ChoXacNhan" ThoiGian="2026-12-18T08:11:34" MaTaiKhoan="TK002"></Buoc>
+      <Buoc TrangThai="DaXacNhan" ThoiGian="2026-12-18T08:12:24" MaTaiKhoan="TK001"></Buoc>
+      <Buoc TrangThai="DangGiao" ThoiGian="2026-12-18T08:12:26" MaTaiKhoan="TK001"></Buoc>
     </LichSu>
   </DonHang>
 </DanhSachDonHang>

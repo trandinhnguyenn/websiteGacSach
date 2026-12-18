@@ -1,0 +1,101 @@
+@{
+    ViewData["Title"] = "XML ↔ SQL Server";
+}
+
+<div class="tieu-de-trang">
+    <h1>XML ↔ SQL Server</h1>
+</div>
+
+<p class="text-muted small mb-2">
+    Web vẫn chạy trên các file XML trong App_Data. Trang này chuyển dữ liệu qua lại với SQL Server:
+    XML → SQL dùng <code>xml.nodes()</code> / <code>value()</code>, SQL → XML dùng <code>SELECT ... FOR XML PATH</code>.
+    Mô hình bảng giống mục mô hình quan hệ trong báo cáo (16 bảng + view doanh thu).
+</p>
+<div class="trang-thai-sql mb-4" id="trangThaiSql" aria-live="polite">
+    <span class="text-muted">Đang kết nối SQL Server...</span>
+</div>
+
+<h2 class="h5 mb-2">Đối chiếu với SQL</h2>
+<p class="text-muted small mb-3">Chỉ đọc, không ghi đè dữ liệu bên nào. Cần bấm "Ghi XML vào SQL" ít nhất một lần để SQL có bảng thì các nút này mới mở.</p>
+<div class="row g-3 mb-3">
+    <div class="col-md-6">
+        <div class="the-sql">
+            <span class="the-sql__ten">SQL → XML (kiểm tra)</span>
+            <span class="the-sql__mo-ta">Xuất dữ liệu SQL bằng FOR XML PATH ra thư mục <code>App_Data/KiemTra/&lt;thời điểm&gt;</code>, kiểm tra theo XSD rồi so từng bản ghi (theo khóa chính) với XML đang chạy.</span>
+            <div><button type="button" class="btn btn-outline-primary btn-sm" id="nutKiemTra" disabled>SQL → XML (kiểm tra)</button></div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="the-sql">
+            <span class="the-sql__ten">So doanh thu</span>
+            <span class="the-sql__mo-ta">Doanh thu từng tháng tính từ DonHang.xml (cùng công thức báo cáo XSLT: chỉ đơn hoàn thành, tiền hàng − giảm giá + phí giao) so với view <code>vw_DoanhThuHoanThanh</code> trong SQL.</span>
+            <div><button type="button" class="btn btn-outline-primary btn-sm" id="nutDoanhThu" disabled>So doanh thu với view SQL</button></div>
+        </div>
+    </div>
+</div>
+
+<div class="ket-qua-sql mb-5 d-none" id="ketQuaSql" aria-live="polite"></div>
+
+<h2 class="h5 mb-2">Bản xuất từ SQL</h2>
+<p class="text-muted small mb-3">Mỗi lần bấm "SQL → XML (kiểm tra)" tạo một thư mục. Có thể đối chiếu lại một bản cũ với XML hiện tại.</p>
+<div class="table-responsive mb-5">
+    <table class="table bang-quan-tri">
+        <thead>
+            <tr>
+                <th>Thư mục</th>
+                <th>Thời điểm</th>
+                <th class="text-end">Số file</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody id="bangBanXuat">
+            <tr><td colspan="4" class="text-muted">Đang tải...</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<h2 class="h5 mb-2">Thao tác ghi đè dữ liệu</h2>
+<p class="text-muted small mb-3">Ghi đè toàn bộ một phía. Mỗi lần chạy đều ghi vào Nhật ký.</p>
+<div class="row g-3 mb-5">
+    <div class="col-md-6">
+        <div class="the-sql the-sql--ghi-de">
+            <span class="the-sql__ten">XML → SQL</span>
+            <span class="the-sql__mo-ta">Ghi đè SQL: xóa 16 bảng (tạo CSDL nếu chưa có), tạo lại bảng, khóa ngoại, view rồi nạp lại từ 10 file XML trong một transaction. Lỗi ở bảng nào thì quay lui, CSDL giữ nguyên.</span>
+            <div><button type="button" class="btn btn-primary btn-sm" id="nutXmlSangSql" disabled>Ghi XML vào SQL</button></div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="the-sql the-sql--ghi-de">
+            <span class="the-sql__ten">Khởi tạo XML từ SQL</span>
+            <span class="the-sql__mo-ta">Ghi đè XML đang chạy (App_Data) bằng dữ liệu SQL. XML hiện tại được sao lưu vào <code>App_Data/SaoLuu/&lt;thời điểm&gt;</code> trước; dữ liệu SQL phải qua XSD và quy tắc nghiệp vụ mới được ghi.</span>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="xacNhanGhiDe" disabled>
+                <label class="form-check-label small" for="xacNhanGhiDe">Tôi hiểu toàn bộ XML đang chạy sẽ bị thay bằng dữ liệu SQL.</label>
+            </div>
+            <div><button type="button" class="btn btn-danger btn-sm" id="nutSqlSangXml" disabled>Khởi tạo từ SQL</button></div>
+        </div>
+    </div>
+</div>
+
+<h2 class="h5 mb-2">Bảng SQL và nguồn XML</h2>
+<p class="text-muted small mb-3">Số dòng bên XML đếm bằng XPath <code>count()</code>, bên SQL bằng <code>COUNT(*)</code>. <a href="/api/quantri/sql/script" download>Tải script tạo bảng (.sql)</a></p>
+<div class="table-responsive">
+    <table class="table bang-quan-tri">
+        <thead>
+            <tr>
+                <th>Bảng SQL</th>
+                <th>Lấy từ XML</th>
+                <th class="text-end">Dòng XML</th>
+                <th class="text-end">Dòng SQL</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody id="bangSoDong">
+            <tr><td colspan="5" class="text-muted">Đang tải...</td></tr>
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script src="~/js/admin/chuyen-doi-sql.js" asp-append-version="true"></script>
+}
